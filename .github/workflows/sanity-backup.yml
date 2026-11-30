@@ -186,12 +186,27 @@ jobs:
             # so a bad dataset restored last week has not overwritten the good
             # copy from the week before.
             KEY="sanity/${GITHUB_REPOSITORY##*/}/$f"
-            echo "uploading $f -> $BUCKET/$KEY"
+            # wrangler refuses uploads over 300 MiB, and a full export with
+            # assets can be far bigger (FBCM: 1 GB on 2026-11-30). Anything
+            # over 250 MiB goes up as numbered parts, <key>.part-000, -001, ...;
+            # scripts/restore-dataset.mjs joins them when given <file>. A
+            # single upload is kept for small backups so their keys do not change.
+            # PORTS.md card 230.
             # `|| echo ::warning::` because the header of this step promises
             # "a missing off-site copy must never fail the backup that is
             # otherwise working", and a bare command does not honour that. The
             # realistic failure is CLOUDFLARE_API_TOKEN lacking "Workers R2
             # Storage: Edit". The artifact is uploaded before this step, so the
             # backup still exists; only the off-site COPY is lost.
-            npx wrangler r2 object put "$BUCKET/$KEY" --file "$f" --remote               || echo "::warning::off-site copy of $f failed - the 14-day GitHub artifact is still the backup. Check CLOUDFLARE_API_TOKEN carries 'Workers R2 Storage: Edit'."
+            if [ "$(stat -c %s "$f")" -le $((250 * 1024 * 1024)) ]; then
+              echo "uploading $f -> $BUCKET/$KEY"
+              npx wrangler r2 object put "$BUCKET/$KEY" --file "$f" --remote || echo "::warning::off-site copy of $f failed - the 14-day GitHub artifact is still the backup. Check CLOUDFLARE_API_TOKEN carries 'Workers R2 Storage: Edit'."
+            else
+              split -b 250M -d -a 3 "$f" "$f.part-"
+              for p in "$f".part-*; do
+                echo "uploading $p -> $BUCKET/sanity/${GITHUB_REPOSITORY##*/}/$p"
+                npx wrangler r2 object put "$BUCKET/sanity/${GITHUB_REPOSITORY##*/}/$p" --file "$p" --remote || echo "::warning::off-site copy of $p failed - the 14-day GitHub artifact is still the backup. Check CLOUDFLARE_API_TOKEN carries 'Workers R2 Storage: Edit'."
+              done
+              rm "$f".part-*
+            fi
           done
