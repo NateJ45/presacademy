@@ -46,6 +46,8 @@ interface Props {
   flow?: 'full';
   /** Override brand.config.json layout.motion for this page only. For the motion wall (/styleguide/motion/), so every motion can be tested from one build. */
   motion?: SiteLayout['motion'];
+  /** Replace the phone action bar's line and button for this page (course pages pass the course's own status and Express interest; edtech rethink Phase 1, 2026-12-03). Omit for the site-wide term line and header button. */
+  actionBar?: { text: string; label: string; href: string };
 }
 
 const {
@@ -59,6 +61,7 @@ const {
   hideFromSearch = false,
   flow,
   motion,
+  actionBar,
 } = Astro.props as Props;
 
 // Motion (starter card 192): the site's layout.motion ('fade' for the Academy, 2026-10-27), or this
@@ -315,7 +318,7 @@ const htmlLayoutAttrs = layoutAttrs(pageLayout);
       <slot />
     </main>
 
-    <Footer siteSettings={siteSettings} />
+    <Footer siteSettings={siteSettings} {actionBar} />
 
     {/* The client review layer (starter card 195): renders nothing unless CLIENT_NOTES_ON is true in
         src/data/client-notes.ts AND the site is on a pre-launch address. The Academy is live, so it is off. */}

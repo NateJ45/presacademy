@@ -1,11 +1,17 @@
-// Catalog filter island. Renders the topic / teacher / term filter rail and
-// shows or hides the server-rendered [data-course-card] elements by toggling the
-// shared .is-filtered-out utility (the same pattern the portfolio chips use).
-// Faceted: within a group the match is OR, across groups it is AND. Cards stay
-// server-rendered (good for SEO + no-JS), so this is pure progressive
-// enhancement; without JS every course is visible.
+// Safe to edit by hand.
+// Catalog filter island: a wrapping chip bar above the course grid (edtech
+// rethink Phase 1, 2026-12-03; it replaced the left filter rail, which stacked
+// above the grid on a phone and cost a full screen before the first course).
+// Facets in order: Level, Topic, Format, Teacher, then the term select. It shows
+// or hides the server-rendered [data-course-card] elements by toggling the
+// shared .is-filtered-out utility (the same pattern the faculty chips use). The
+// rule lives in src/lib/course-filter.ts (OR within a facet, AND across facets)
+// and is pinned by course-filter.test.ts. Cards stay server-rendered (good for
+// SEO + no-JS), so this is pure progressive enhancement; without JS every
+// course is visible. The chip look matches FacultyFilter.tsx.
 
-import { useEffect, useState } from 'react';
+import { useEffect, useRef, useState } from 'react';
+import { anyActive, matches, type ActiveFilters } from '@/lib/course-filter';
 
 interface Option {
   slug: string;
@@ -14,30 +20,55 @@ interface Option {
 }
 
 interface Props {
+  levels: Option[];
   topics: Option[];
+  formats: Option[];
   teachers: Option[];
   terms: { slug: string; label: string }[];
 }
 
-export default function CourseFilters({ topics, teachers, terms }: Props) {
-  const [activeTopics, setActiveTopics] = useState<Set<string>>(new Set());
-  const [activeTeachers, setActiveTeachers] = useState<Set<string>>(new Set());
-  const [term, setTerm] = useState('');
+/** Past this many teachers the group folds behind a disclosure chip on load. */
+const TEACHER_FOLD = 6;
+
+const chipBase =
+  'hit-44 relative shrink-0 whitespace-nowrap rounded-[2px] border px-3 py-1 text-xs tracking-[0.1em] uppercase transition-colors';
+const chipOn = 'border-primary bg-primary text-primary-foreground';
+const chipOff = 'border-border text-foreground/70 hover:border-foreground';
+
+const split = (s: string | undefined) => (s ?? '').split(' ').filter(Boolean);
+
+export default function CourseFilters({ levels, topics, formats, teachers, terms }: Props) {
+  const [active, setActive] = useState<ActiveFilters>({
+    topics: new Set(),
+    teachers: new Set(),
+    levels: new Set(),
+    formats: new Set(),
+    term: '',
+  });
+  const [teachersOpen, setTeachersOpen] = useState(teachers.length <= TEACHER_FOLD);
+  const rootRef = useRef<HTMLElement>(null);
   const [shown, setShown] = useState<number | null>(null);
   const [total, setTotal] = useState<number | null>(null);
 
   useEffect(() => {
-    const cards = Array.from(document.querySelectorAll<HTMLElement>('[data-course-card]'));
+    // Scoped to the catalog grid: the page's "Start here" rail uses the same card,
+    // and counting or hiding those too made the count read 10 of 10 for 8 courses.
+    const cards = Array.from(
+      document.querySelectorAll<HTMLElement>('[data-course-grid] [data-course-card]'),
+    );
     setTotal(cards.length);
     let visible = 0;
     for (const card of cards) {
-      const t = (card.dataset.topics ?? '').split(' ').filter(Boolean);
-      const f = (card.dataset.teachers ?? '').split(' ').filter(Boolean);
-      const termAttr = card.dataset.term ?? '';
-      const topicOk = activeTopics.size === 0 || t.some((x) => activeTopics.has(x));
-      const teacherOk = activeTeachers.size === 0 || f.some((x) => activeTeachers.has(x));
-      const termOk = !term || termAttr === term;
-      const ok = topicOk && teacherOk && termOk;
+      const ok = matches(
+        {
+          topics: split(card.dataset.topics),
+          teachers: split(card.dataset.teachers),
+          term: card.dataset.term ?? '',
+          level: card.dataset.level ?? '',
+          format: card.dataset.format ?? '',
+        },
+        active,
+      );
       card.classList.toggle('is-filtered-out', !ok);
       if (ok) visible++;
     }
@@ -49,27 +80,114 @@ export default function CourseFilters({ topics, teachers, terms }: Props) {
     // that showed up as CLS in the (empty-content) Lighthouse gate.
     const empty = document.querySelector<HTMLElement>('[data-course-empty]');
     if (empty) empty.hidden = cards.length === 0 || visible !== 0;
-  }, [activeTopics, activeTeachers, term]);
+  }, [active]);
 
-  function toggle(set: Set<string>, slug: string, setter: (s: Set<string>) => void) {
-    const next = new Set(set);
+  type SetKey = 'topics' | 'teachers' | 'levels' | 'formats';
+  function toggle(key: SetKey, slug: string) {
+    const next = new Set(active[key]);
     if (next.has(slug)) next.delete(slug);
     else next.add(slug);
-    setter(next);
+    setActive({ ...active, [key]: next });
   }
 
   function reset() {
-    setActiveTopics(new Set());
-    setActiveTeachers(new Set());
-    setTerm('');
+    setActive({
+      topics: new Set(),
+      teachers: new Set(),
+      levels: new Set(),
+      formats: new Set(),
+      term: '',
+    });
+    // The Clear button removes itself, so hand focus to the first chip rather
+    // than dropping it on <body>.
+    rootRef.current?.querySelector<HTMLButtonElement>('button')?.focus();
   }
 
-  const anyActive = activeTopics.size > 0 || activeTeachers.size > 0 || term !== '';
+  // A facet with a single option filters nothing (every course shares it), so
+  // it is left out, the same way an option with no courses is.
+  const groups: { key: SetKey; label: string; options: Option[] }[] = [
+    { key: 'levels' as const, label: 'Level', options: levels },
+    { key: 'topics' as const, label: 'Topic', options: topics },
+    { key: 'formats' as const, label: 'Format', options: formats },
+    { key: 'teachers' as const, label: 'Teacher', options: teachers },
+  ].filter((g) => g.options.length > 1);
 
   return (
-    <aside aria-label="Filter courses" className="text-foreground">
-      <div className="flex items-baseline justify-between">
-        <span className="text-sm text-foreground/70">
+    <section ref={rootRef} aria-label="Filter courses" className="text-foreground">
+      <div className="flex flex-col gap-y-3 lg:flex-row lg:flex-wrap lg:gap-x-10 lg:gap-y-4">
+        {groups.map((g) => {
+          const folded = g.key === 'teachers' && !teachersOpen;
+          return (
+            <div
+              key={g.key}
+              role="group"
+              aria-labelledby={`facet-${g.key}`}
+              // Phones: one row per facet that scrolls sideways, so four facets cost about
+              // four lines instead of most of the screen. sm and up: rows wrap.
+              className="-my-1 flex [scrollbar-width:none] items-center gap-x-2 gap-y-3 overflow-x-auto py-1 sm:flex-wrap sm:overflow-visible [&::-webkit-scrollbar]:hidden"
+            >
+              <span
+                id={`facet-${g.key}`}
+                className="mr-1 w-16 shrink-0 text-xs tracking-eyebrow text-foreground/80 uppercase sm:w-auto"
+              >
+                {g.label}
+              </span>
+              {folded ? (
+                <button
+                  type="button"
+                  onClick={() => setTeachersOpen(true)}
+                  aria-expanded={false}
+                  className={`${chipBase} ${active.teachers.size > 0 ? chipOn : chipOff}`}
+                >
+                  {active.teachers.size > 0
+                    ? `${active.teachers.size} chosen`
+                    : `Show all ${g.options.length}`}
+                </button>
+              ) : (
+                g.options.map((o) => {
+                  const on = active[g.key].has(o.slug);
+                  return (
+                    <button
+                      key={o.slug}
+                      type="button"
+                      onClick={() => toggle(g.key, o.slug)}
+                      aria-pressed={on}
+                      className={`${chipBase} ${on ? chipOn : chipOff}`}
+                    >
+                      {o.label}
+                      {/* muted, NOT text-secondary: Cloister Stone as small text
+                          fails AA (axe, tests/a11y.spec.ts, 2026-08-25). */}
+                      <span className={on ? 'ml-1.5 opacity-80' : 'ml-1.5 text-muted-foreground'}>
+                        {o.count}
+                      </span>
+                    </button>
+                  );
+                })
+              )}
+            </div>
+          );
+        })}
+      </div>
+
+      <div className="mt-5 flex flex-wrap items-center gap-x-5 gap-y-3 border-t border-border-soft pt-4">
+        {terms.length > 0 && (
+          <label className="flex items-center gap-3 text-xs tracking-eyebrow text-foreground/80 uppercase">
+            Term
+            <select
+              value={active.term}
+              onChange={(e) => setActive({ ...active, term: e.target.value })}
+              className="min-h-[44px] rounded-[2px] border border-border bg-card px-3 py-2 text-sm tracking-normal text-foreground normal-case"
+            >
+              <option value="">All upcoming terms</option>
+              {terms.map((t) => (
+                <option key={t.slug} value={t.slug}>
+                  {t.label}
+                </option>
+              ))}
+            </select>
+          </label>
+        )}
+        <span className="text-sm text-foreground/70" aria-live="polite">
           {shown != null && total != null ? (
             <>
               <span className="font-medium text-foreground">{shown}</span> of {total} courses
@@ -78,94 +196,12 @@ export default function CourseFilters({ topics, teachers, terms }: Props) {
             <>&nbsp;</>
           )}
         </span>
-        {anyActive && (
-          <button
-            type="button"
-            onClick={reset}
-            className="hit-44 relative text-xs tracking-[0.12em] text-link uppercase underline underline-offset-2 hover:text-primary-dark"
-          >
-            Reset
+        {anyActive(active) && (
+          <button type="button" onClick={reset} className={`${chipBase} ${chipOff}`}>
+            Clear filters
           </button>
         )}
       </div>
-
-      {topics.length > 0 && (
-        <fieldset className="mt-6 border-0 p-0">
-          <legend className="text-xs tracking-eyebrow text-foreground/80 uppercase">Topic</legend>
-          <div className="mt-3 flex flex-col">
-            {topics.map((o) => (
-              <label
-                key={o.slug}
-                className="flex min-h-[44px] cursor-pointer items-center gap-2 text-sm text-foreground/80"
-              >
-                <input
-                  type="checkbox"
-                  checked={activeTopics.has(o.slug)}
-                  onChange={() => toggle(activeTopics, o.slug, setActiveTopics)}
-                  className="check-44"
-                />
-                <span>{o.label}</span>
-                {/* muted-foreground, NOT text-secondary: Cloister Stone (#B7A99B)
-                    as 14px text on the page measures 2.16:1 — an axe color-contrast
-                    fail caught by tests/a11y.spec.ts (2026-08-25). secondary is a
-                    border/eyebrow token, not a text token. */}
-                <span className="text-muted-foreground">({o.count})</span>
-              </label>
-            ))}
-          </div>
-        </fieldset>
-      )}
-
-      {teachers.length > 0 && (
-        <fieldset className="mt-6 border-0 border-t border-border-soft p-0 pt-6">
-          <legend className="text-xs tracking-eyebrow text-foreground/80 uppercase">Teacher</legend>
-          <div className="mt-3 flex flex-col">
-            {teachers.map((o) => (
-              <label
-                key={o.slug}
-                className="flex min-h-[44px] cursor-pointer items-center gap-2 text-sm text-foreground/80"
-              >
-                <input
-                  type="checkbox"
-                  checked={activeTeachers.has(o.slug)}
-                  onChange={() => toggle(activeTeachers, o.slug, setActiveTeachers)}
-                  className="check-44"
-                />
-                <span>{o.label}</span>
-                {/* muted-foreground, NOT text-secondary: Cloister Stone (#B7A99B)
-                    as 14px text on the page measures 2.16:1 — an axe color-contrast
-                    fail caught by tests/a11y.spec.ts (2026-08-25). secondary is a
-                    border/eyebrow token, not a text token. */}
-                <span className="text-muted-foreground">({o.count})</span>
-              </label>
-            ))}
-          </div>
-        </fieldset>
-      )}
-
-      {terms.length > 0 && (
-        <div className="mt-6 border-t border-border-soft pt-6">
-          <label
-            htmlFor="term-filter"
-            className="text-xs tracking-eyebrow text-foreground/80 uppercase"
-          >
-            Term
-          </label>
-          <select
-            id="term-filter"
-            value={term}
-            onChange={(e) => setTerm(e.target.value)}
-            className="mt-3 min-h-[44px] w-full rounded-[2px] border border-border bg-card px-3 py-2 text-sm text-foreground"
-          >
-            <option value="">All upcoming terms</option>
-            {terms.map((t) => (
-              <option key={t.slug} value={t.slug}>
-                {t.label}
-              </option>
-            ))}
-          </select>
-        </div>
-      )}
-    </aside>
+    </section>
   );
 }
