@@ -1,9 +1,12 @@
 ---
 // Safe to edit by hand for copy + structure changes.
 // Course detail. Built for each course slug in Sanity. The signature Rule &
-// Ledger components live here: the "At a glance" facts ledger (code, term,
-// begins, schedule, sessions, format, venue, tuition, apply by) and the numbered
-// session list. The course cover (CourseCover.astro, front only) heads the aside
+// Ledger components live here: the facts strip under the summary (level,
+// sessions, format), the sticky decision card headed by the cohort status
+// (begins, schedule, seats, apply by, tuition, venue, code), the teacher cards
+// and the numbered session list (edtech rethink Phase 1, 2026-12-03). The page
+// also hands BaseLayout its own phone action bar line (status + Express
+// interest). The course cover (CourseCover.astro, front only) heads the aside
 // beside the title (Term Issue, 2026-10-13); on phones it sits between the
 // summary and the ledger. Dual CTA (express interest / request info) routes to /get-started.
 // Without a Sanity project there are no slugs, so no detail pages are generated.
@@ -17,6 +20,7 @@ import { resolveSiteSettings } from '@/lib/siteSettings';
 import SanityImage from '@/components/SanityImage.astro';
 import FinalCta from '@/components/FinalCta.astro';
 import CourseCover from '@/components/CourseCover.astro';
+import { cohortStatus } from '@/lib/course-filter';
 
 export async function getStaticPaths() {
   const slugs = await getAllCourseSlugs();
@@ -66,19 +70,39 @@ const price =
     ? `$${course.priceTier.amount}${course.priceTier.unit ? ` ${course.priceTier.unit}` : ''}`
     : null);
 
-// At-a-glance ledger rows, empties dropped.
+// The decision card (edtech rethink Phase 1, 2026-12-03). Its heading is the
+// cohort status ("Open · Spring 2027", the same words as the cover tag), and its
+// rows lead with what a visitor weighs before saying yes: when, how often,
+// whether there is room, by when, and the price. Level, sessions and format
+// moved up into the facts strip under the title; the term is in the status.
+const status = cohortStatus(no);
 const ledger = [
-  ['Course code', course.courseCode],
-  ['Term', no?.term?.title],
   ['Begins', fmtDate(no?.term?.startDate)],
   ['Schedule', no?.schedule],
-  ['Sessions', no?.sessions ? `${no.sessions} weeks` : null],
-  ['Format', course.format],
-  ['Venue', course.location],
-  ['Tuition', price],
   ['Seats', no?.seatsNote],
   ['Apply by', fmtDate(no?.term?.registrationDeadline)],
+  ['Tuition', price],
+  ['Venue', course.location],
+  ['Course code', course.courseCode],
 ].filter(([, v]) => Boolean(v)) as [string, string][];
+
+// The facts strip under the summary: the three things a layperson weighs first
+// that the course already records. Empty cells drop; no strip when all are.
+const facts = [
+  ['Level', course.level],
+  ['Sessions', no?.sessions ? String(no.sessions) : null],
+  ['Format', course.format],
+].filter(([, v]) => Boolean(v)) as [string, string][];
+
+// The phone action bar says this course's status instead of the site-wide term
+// line, and its button is the same Express interest label the card uses.
+const begins = fmtDate(no?.term?.startDate);
+const actionBar = {
+  text:
+    no?.status === 'open' && begins ? `Open · begins ${begins}` : (status ?? 'New dates coming'),
+  label: coursesPage?.detailExpressLabel ?? 'Express interest',
+  href: '/get-started/',
+};
 
 const schemas = [
   breadcrumbSchema([
@@ -101,7 +125,15 @@ const pillGhost =
   'press-tactile inline-flex w-full items-center justify-center min-h-[44px] px-l py-s rounded-full text-xs font-semibold uppercase tracking-[0.18em] border border-foreground text-foreground hover:bg-accent transition-colors';
 ---
 
-<BaseLayout {title} {description} {schemas} {siteSettings} {ogImage} seoImage={course.seoImage}>
+<BaseLayout
+  {title}
+  {description}
+  {schemas}
+  {siteSettings}
+  {ogImage}
+  seoImage={course.seoImage}
+  {actionBar}
+>
   <section class="bg-background">
     <div class="mx-auto max-w-content px-m pt-section-lg pb-section-lg">
       <p class="mb-l text-xs tracking-[0.12em] text-foreground/70 uppercase">
@@ -147,6 +179,19 @@ const pillGhost =
               {course.summary}
             </p>
           )}
+          {facts.length > 0 && (
+            <dl
+              class="mt-l grid max-w-prose grid-cols-1 border border-border-soft sm:grid-cols-3"
+              data-course-facts
+            >
+              {facts.map(([label, value]) => (
+                <div class="border-b border-border-soft px-4 py-3 last:border-b-0 sm:border-r sm:border-b-0 sm:last:border-r-0">
+                  <dt class="text-xs tracking-eyebrow text-foreground/70 uppercase">{label}</dt>
+                  <dd class="mt-1 font-display text-h5 text-foreground">{value}</dd>
+                </div>
+              ))}
+            </dl>
+          )}
         </div>
 
         {/* Aside: cover, then facts ledger + CTA + teacher */}
@@ -156,9 +201,13 @@ const pillGhost =
             <div class="h-0.5 w-full bg-gold"></div>
             <div class="border border-t-0 border-border-soft bg-card">
               <div class="border-b border-border-soft px-5 py-4">
-                <span class="text-xs tracking-eyebrow text-foreground/80 uppercase">
-                  At a glance
-                </span>
+                {status ? (
+                  <span class="font-display text-h5 text-foreground">{status}</span>
+                ) : (
+                  <span class="text-xs tracking-eyebrow text-foreground/80 uppercase">
+                    At a glance
+                  </span>
+                )}
               </div>
               {ledger.length > 0 ? (
                 <dl class="text-sm">
@@ -198,45 +247,6 @@ const pillGhost =
                 Download the syllabus
               </a>
             )}
-
-            {course.instructors?.length > 0 && (
-              <div class="mt-l border-t border-border-soft pt-l">
-                <p class="text-xs tracking-eyebrow text-foreground/80 uppercase">
-                  {course.instructors.length > 1 ? 'Your teachers' : 'Your teacher'}
-                </p>
-                <div class="mt-3 flex flex-col gap-4">
-                  {course.instructors.map((i: any) => (
-                    <a
-                      href={`/faculty/${i.slug}/`}
-                      class="group grid grid-cols-[56px_1fr] items-center gap-3 no-underline"
-                    >
-                      <div class="image-well aspect-square overflow-hidden">
-                        {i.photo?.asset && (
-                          <SanityImage
-                            source={i.photo}
-                            width={120}
-                            sizes="56px"
-                            class="h-full w-full object-cover"
-                          />
-                        )}
-                      </div>
-                      <div>
-                        <p class="font-display text-h5 text-foreground transition-colors group-hover:text-link">
-                          {i.honorific ? `${i.honorific} ` : ''}
-                          {i.name}
-                        </p>
-                        {i.degrees?.[0] && (
-                          <p class="text-xs text-gold-ink">
-                            {i.degrees[0].degree}
-                            {i.degrees[0].institution ? `, ${i.degrees[0].institution}` : ''}
-                          </p>
-                        )}
-                      </div>
-                    </a>
-                  ))}
-                </div>
-              </div>
-            )}
           </div>
         </aside>
 
@@ -252,6 +262,45 @@ const pillGhost =
                   <li>{w}</li>
                 ))}
               </ul>
+            </div>
+          )}
+
+          {course.instructors?.length > 0 && (
+            <div class="mt-l">
+              <h2 class="eyebrow font-body text-xs font-normal tracking-eyebrow text-foreground/80 uppercase">
+                {course.instructors.length > 1 ? 'Your teachers' : 'Your teacher'}
+              </h2>
+              <div class="mt-3 grid grid-cols-1 gap-4 sm:grid-cols-2">
+                {course.instructors.map((i: any) => (
+                  <a
+                    href={`/faculty/${i.slug}/`}
+                    class="group grid grid-cols-[72px_1fr] items-center gap-4 border border-border-soft bg-card p-3 no-underline transition-colors hover:border-foreground"
+                  >
+                    <div class="image-well aspect-square overflow-hidden">
+                      {i.photo?.asset && (
+                        <SanityImage
+                          source={i.photo}
+                          width={160}
+                          sizes="72px"
+                          class="h-full w-full object-cover"
+                        />
+                      )}
+                    </div>
+                    <div>
+                      <p class="font-display text-h5 text-foreground transition-colors group-hover:text-link">
+                        {i.honorific ? `${i.honorific} ` : ''}
+                        {i.name}
+                      </p>
+                      {i.degrees?.[0] && (
+                        <p class="mt-0.5 text-xs text-gold-ink">
+                          {i.degrees[0].degree}
+                          {i.degrees[0].institution ? `, ${i.degrees[0].institution}` : ''}
+                        </p>
+                      )}
+                    </div>
+                  </a>
+                ))}
+              </div>
             </div>
           )}
 

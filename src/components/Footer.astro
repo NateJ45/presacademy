@@ -54,7 +54,15 @@ interface NewsletterConfig {
   audienceId?: string | null;
 }
 
+/** A page's own phone action bar line and button (see BaseLayout's actionBar prop). */
+interface ActionBarOverride {
+  text: string;
+  label: string;
+  href: string;
+}
+
 interface Props {
+  actionBar?: ActionBarOverride;
   siteSettings?:
     | (RawSiteSettings & {
         funder?: string;
@@ -65,7 +73,7 @@ interface Props {
     | null;
 }
 
-const { siteSettings } = Astro.props as Props;
+const { siteSettings, actionBar } = Astro.props as Props;
 
 const settings = resolveSiteSettings(siteSettings);
 // The office facts (starter card 196, src/lib/business-data.ts): the confirmed flags and the
@@ -120,10 +128,15 @@ const headerCta = settings.headerCta;
 // docked once the page heading scrolls away. Not on the page the button opens (the preview's
 // /preview prefix is dropped first, so the draft preview behaves the same).
 const herePath = withTrailingSlash(Astro.url.pathname.replace(/^\/preview(?=\/|$)/, '') || '/');
-const barHref = headerCta.show ? headerCta.href : '';
+// A page can pass its own line and button (course pages: the course's status and Express
+// interest); otherwise the bar shows the term line and the header button.
+const barHref = actionBar ? actionBar.href : headerCta.show ? headerCta.href : '';
+const barLabel = actionBar ? actionBar.label : headerCta.label;
 const showActionBar =
-  !!barHref && !!headerCta.label && withTrailingSlash(barHref.split('#')[0]) !== herePath;
-const barLine = issueLine(chrome.term, new Date().toISOString().slice(0, 10))?.short ?? '';
+  !!barHref && !!barLabel && withTrailingSlash(barHref.split('#')[0]) !== herePath;
+const barLine = actionBar
+  ? actionBar.text
+  : (issueLine(chrome.term, new Date().toISOString().slice(0, 10))?.short ?? '');
 
 const currentYear = new Date().getFullYear();
 // Designer credit: always shown; editable in Site Settings.
@@ -319,5 +332,5 @@ const creditUrl = siteSettings?.footerCreditUrl ?? 'https://www.nixoncreativestu
     </div>
   </div>
 
-  {showActionBar && <ActionBar text={barLine} label={headerCta.label} href={barHref} />}
+  {showActionBar && <ActionBar text={barLine} label={barLabel} href={barHref} />}
 </footer>

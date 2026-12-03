@@ -27,6 +27,7 @@
 //   headingLevel  the title's heading level on a flip cover (default 3)
 
 import { coverStyle, resolveCover } from '@/lib/cover';
+import { cohortStatus } from '@/lib/course-filter';
 
 interface Props {
   course: any;
@@ -57,21 +58,18 @@ const teacher = instructor
 // The status tag: "Open · Spring 2027", "Waitlist", "Closed". No tag when the
 // course has no upcoming cohort (the facts line says "New dates coming").
 const next = course?.nextOffering;
-const status = next?.status as string | undefined;
-const tag =
-  status === 'open'
-    ? ['Open', next?.term?.title].filter(Boolean).join(' · ')
-    : status === 'waitlist'
-      ? 'Waitlist'
-      : status === 'closed'
-        ? 'Closed'
-        : null;
+const tag = cohortStatus(next);
 
 const price =
   course?.priceNote ?? (course?.priceTier?.amount != null ? `$${course.priceTier.amount}` : null);
 const facts: string[] = next
-  ? [next.term?.title, next.sessions ? `${next.sessions} sessions` : null, price].filter(Boolean)
-  : ['New dates coming', price].filter(Boolean);
+  ? [
+      next.term?.title,
+      next.sessions ? `${next.sessions} sessions` : null,
+      course?.level,
+      price,
+    ].filter(Boolean)
+  : ['New dates coming', course?.level, price].filter(Boolean);
 
 const question: string = (course?.centralQuestion ?? '').trim();
 const weekOne: string = (course?.weekOne?.title ?? '').trim();

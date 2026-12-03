@@ -31,6 +31,7 @@
 // renders, so it is the state axe grades.
 import CourseCard from '@/components/CourseCard.astro';
 import CourseFilters from '@/components/CourseFilters';
+import { LEVEL_ORDER, facetSlug } from '@/lib/course-filter';
 
 interface Props {
   /** The whole catalog, already ordered by the query. */
@@ -47,6 +48,24 @@ interface Props {
 const { courses = [], areas = [], faculty = [], terms = [], emptyState } = Astro.props as Props;
 
 // Filter options, counted against the catalog so empty facets never show.
+// Level and format come straight off the course (fixed schema options); level
+// keeps the schema's own order, format the order it first appears in.
+const countBy = (values: (string | null | undefined)[], order: readonly string[] = []) => {
+  const seen = [...order, ...values.filter((v): v is string => !!v && !order.includes(v))];
+  return [...new Set(seen)]
+    .map((label) => ({
+      slug: facetSlug(label),
+      label,
+      count: values.filter((v) => v === label).length,
+    }))
+    .filter((o) => o.count > 0);
+};
+const levelOptions = countBy(
+  courses.map((c: any) => c.level),
+  LEVEL_ORDER,
+);
+const formatOptions = countBy(courses.map((c: any) => c.format));
+
 const topicOptions = (areas ?? [])
   .map((a: any) => ({
     slug: a.slug,
@@ -71,15 +90,17 @@ const termOptions = (terms ?? [])
   .map((t: any) => ({ slug: t.slug, label: t.title }));
 ---
 
-{/* Catalog: filter rail + grid */}
+{/* Catalog: chip bar above a full-width grid (edtech rethink Phase 1, 2026-12-03) */}
 <section class="bg-background" aria-labelledby="catalog">
   <div class="mx-auto max-w-content px-m py-section-lg">
     <h2 id="catalog" class="sr-only">
       All courses
     </h2>
-    <div class="grid grid-cols-1 gap-l lg:grid-cols-[230px_1fr] lg:gap-x-12">
+    <div class="flex flex-col gap-l">
       <CourseFilters
         client:idle
+        levels={levelOptions}
+        formats={formatOptions}
         topics={topicOptions}
         teachers={teacherOptions}
         terms={termOptions}
@@ -87,7 +108,11 @@ const termOptions = (terms ?? [])
 
       <div>
         {courses.length > 0 ? (
-          <ul class="grid grid-cols-1 gap-l sm:grid-cols-2 lg:grid-cols-3" data-stagger-grid>
+          <ul
+            class="grid grid-cols-1 gap-l sm:grid-cols-2 lg:grid-cols-3"
+            data-stagger-grid
+            data-course-grid
+          >
             {courses.map((c: any) => (
               <CourseCard course={c} />
             ))}

@@ -11,14 +11,16 @@
 // Used on the catalog grid, the home catalog preview, and the "Start here"
 // rail. The <li> carries the data-* attributes the catalog filter island
 // (CourseFilters.tsx) reads to show or hide it via the shared
-// .is-filtered-out utility: keep data-course-card, data-topics, data-teachers
-// and data-term exactly as they are.
+// .is-filtered-out utility: keep data-course-card, data-topics, data-teachers,
+// data-term, data-level and data-format exactly as they are (level and format
+// arrived with the chip bar, 2026-12-03; their values are facetSlug()s).
 //
 // The old photo cover well is gone from the card: a course photo, when there
 // is one, belongs on the course page, and the typographic cover means a course
 // without a photo no longer shows an empty image well.
 
 import CourseCover from '@/components/CourseCover.astro';
+import { facetSlug } from '@/lib/course-filter';
 
 interface Props {
   course: any;
@@ -36,6 +38,8 @@ const teacherSlugs = (course.instructors ?? [])
   .filter(Boolean)
   .join(' ');
 const termSlug = course.nextOffering?.term?.slug ?? '';
+const levelSlug = facetSlug(course.level);
+const formatSlug = facetSlug(course.format);
 ---
 
 <li
@@ -43,6 +47,8 @@ const termSlug = course.nextOffering?.term?.slug ?? '';
   data-topics={topicSlugs}
   data-teachers={teacherSlugs}
   data-term={termSlug}
+  data-level={levelSlug}
+  data-format={formatSlug}
   class="list-none"
 >
   <CourseCover course={course} size="md" flip />
