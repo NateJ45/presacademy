@@ -18,6 +18,14 @@
 // name from the name box(es), email from the Email field, subject naming the
 // form, and every other answer folded into the message as "Label: value".
 //
+// STEPS, PREFILL, WHAT HAPPENS NEXT (edtech rethink Phase 3, 2026-12-03). A
+// field with a "Start a new step here" title splits the form into steps
+// ("Step 2 of 3 · ..."), each checked before Next; with none it is one page as
+// before. A link can fill fields by name and name the course it came from
+// (?course=...), shown as "Asking about ..." and added to the message. The
+// form's "What happens next" list shows under the success message. Rules and
+// tests: src/lib/form-steps.ts.
+//
 // SPAM, three layers, all checked server-side:
 //   1. A honeypot input real people never see (sent as `company`; the input is
 //      named `botcheck` so browser autofill never fills it for a real visitor).
@@ -33,6 +41,7 @@
 // docs/agent/deployment.md, "Testing the forms locally").
 
 import { useEffect, useRef, useState, type FormEvent } from 'react';
+import { linkedCourse, prefillValues, splitSteps } from '@/lib/form-steps';
 import Embed from './Embed';
 import { sendContactSubmission } from '@/lib/contact-transport';
 import { track } from '@/lib/track';
@@ -54,6 +63,8 @@ export interface FormDoc {
   fields?: FormFieldDef[];
   submitLabel?: string;
   successMessage?: string;
+  /** "What happens next", shown under the success message (Phase 3). */
+  nextSteps?: { _key?: string; title?: string; body?: string | null }[] | null;
   consentNote?: string;
   embedUrl?: string | null;
   embedHtml?: string | null;
@@ -146,6 +157,7 @@ export default function FormRenderer({ form, fallbackEmail }: Props) {
   const submitLabel = form.submitLabel || 'Send';
   const successMessage = form.successMessage || 'Thank you. We will be in touch soon.';
   const consentNote = form.consentNote;
+  const nextSteps = (form.nextSteps ?? []).filter((st) => st?.title);
   const emailSuffix = fallbackEmail ? ` You can also email us at ${fallbackEmail}.` : '';
 
   const [values, setValues] = useState<FormValues>({});
@@ -157,6 +169,19 @@ export default function FormRenderer({ form, fallbackEmail }: Props) {
   // When the form appeared, for the server's "too fast to be human" check. Set
   // on mount (hydration), which is when a visitor could first start typing.
   const renderedAtRef = useRef<number>(0);
+
+  // Steps and link prefill (edtech rethink Phase 3, 2026-12-03; rules in
+  // src/lib/form-steps.ts). Every step's fields stay in the DOM, hidden, so
+  // the Turnstile widget and the field refs survive moving between steps.
+  const steps = splitSteps(fields);
+  const stepped = steps.length > 1;
+  const [step, setStep] = useState(0);
+  const last = step === steps.length - 1;
+  const stepOf: Record<string, number> = {};
+  steps.forEach((st, i) => st.names.forEach((n) => (stepOf[n] = i)));
+  const stepHeadRef = useRef<HTMLParagraphElement | null>(null);
+  const stepMoved = useRef(false);
+  const [course, setCourse] = useState<string | null>(null);
 
   // Turnstile: script loaded, resolved theme, container, widget id, token.
   const [turnstileReady, setTurnstileReady] = useState(false);
@@ -249,6 +274,56 @@ export default function FormRenderer({ form, fallbackEmail }: Props) {
     };
   }, [turnstileReady, turnstileDark]);
 
+  // A link can fill fields (/get-started/?term=Spring%202027) and name the
+  // course it came from (?course=...). Read once, after hydration, so the
+  // server render and the first client render match.
+  useEffect(() => {
+    const search = window.location.search;
+    const pre = prefillValues(fields, search);
+    if (Object.keys(pre).length > 0) setValues((v) => ({ ...pre, ...v }));
+    setCourse(linkedCourse(fields, search));
+  }, []);
+
+  // Moving to another step puts focus on its "Step 2 of 3" line, so a
+  // keyboard or screen reader user starts at the top of the new step.
+  useEffect(() => {
+    if (!stepMoved.current) return;
+    stepHeadRef.current?.focus();
+  }, [step]);
+
+  function goToStep(n: number) {
+    stepMoved.current = true;
+    setStep(n);
+  }
+
+  function errorSummary(count: number) {
+    return count === 1
+      ? 'Please fix the highlighted field.'
+      : `Please fix the ${count} highlighted fields.`;
+  }
+
+  /** Checks the current step's fields only, then moves on. */
+  function goNext() {
+    const names = new Set(steps[step].names);
+    const stepFields = fields.filter((f) => names.has(f.name));
+    const errors = validateFormValues(stepFields, values);
+    setFieldErrors(errors);
+    const firstInvalid = stepFields.find((f) => errors[f.name]);
+    if (firstInvalid) {
+      setErrorMsg(errorSummary(Object.keys(errors).length));
+      focusField(firstInvalid.name);
+      return;
+    }
+    setErrorMsg('');
+    goToStep(step + 1);
+  }
+
+  function goBack() {
+    setErrorMsg('');
+    setFieldErrors({});
+    goToStep(step - 1);
+  }
+
   function setField(name: string, value: string | boolean) {
     setValues((v) => ({ ...v, [name]: value }));
     // Clear that field's error as soon as the visitor edits it.
@@ -282,6 +357,11 @@ export default function FormRenderer({ form, fallbackEmail }: Props) {
 
   async function onSubmit(e: FormEvent<HTMLFormElement>) {
     e.preventDefault();
+    // Enter in a field, or the Next button, on an earlier step moves on.
+    if (stepped && !last) {
+      goNext();
+      return;
+    }
     setErrorMsg('');
 
     const errors = validateFormValues(fields, values);
@@ -289,12 +369,14 @@ export default function FormRenderer({ form, fallbackEmail }: Props) {
     const firstInvalid = fields.find((f) => errors[f.name]);
     if (firstInvalid) {
       setStatus('idle');
-      setErrorMsg(
-        Object.keys(errors).length === 1
-          ? 'Please fix the highlighted field.'
-          : `Please fix the ${Object.keys(errors).length} highlighted fields.`,
-      );
-      focusField(firstInvalid.name);
+      setErrorMsg(errorSummary(Object.keys(errors).length));
+      // A bad answer on an earlier step: go back to it first, then focus it.
+      if (stepped && stepOf[firstInvalid.name] !== step) {
+        setStep(stepOf[firstInvalid.name]);
+        window.setTimeout(() => focusField(firstInvalid.name), 0);
+      } else {
+        focusField(firstInvalid.name);
+      }
       return;
     }
 
@@ -305,7 +387,13 @@ export default function FormRenderer({ form, fallbackEmail }: Props) {
       return;
     }
 
-    const mapped = mapFormToContact(form, fields, values);
+    // The linked course rides along as one more "Label: value" line.
+    const mapped = course
+      ? mapFormToContact(form, [...fields, { label: 'Course', name: 'course', type: 'text' }], {
+          ...values,
+          course,
+        })
+      : mapFormToContact(form, fields, values);
     setStatus('submitting');
     const result = await sendContactSubmission({
       name: mapped.name,
@@ -368,6 +456,26 @@ export default function FormRenderer({ form, fallbackEmail }: Props) {
         className="rounded-md border border-primary bg-muted p-l"
       >
         <p className="font-display text-h4 text-foreground">{successMessage}</p>
+        {nextSteps.length > 0 && (
+          <div className="mt-m">
+            <p className="text-xs tracking-eyebrow text-foreground/80 uppercase">
+              What happens next
+            </p>
+            <ol className="mt-s space-y-s">
+              {nextSteps.map((st, i) => (
+                <li key={st._key ?? i} className="grid grid-cols-[2rem_1fr] gap-s">
+                  <span className="font-display text-lg text-gold-ink">
+                    {String(i + 1).padStart(2, '0')}
+                  </span>
+                  <div>
+                    <p className="font-semibold text-foreground">{st.title}</p>
+                    {st.body && <p className="mt-0.5 text-sm text-foreground/80">{st.body}</p>}
+                  </div>
+                </li>
+              ))}
+            </ol>
+          </div>
+        )}
       </div>
     );
   }
@@ -412,6 +520,48 @@ export default function FormRenderer({ form, fallbackEmail }: Props) {
           </div>
         )}
 
+        {course && (
+          <div className="mb-s flex flex-wrap items-center gap-x-3 gap-y-1 border-l-2 border-primary pl-s text-sm text-foreground">
+            <span>
+              Asking about <strong className="font-semibold">{course}</strong>
+            </span>
+            <button
+              type="button"
+              onClick={() => setCourse(null)}
+              className="hit-44 relative text-xs text-foreground/70 underline underline-offset-2 hover:text-link"
+            >
+              Remove
+            </button>
+          </div>
+        )}
+
+        {stepped && (
+          <div className="mb-m">
+            <p
+              ref={stepHeadRef}
+              tabIndex={-1}
+              aria-live="polite"
+              className="text-xs tracking-eyebrow text-foreground/80 uppercase outline-none"
+              data-form-step
+            >
+              Step {step + 1} of {steps.length}
+              {steps[step].title ? ` · ${steps[step].title}` : ''}
+            </p>
+            <div
+              aria-hidden="true"
+              className="mt-2 grid gap-1"
+              style={{ gridTemplateColumns: `repeat(${steps.length}, 1fr)` }}
+            >
+              {steps.map((_, i) => (
+                <span
+                  key={i}
+                  className={`h-1 rounded-full ${i <= step ? 'bg-primary' : 'bg-border'}`}
+                />
+              ))}
+            </div>
+          </div>
+        )}
+
         <div className="grid grid-cols-1 gap-s sm:grid-cols-2">
           {fields.map((f) => {
             const id = `f-${f.name}`;
@@ -430,7 +580,7 @@ export default function FormRenderer({ form, fallbackEmail }: Props) {
             );
             if (f.type === 'checkbox') {
               return (
-                <div key={f.name} className={span}>
+                <div key={f.name} className={span} hidden={stepped && stepOf[f.name] !== step}>
                   <div className="flex min-h-[44px] items-center gap-s">
                     <input
                       id={id}
@@ -460,7 +610,7 @@ export default function FormRenderer({ form, fallbackEmail }: Props) {
               'aria-required': f.required ? true : undefined,
             };
             return (
-              <div key={f.name} className={span}>
+              <div key={f.name} className={span} hidden={stepped && stepOf[f.name] !== step}>
                 <label htmlFor={id} className="mb-1 block text-sm font-semibold text-foreground">
                   {f.label}
                   {f.required && ' *'}
@@ -512,7 +662,11 @@ export default function FormRenderer({ form, fallbackEmail }: Props) {
         {/* Turnstile renders explicitly into this box (effects above) so it
             matches and follows the site theme. min-h holds the space while the
             script loads, so the button does not jump. */}
-        <div ref={turnstileRef} className="mt-m min-h-[65px] max-w-full" />
+        <div
+          ref={turnstileRef}
+          // Earlier steps fold the widget to nothing rather than unmounting it.
+          className={stepped && !last ? 'h-0 overflow-hidden' : 'mt-m min-h-[65px] max-w-full'}
+        />
         {turnstileFailed && (
           <p className="mt-1 text-sm text-foreground/80">
             The spam check could not load. If sending fails, check your connection or turn off a
@@ -520,13 +674,24 @@ export default function FormRenderer({ form, fallbackEmail }: Props) {
           </p>
         )}
 
-        <button
-          type="submit"
-          disabled={status === 'submitting'}
-          className="press-tactile mt-m inline-flex min-h-[44px] items-center justify-center rounded-full bg-primary px-l py-s text-xs font-semibold tracking-[0.18em] text-primary-foreground uppercase transition-colors hover:bg-primary-dark disabled:cursor-not-allowed disabled:opacity-60"
-        >
-          {status === 'submitting' ? 'Sending…' : submitLabel}
-        </button>
+        <div className="mt-m flex flex-wrap items-center gap-s">
+          {stepped && step > 0 && (
+            <button
+              type="button"
+              onClick={goBack}
+              className="press-tactile inline-flex min-h-[44px] items-center justify-center rounded-full border border-foreground px-l py-s text-xs font-semibold tracking-[0.18em] text-foreground uppercase transition-colors hover:bg-accent"
+            >
+              Back
+            </button>
+          )}
+          <button
+            type="submit"
+            disabled={status === 'submitting'}
+            className="press-tactile inline-flex min-h-[44px] items-center justify-center rounded-full bg-primary px-l py-s text-xs font-semibold tracking-[0.18em] text-primary-foreground uppercase transition-colors hover:bg-primary-dark disabled:cursor-not-allowed disabled:opacity-60"
+          >
+            {stepped && !last ? 'Next' : status === 'submitting' ? 'Sending…' : submitLabel}
+          </button>
+        </div>
         {/* Announces the sending state to screen readers without moving focus. */}
         <p className="sr-only" role="status" aria-live="polite">
           {status === 'submitting' ? 'Sending your message.' : ''}

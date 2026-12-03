@@ -23,6 +23,7 @@ import SanityImage from '@/components/SanityImage.astro';
 import FinalCta from '@/components/FinalCta.astro';
 import CourseCover from '@/components/CourseCover.astro';
 import { cohortStatus } from '@/lib/course-filter';
+import { interestHref } from '@/lib/form-steps';
 
 export async function getStaticPaths() {
   const slugs = await getAllCourseSlugs();
@@ -111,6 +112,15 @@ const trackLines = ((course.tracks ?? []) as any[])
   });
 const needs: string[] = (course.whatYouNeed ?? []).filter(Boolean);
 
+// Express interest opens the form already filled in for this course: the
+// course named above the form, its first teaching area and its next term
+// (each only if the form has that option; src/lib/form-steps.ts, Phase 3).
+const expressHref = interestHref('/get-started/', {
+  course: course.title,
+  courseInterest: course.teachingAreas?.[0]?.title,
+  term: no?.term?.title,
+});
+
 // The phone action bar says this course's status instead of the site-wide term
 // line, and its button is the same Express interest label the card uses.
 const begins = fmtDate(no?.term?.startDate);
@@ -118,7 +128,7 @@ const actionBar = {
   text:
     no?.status === 'open' && begins ? `Open · begins ${begins}` : (status ?? 'New dates coming'),
   label: coursesPage?.detailExpressLabel ?? 'Express interest',
-  href: '/get-started/',
+  href: expressHref,
 };
 
 const schemas = [
@@ -258,10 +268,10 @@ const pillGhost =
             </div>
 
             <div class="mt-l flex flex-col gap-3">
-              <a href="/get-started/" class={pillPrimary}>
+              <a href={expressHref} class={pillPrimary}>
                 {coursesPage?.detailExpressLabel ?? 'Express interest'}
               </a>
-              <a href="/get-started/" class={pillGhost}>
+              <a href={interestHref('/get-started/', { course: course.title })} class={pillGhost}>
                 {coursesPage?.detailRequestLabel ?? 'Request information'}
               </a>
             </div>
