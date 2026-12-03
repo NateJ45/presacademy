@@ -462,6 +462,27 @@ export type Slug = {
   source?: string;
 };
 
+export type Track = {
+  _id: string;
+  _type: 'track';
+  _createdAt: string;
+  _updatedAt: string;
+  _rev: string;
+  archived?: boolean;
+  title?: string;
+  slug?: Slug;
+  summary?: string;
+  lengthNote?: string;
+  courses?: Array<
+    {
+      _key: string;
+    } & CourseReference
+  >;
+  displayOrder?: number;
+  seoTitle?: string;
+  seoDescription?: string;
+};
+
 export type TeachingArea = {
   _id: string;
   _type: 'teachingArea';
@@ -5851,9 +5872,13 @@ export type Course = {
   sessionOutline?: Array<{
     title?: string;
     focus?: string;
+    reading?: string;
     _type: 'courseSession';
     _key: string;
   }>;
+  timePerWeek?: string;
+  prerequisites?: string;
+  whatYouNeed?: Array<string>;
   syllabusFile?: {
     asset?: SanityFileAssetReference;
     media?: unknown;
@@ -6139,6 +6164,7 @@ export type AllSanitySchemaTypes =
   | TeachingAreaReference
   | FacultyMember
   | Slug
+  | Track
   | TeachingArea
   | Announcement
   | Event

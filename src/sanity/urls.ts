@@ -77,6 +77,8 @@ export function pathForDoc(schemaType: string, doc: any): string | null {
       return slug ? `/courses/${slug}` : '/courses';
     case 'facultyMember':
       return slug ? `/faculty/${slug}` : '/faculty';
+    case 'track':
+      return slug ? `/tracks/${slug}` : '/courses';
     case 'faqItem':
       return '/faq';
     // Generic custom pages live at /<slug>.

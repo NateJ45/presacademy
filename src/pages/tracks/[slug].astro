@@ -1,0 +1,133 @@
+---
+// Safe to edit by hand for copy + structure changes.
+// Track detail (edtech rethink Phase 2, 2026-12-03). A track is an ordered run
+// of courses (src/sanity/schemaTypes/track.ts); this page lists them as
+// numbered steps, each with its level, time each week and next cohort, and
+// ends on the same closing call to action as the course pages. Built for each
+// track that has at least one live course; with none, no page is generated and
+// nothing links here (the /courses strip and the course "part of" line both
+// read the same query).
+import BaseLayout from '@/layouts/BaseLayout.astro';
+import FinalCta from '@/components/FinalCta.astro';
+import CourseCover from '@/components/CourseCover.astro';
+import { getAllTrackSlugs, getTrackBySlug, getCoursesPage, getSiteSettings } from '@/lib/queries';
+import { breadcrumbSchema } from '@/lib/schemas';
+import { site } from '@/data/site';
+import { cohortStatus } from '@/lib/course-filter';
+
+export async function getStaticPaths() {
+  const slugs = await getAllTrackSlugs();
+  return slugs.map((slug) => ({ params: { slug } }));
+}
+
+const { slug } = Astro.params;
+const [track, coursesPage, siteSettings] = await Promise.all([
+  getTrackBySlug(slug as string),
+  getCoursesPage(),
+  getSiteSettings(),
+]);
+
+// Same rule as the course pages: a listed slug that reads back empty is a
+// failed read, and a production build stops rather than publish a 404.
+if (!track && import.meta.env.PROD) {
+  throw new Error(
+    `[tracks] "${slug}" was listed but came back empty; refusing to publish it as a 404`,
+  );
+}
+if (!track) {
+  return Astro.redirect('/404');
+}
+
+const courses: any[] = (track.courses ?? []).filter((c: any) => c?.slug);
+const title = track.seoTitle ?? `${track.title} · ${site.name}`;
+const description =
+  track.seoDescription ?? track.summary ?? `A track of ${courses.length} courses at ${site.name}.`;
+const meta = [`${courses.length} courses`, track.lengthNote].filter(Boolean).join(' · ');
+
+const schemas = [
+  breadcrumbSchema([
+    { name: 'Home', url: site.url },
+    { name: 'Courses', url: `${site.url}/courses/` },
+    { name: track.title ?? (slug as string), url: `${site.url}/tracks/${slug}/` },
+  ]),
+  JSON.stringify({
+    '@context': 'https://schema.org',
+    '@type': 'ItemList',
+    name: track.title,
+    itemListOrder: 'https://schema.org/ItemListOrderAscending',
+    itemListElement: courses.map((c, i) => ({
+      '@type': 'ListItem',
+      position: i + 1,
+      url: `${site.url}/courses/${c.slug}/`,
+      name: c.title,
+    })),
+  }),
+];
+---
+
+<BaseLayout {title} {description} {schemas} {siteSettings}>
+  <section class="bg-background">
+    <div class="mx-auto max-w-content px-m pt-section-lg pb-section-lg">
+      <p class="mb-l text-xs tracking-[0.12em] text-foreground/70 uppercase">
+        <a href="/courses/" class="hit-44 relative transition-colors hover:text-primary-dark">
+          Courses
+        </a>
+        <span class="mx-2">/</span>
+        <span>Track</span>
+      </p>
+
+      <header class="max-w-prose">
+        <h1 class="font-display text-h1 leading-headline-tight text-foreground">{track.title}</h1>
+        {track.summary && (
+          <p class="mt-l text-lg leading-relaxed text-foreground/85">{track.summary}</p>
+        )}
+        <p class="mt-m text-sm tracking-eyebrow text-foreground/70 uppercase">{meta}</p>
+      </header>
+
+      {/* The steps, in the order the track lists them. Each is a row: the step
+        number, a small cover, then the title, summary and the facts a layperson
+        weighs (level, time each week, next cohort). */}
+      <ol class="mt-section-md border-t border-border-soft" data-track-steps>
+        {courses.map((c, i) => {
+          const status = cohortStatus(c.nextOffering);
+          const line = [c.level, c.timePerWeek, status].filter(Boolean).join(' · ');
+          return (
+            <li class="grid grid-cols-[2.5rem_1fr] gap-x-4 gap-y-3 border-b border-border-soft py-l sm:grid-cols-[3rem_6rem_1fr] sm:gap-x-6">
+              <span class="font-display text-h4 text-gold-ink figures-numeral">
+                {String(i + 1).padStart(2, '0')}
+              </span>
+              <div class="hidden sm:block" aria-hidden="true">
+                <CourseCover course={c} size="sm" class="w-24" />
+              </div>
+              <div class="col-start-2 sm:col-start-3">
+                <h2 class="font-display text-h4 text-foreground">
+                  <a
+                    href={`/courses/${c.slug}/`}
+                    class="hit-44 relative no-underline transition-colors hover:text-link"
+                  >
+                    {c.title}
+                  </a>
+                </h2>
+                {c.summary && <p class="mt-2 max-w-prose text-foreground/80">{c.summary}</p>}
+                {line && <p class="mt-2 text-sm text-foreground/70">{line}</p>}
+                {i > 0 && c.prerequisites && (
+                  <p class="mt-1 text-sm text-foreground/70">Before it: {c.prerequisites}</p>
+                )}
+              </div>
+            </li>
+          );
+        })}
+      </ol>
+    </div>
+  </section>
+
+  <FinalCta
+    eyebrow={coursesPage?.finalCtaEyebrow ?? 'Ready to begin?'}
+    headline={coursesPage?.finalCtaHeadline ?? 'Tell us what you want to learn'}
+    subhead={
+      coursesPage?.finalCtaSubhead ??
+      'Request information or book a free intro. No application fee, no pressure.'
+    }
+    cta={{ label: 'Request information', linkType: 'external', externalUrl: '/get-started/' }}
+  />
+</BaseLayout>

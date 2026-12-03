@@ -61,6 +61,12 @@ Hardcoded section labels (no field): "Who this is for", "The sessions", "At a gl
 Silent data-loss orphans (fetched, never rendered): `course.offerings[].seatsNote`, `course.syllabusFile` (→ `syllabusUrl`), `priceTier.summary`/`unit`.
 **Fix:** add a shared "section labels" object to `coursesPage` (or accept structural labels as hardcoded + document it); render the syllabus download + seats note; bind the aside trust line + CTAs to fields.
 
+2026-12-03 (edtech rethink Phase 2): the new `timePerWeek`, `prerequisites`, `whatYouNeed` and session `reading` fields ARE rendered, as is the back-queried track line. Their structural labels are code: "Each week", "Before you start", "What you need", "Reading", "Part of the ... track, course N of M".
+
+### Track detail — `src/pages/tracks/[slug].astro` (2026-12-03)
+
+All content is the `track` document and its courses. Hardcoded structural labels: "Courses / Track" breadcrumb, "N courses", "Before it:", the FinalCta button (its eyebrow, headline and subhead come from `coursesPage`). The catalog's track strip label "Tracks: courses taken in order" is code too.
+
 ### Faculty detail — `src/pages/faculty/[slug].astro`
 
 Hardcoded labels: "Teaching areas", "Faculty" eyebrow, "Degrees", "Selected publications", "Affiliations", "Courses taught". FinalCta button hardcoded.

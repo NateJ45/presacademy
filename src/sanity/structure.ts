@@ -71,6 +71,7 @@ const HIDDEN_FROM_DEFAULT = new Set<string>([
   'page',
   // School catalog
   'course',
+  'track',
   'facultyMember',
   'term',
   'teachingArea',
@@ -243,6 +244,14 @@ const fullDesk = (S: StructureBuilder, context: StructureResolverContext) =>
                 'Add the first course',
               ),
               ...tablesFor(S, 'course'),
+              collection(
+                S,
+                context,
+                'track',
+                'Tracks',
+                'A run of courses taken in order, like a short programme. The first course also shows in the "Start here" rail.',
+                'Add the first track',
+              ),
               collection(
                 S,
                 context,

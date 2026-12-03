@@ -219,10 +219,46 @@ export const course = defineType({
               validation: (Rule) => Rule.required(),
             }),
             defineField({ name: 'focus', title: 'Focus', type: 'text', rows: 2 }),
+            // Edtech rethink Phase 2 (2026-12-03): the week's reading, shown under
+            // the session on the course page. Plain words, not a citation format.
+            defineField({
+              name: 'reading',
+              title: 'Reading',
+              type: 'string',
+              description:
+                'What to read before this session. Example: "Romans 1 to 3; Calvin, Institutes 2.1".',
+            }),
           ],
           preview: { select: { title: 'title', subtitle: 'focus' } },
         }),
       ],
+      group: 'details',
+    }),
+    // Edtech rethink Phase 2 (2026-12-03): the three things a layperson asks
+    // before enrolling and the page could not answer. Each hides when empty.
+    defineField({
+      name: 'timePerWeek',
+      title: 'Time each week',
+      type: 'string',
+      description:
+        'Class plus reading, in plain words. Example: "About 3 hours, with the evening class". Shown in the facts strip under the title.',
+      group: 'details',
+    }),
+    defineField({
+      name: 'prerequisites',
+      title: 'Before you take this',
+      type: 'text',
+      rows: 2,
+      description:
+        'What a student should have done first, or "None: anyone can start here." Leave empty to hide.',
+      group: 'details',
+    }),
+    defineField({
+      name: 'whatYouNeed',
+      title: 'What you need',
+      type: 'array',
+      description: 'Books and things to bring, one per line. Example: "An ESV or NIV Bible".',
+      of: [{ type: 'string' }],
       group: 'details',
     }),
     defineField({
