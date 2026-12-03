@@ -105,6 +105,41 @@ export const DEFAULT_SECTIONS: Record<string, any[]> = {
         },
       ],
     },
+    // The starting-point chooser (edtech rethink Phase 3, 2026-12-03): the home
+    // page's reply card, after the personas. Same copy; the course answers are
+    // references, so a credential-less build renders nothing here (the block
+    // hides with no course). The live page got the same section, with the home
+    // card's course answers, by a backed-up dataset write on 2026-12-03.
+    {
+      _key: 'forYouFinder',
+      _type: 'sectionCourseFinder',
+      kicker: 'Reply card',
+      heading: 'Three questions, one course',
+      headingId: 'finder',
+      intro: 'Check one answer for each. We will suggest a single place to start.',
+      question1: {
+        question: 'What do you do at church?',
+        options: [
+          { _key: 'q1a', label: 'Lead a study or group' },
+          { _key: 'q1b', label: 'Teach or preach' },
+          { _key: 'q1c', label: 'Serve as an elder' },
+          { _key: 'q1d', label: 'Just curious' },
+        ],
+      },
+      question2: {
+        question: 'What do you want most right now?',
+        options: [
+          { _key: 'q2a', label: 'Know the Bible better' },
+          { _key: 'q2b', label: 'Understand what we believe' },
+          { _key: 'q2c', label: 'Learn to pray' },
+          { _key: 'q2d', label: 'Know our history' },
+        ],
+      },
+      question3: 'How much can you take on this term?',
+      resultLabel: 'We suggest',
+      ctaLabel: 'Express interest',
+      ctaHref: '/get-started/',
+    },
   ],
 
   // ---- pricing (converted 2026-08-26) --------------------------------------

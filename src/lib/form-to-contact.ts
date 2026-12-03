@@ -29,6 +29,8 @@ export interface FormFieldDef {
   helpText?: string;
   options?: string[];
   width?: 'full' | 'half';
+  /** Starts a new step of a stepped form (src/lib/form-steps.ts). */
+  stepTitle?: string | null;
 }
 
 export type FormValues = Record<string, string | boolean | undefined>;

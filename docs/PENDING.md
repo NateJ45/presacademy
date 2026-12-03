@@ -223,7 +223,7 @@ the Westminster Standards and the Book of Confessions."`
 ## Open — code/content work queued
 
 - **Waiting on the faculty: tracks and the new course fields** (code shipped 2026-12-03, edtech rethink Phase 2). Nothing shows until someone fills it in: create the tracks in Studio (Catalog, Tracks; guide "Set up a track"), and on each course fill **Time each week**, **Before you take this**, **What you need** and the sessions' **Reading** lines. The faculty name and order the tracks; nobody should invent them.
-- **Edtech rethink, Phase 3: starting-point chooser and stepped form** (queued 2026-12-03). /for-you becomes a three-question chooser (what brings you, how much you have read, which evenings) that recommends a course and a track, building on `CourseFinder.tsx` rather than a second finder; answers live in Sanity so faculty change recommendations without a deploy. The interest form becomes stepped ("Step 1 of 3") with the course, cohort and chooser answers carried in as hidden fields, then a "what happens next" confirmation.
+- **The finder exists twice now** (2026-12-03, edtech rethink Phase 3): home and /for-you each carry their own reply card with the same answers. An editor changing which course an answer suggests has to change both, until the faculty decide one of them should go or differ.
 
 - **Real office hours wanted** (2026-10-27, card 196). Site settings > office hours is empty, so the one-line hours show and the Office hours and Map blocks draw nothing new. Needs the Academy's hours by day and any closures.
 - **Confirm the office address** (2026-10-27). The stored address is 9463 Cincinnati Columbus Rd; if it is not the Academy's own, untick "confirmed" under Site settings so the "To confirm" tag shows.

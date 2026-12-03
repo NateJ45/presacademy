@@ -22,6 +22,7 @@
 import CourseFinder, { type FinderCourse, type FinderQuestion } from '@/components/CourseFinder';
 import { getCoursesByIds, getPricingTiers } from '@/lib/queries';
 import { coverStyle, resolveCover } from '@/lib/cover';
+import { interestHref } from '@/lib/form-steps';
 
 interface Props {
   block: any;
@@ -59,6 +60,11 @@ function who(c: any): string {
   return [teacher, when].filter(Boolean).join(' · ');
 }
 
+// The call to action: when it opens the interest form, it opens it filled in
+// for the suggested course (Phase 3). Any other link is left as the editor set it.
+const ctaBase = block?.ctaHref || '/get-started/';
+const prefill = ctaBase.startsWith('/get-started');
+
 const courses: Record<string, FinderCourse> = {};
 for (const c of courseDocs ?? []) {
   if (!c?._id) continue;
@@ -72,6 +78,18 @@ for (const c of courseDocs ?? []) {
     style: coverStyle(color),
     ornament,
     color,
+    cta: prefill
+      ? interestHref(ctaBase, {
+          course: c.title,
+          courseInterest: c.teachingAreas?.[0]?.title,
+          term: c.nextOffering?.term?.title,
+        })
+      : ctaBase,
+    // Only a track this course OPENS is worth saying on a "where to start" card.
+    track: (() => {
+      const t = (c.tracks ?? []).find((x: any) => x?.slug && x.firstId === c._id);
+      return t ? { title: t.title, href: `/tracks/${t.slug}/` } : null;
+    })(),
   };
 }
 

@@ -32,7 +32,8 @@ const CTA_PROJECTION = `{
 // into the page HTML as an island prop.
 const FORM_PROJECTION = `{
   _id, title, "slug": slug.current, heading, intro, mode,
-  fields[]{ label, name, type, required, placeholder, helpText, options, width },
+  fields[]{ label, name, type, required, placeholder, helpText, options, width, stepTitle },
+  nextSteps[]{ _key, title, body },
   submitLabel, successMessage, consentNote,
   embedUrl, embedHtml
 }`;
@@ -897,10 +898,18 @@ export async function getAllCourses(fetcher = sanityFetch) {
 // Specific courses by id, as cards (Term Issue PR 2): the course finder's
 // suggestions are references, resolved here with the full card projection so
 // the suggestion can draw the course's cover.
+// The course finder's card also names the tracks a course sits in, with each
+// track's first course, so the card can say "First step of ..." (Phase 2).
+const FINDER_COURSE = COURSE_CARD.replace(
+  '{',
+  `{ "tracks": *[_type == "track" && archived != true && references(^._id)]
+      | order(displayOrder asc){ title, "slug": slug.current, "firstId": courses[0]._ref },`,
+);
+
 export async function getCoursesByIds(ids: string[], fetcher = sanityFetch) {
   if (ids.length === 0) return [];
   return fetcher(
-    `*[_type == "course" && archived != true && _id in $ids] ${COURSE_CARD}`,
+    `*[_type == "course" && archived != true && _id in $ids] ${FINDER_COURSE}`,
     { today: TODAY(), ids },
     [],
   );

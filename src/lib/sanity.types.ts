@@ -2581,11 +2581,18 @@ export type Form = {
     helpText?: string;
     options?: Array<string>;
     width?: 'full' | 'half';
+    stepTitle?: string;
     _type: 'formField';
     _key: string;
   }>;
   submitLabel?: string;
   successMessage?: string;
+  nextSteps?: Array<{
+    title?: string;
+    body?: string;
+    _type: 'formNextStep';
+    _key: string;
+  }>;
   consentNote?: string;
   provider?: {
     service?: 'web3forms' | 'formspree' | 'email';

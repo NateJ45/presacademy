@@ -164,8 +164,24 @@ export const form = defineType({
               },
               initialValue: 'full',
             }),
+            // Edtech rethink Phase 3 (2026-12-03): a field with a step title
+            // starts a new step ("Step 2 of 3 · What you are looking for"). A
+            // form with none stays one page. Rule: src/lib/form-steps.ts.
+            defineField({
+              name: 'stepTitle',
+              title: 'Start a new step here',
+              type: 'string',
+              description:
+                'Optional. Type a short step name, like "About you", to split a long form into steps starting at this field. Leave every field empty for a one-page form.',
+            }),
           ],
-          preview: { select: { title: 'label', subtitle: 'type' } },
+          preview: {
+            select: { title: 'label', subtitle: 'type', step: 'stepTitle' },
+            prepare: ({ title, subtitle, step }) => ({
+              title,
+              subtitle: step ? `New step: ${step} · ${subtitle}` : subtitle,
+            }),
+          },
         }),
       ],
     }),
@@ -184,6 +200,33 @@ export const form = defineType({
       rows: 2,
       group: 'fields',
       initialValue: 'Thank you. We will be in touch soon.',
+      hidden: ({ parent }) => parent?.mode === 'embed',
+    }),
+    // Edtech rethink Phase 3 (2026-12-03): shown under the success message as
+    // a numbered "What happens next" list. Empty, the message stands alone.
+    defineField({
+      name: 'nextSteps',
+      title: 'What happens next',
+      type: 'array',
+      group: 'fields',
+      description:
+        'Optional. Shown after someone sends the form, as a short numbered list, so they know what to expect.',
+      of: [
+        {
+          type: 'object',
+          name: 'formNextStep',
+          fields: [
+            defineField({
+              name: 'title',
+              title: 'Step',
+              type: 'string',
+              validation: (R) => R.required(),
+            }),
+            defineField({ name: 'body', title: 'Detail', type: 'text', rows: 2 }),
+          ],
+          preview: { select: { title: 'title', subtitle: 'body' } },
+        },
+      ],
       hidden: ({ parent }) => parent?.mode === 'embed',
     }),
     defineField({

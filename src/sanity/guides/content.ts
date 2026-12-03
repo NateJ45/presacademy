@@ -1620,6 +1620,16 @@ export const guides: Guide[] = [
           '`Publish`. The form on the site updates at the next rebuild.',
         ],
       },
+      { kind: 'h', text: 'Split a long form into steps' },
+      {
+        kind: 'steps',
+        items: [
+          'On the field that should start a new step, fill in **Start a new step here** with a short name, like "About you". Do the same on the first field of each later step.',
+          'The form then shows one step at a time ("Step 2 of 3 · ..."), with Next and Back buttons, and checks each step before moving on. Leave every step name empty for a one-page form.',
+          'Under the **Success message**, **What happens next** is an optional short list shown after someone sends the form, so they know what to expect.',
+          'A course page opens the Request information form already filled in: the course is named above the form and added to the message, and the topic and term are picked when the form offers them. Keep the topic and term options matching the teaching areas and term names for that to work.',
+        ],
+      },
       { kind: 'h', text: 'Where a message goes' },
       {
         kind: 'p',

@@ -21,6 +21,10 @@
 //     the new course after each tick
 //   - the small cover is decoration (aria-hidden); the title is real text
 //
+// Phase 2 and 3 of the edtech rethink (2026-12-03): a suggested course that
+// opens a track says so ("First step of ..."), and the call to action opens the
+// interest form already filled in for that course.
+//
 // The card itself is static paper in both themes, like the course covers'
 // backs: it sits on the static green chapel band, so it never theme-flips.
 // =============================================================================
@@ -38,6 +42,10 @@ export interface FinderCourse {
   style: string;
   ornament: string;
   color: string;
+  /** The call to action for this course: the form link, filled in (Phase 3). */
+  cta?: string;
+  /** The first track this course sits in, if any (Phase 2). */
+  track?: { title: string; href: string } | null;
 }
 
 export interface FinderQuestion {
@@ -216,6 +224,14 @@ export default function CourseFinder(props: Props) {
               </a>
             </p>
             {course.who && <p className="reply-card__muted">{course.who}</p>}
+            {course.track && (
+              <p className="reply-card__muted">
+                First step of{' '}
+                <a href={course.track.href} className="hit-44 underline underline-offset-2">
+                  {course.track.title}
+                </a>
+              </p>
+            )}
           </>
         )}
         {p && (
@@ -224,7 +240,7 @@ export default function CourseFinder(props: Props) {
             {p.note ? `. ${p.note}.` : '.'}
           </p>
         )}
-        <a href={props.ctaHref} className="reply-card__cta press-tactile">
+        <a href={course?.cta ?? props.ctaHref} className="reply-card__cta press-tactile">
           {props.ctaLabel}
         </a>
       </div>

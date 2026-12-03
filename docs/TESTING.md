@@ -144,6 +144,8 @@ No new animation class shipped: the only new motion is a hover transition on the
 
 ## The masthead and back cover tests (2026-10-13)
 
+`src/lib/form-steps.test.ts` (2026-12-03) pins the interest form's steps (a step title starts a step; none means one page), link prefill (fields by name, a dropdown only with one of its options, no checkboxes, a length cap), the "Asking about" course and `interestHref`.
+
 `src/lib/course-filter.test.ts` (2026-12-03) pins the catalog chip bar's rule (OR within a facet, AND across facets, a blank level or format never matches once that facet is on, the term exact), `facetSlug` ("In person" to "in-person") and `cohortStatus`, the "Open · Spring 2027" / "Waitlist" / "Closed" words the cover tag, the course page card and the phone action bar share.
 
 `src/lib/chrome.test.ts` pins the pure decisions in `src/lib/chrome.ts`: number words for the mono notes, the nav-strip note built from real counts (a plain description, never an invented number, when the dataset is empty), the Contents-menu facts (Courses, Faculty and Pricing counted from the data, then the link's Studio `menuNote`, then a built-in note), the footer index (de-duplicated by address, A to Z ignoring case, an initial only on the first entry of each letter), the shelf order (next term, then Start here, then featured) and the "Eight courses, first class Tue 26 Jan" line. `term-issue.test.ts` now expects the phone issue line "Spring 2027 · first class 26 Jan".
