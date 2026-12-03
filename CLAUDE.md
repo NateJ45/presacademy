@@ -30,6 +30,7 @@ Full stack notes and the `astro.config.mjs` landmines are in `docs/agent/stack-a
 - Tests: `npm run test:unit` (node --test on `src/lib/*.test.ts`, then `npm run test:scripts` on `scripts/lib/*.test.mjs`), `npm test` (Playwright), `npm run test:visual`. Suite map: `docs/TESTING.md`.
 - `npm run audit:data`: read-only check of the live dataset against the compiled schema (starter card 95). Every Sanity write script is dry by default and needs `--apply` plus `NCS_PRODUCTION_WRITE=yes` on production (starter card 86; `.claude/rules/sanity-and-scripts.md`).
 - `npm run deploy`: build then `wrangler deploy -c dist/server/wrangler.json`. `npm run sync-check`: drift against the starter.
+- Stop every `npm run dev` or `npm run preview` you start before the session ends (note its PID, then `taskkill /PID <pid> /T /F`), and reuse one already on the port rather than starting another. Leftover servers outlive the session and pile up (2026-12-03: 15 in one repo held about 9 GB of RAM).
 
 ## Branch, CI and deploy
 
