@@ -73,6 +73,7 @@ const SEO_TYPES = [
 /** The plain name of each thing Delete moves to the Trash (one name per thing, as on the desk). */
 const TRASH_NAMES: Record<string, string> = {
   course: 'Course',
+  track: 'Track',
   term: 'Term',
   teachingArea: 'Teaching area',
   pricingTier: 'Pricing tier',

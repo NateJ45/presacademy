@@ -32,6 +32,7 @@
 import CourseCard from '@/components/CourseCard.astro';
 import CourseFilters from '@/components/CourseFilters';
 import { LEVEL_ORDER, facetSlug } from '@/lib/course-filter';
+import { getTracks } from '@/lib/queries';
 
 interface Props {
   /** The whole catalog, already ordered by the query. */
@@ -85,6 +86,10 @@ const teacherOptions = (faculty ?? [])
   .filter((o: any) => o.count > 0);
 
 const usedTermSlugs = new Set(courses.map((c: any) => c.nextOffering?.term?.slug).filter(Boolean));
+// Tracks (edtech rethink Phase 2, 2026-12-03): fetched here rather than passed
+// in, so the page and the preview route need no new prop. None published, no strip.
+const tracks: any[] = ((await getTracks().catch(() => [])) ?? []).filter((t: any) => t?.slug);
+
 const termOptions = (terms ?? [])
   .filter((t: any) => usedTermSlugs.has(t.slug))
   .map((t: any) => ({ slug: t.slug, label: t.title }));
@@ -96,6 +101,28 @@ const termOptions = (terms ?? [])
     <h2 id="catalog" class="sr-only">
       All courses
     </h2>
+    {tracks.length > 0 && (
+      <div class="mb-section-md" data-track-strip>
+        <h3 class="text-xs tracking-eyebrow text-foreground/80 uppercase">
+          Tracks: courses taken in order
+        </h3>
+        <ul class="mt-m grid grid-cols-1 gap-l sm:grid-cols-2 lg:grid-cols-3">
+          {tracks.map((t: any) => (
+            <li class="relative flex flex-col border border-border-soft bg-card p-l transition-colors hover:border-foreground">
+              <h4 class="font-display text-h4 text-foreground">
+                <a href={`/tracks/${t.slug}/`} class="no-underline after:absolute after:inset-0">
+                  {t.title}
+                </a>
+              </h4>
+              {t.summary && <p class="mt-2 text-foreground/80">{t.summary}</p>}
+              <p class="mt-auto pt-m text-xs tracking-eyebrow text-foreground/70 uppercase">
+                {[`${t.courseCount} courses`, t.lengthNote].filter(Boolean).join(' · ')}
+              </p>
+            </li>
+          ))}
+        </ul>
+      </div>
+    )}
     <div class="flex flex-col gap-l">
       <CourseFilters
         client:idle

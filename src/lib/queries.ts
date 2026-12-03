@@ -906,10 +906,16 @@ export async function getCoursesByIds(ids: string[], fetcher = sanityFetch) {
   );
 }
 
-// The recommended starting courses (the "Start here" rail).
+// The first course of every live track (edtech rethink Phase 2, 2026-12-03). A
+// track's opening course is a recommended start by construction, so it joins the
+// "Start here" rail without anyone ticking the course's own box.
+const TRACK_STARTS = `*[_type == "track" && archived != true]{ "first": courses[0]._ref }.first`;
+
+// The recommended starting courses (the "Start here" rail): the ones ticked
+// "Recommended starting course", plus the first course of every track.
 export async function getStartHereCourses(fetcher = sanityFetch) {
   return fetcher(
-    `*[_type == "course" && archived != true && startHere == true] | order(displayOrder asc, title asc) ${COURSE_CARD}`,
+    `*[_type == "course" && archived != true && (startHere == true || _id in ${TRACK_STARTS})] | order(displayOrder asc, title asc) ${COURSE_CARD}`,
     { today: TODAY() },
     [],
   );
@@ -929,7 +935,15 @@ export async function getCourseBySlug(slug: string) {
         "degrees": degrees[]{ degree, field, institution, year },
         ordination, denomination
       },
-      sessionOutline[]{ _key, title, focus },
+      sessionOutline[]{ _key, title, focus, reading },
+      timePerWeek, prerequisites, whatYouNeed,
+      // The tracks this course sits in (Phase 2). One-directional like faculty:
+      // the track lists the course, so the course finds it by back-query. The
+      // ids come along so the page can say "course 2 of 4".
+      "tracks": *[_type == "track" && archived != true && references(^._id)]
+        | order(displayOrder asc, title asc){
+        _id, title, "slug": slug.current, "courseIds": courses[@->archived != true]._ref
+      },
       priceNote, "priceTier": priceTier->{ name, amount, unit, isAudit, summary },
       "syllabusUrl": syllabusFile.asset->url,
       "offerings": offerings[]${OFFERING_PROJECTION},
@@ -938,6 +952,47 @@ export async function getCourseBySlug(slug: string) {
     { slug, today: TODAY() },
     null,
   );
+}
+
+// ---- Tracks (edtech rethink Phase 2, 2026-12-03) ---------------------------
+// An ordered run of courses. A track with no live course renders nowhere: the
+// list drops it, and its page is not built.
+
+const TRACK_CARD = `{
+  _id, title, "slug": slug.current, summary, lengthNote,
+  "courseCount": count(courses[@->archived != true])
+}`;
+
+// A track step: the catalog card plus the two lines a step shows under it.
+const TRACK_COURSE = COURSE_CARD.replace('{', '{ timePerWeek, prerequisites,');
+
+export async function getTracks(fetcher = sanityFetch) {
+  return fetcher(
+    `*[_type == "track" && archived != true && count(courses[@->archived != true]) > 0]
+      | order(displayOrder asc, title asc) ${TRACK_CARD}`,
+    {},
+    [],
+  );
+}
+
+export async function getTrackBySlug(slug: string) {
+  return sanityFetch(
+    `*[_type == "track" && archived != true && slug.current == $slug][0]{
+      _id, title, "slug": slug.current, summary, lengthNote, seoTitle, seoDescription,
+      "courses": courses[@->archived != true]->${TRACK_COURSE}
+    }`,
+    { slug, today: TODAY() },
+    null,
+  );
+}
+
+export async function getAllTrackSlugs(): Promise<string[]> {
+  const list: Array<{ slug: string }> = await sanityFetch(
+    `*[_type == "track" && archived != true && defined(slug.current) && count(courses[@->archived != true]) > 0]{ "slug": slug.current }`,
+    {},
+    [],
+  );
+  return list.map((t) => t.slug).filter(Boolean);
 }
 
 export async function getAllCourseSlugs(): Promise<string[]> {

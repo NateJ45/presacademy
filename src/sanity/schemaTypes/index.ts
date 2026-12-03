@@ -12,6 +12,7 @@ import { announcement } from './announcement';
 import { sectionBlocks } from './blocks';
 import { contactPage } from './contactPage';
 import { course } from './course';
+import { track } from './track';
 import { ctaBlock } from './ctaBlock';
 import { embed } from './embed';
 import { event } from './event';
@@ -70,6 +71,7 @@ export const schemaTypes = [
   teachingArea,
   term,
   course,
+  track,
   facultyMember,
   pricingTier,
   testimonial,

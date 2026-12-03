@@ -26,6 +26,7 @@ export const ARCHIVABLE_TYPES = new Set<string>([
   'announcement',
   'term',
   'teachingArea',
+  'track',
   'form',
 ]);
 
