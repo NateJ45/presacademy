@@ -103,12 +103,21 @@ const {
 const editorial = emphasis === 'editorial';
 // Written as whole class strings rather than appended fragments so the rendered
 // class attribute matches its source page character for character.
+//
+// THE ISSUE TYPE (UX pass item 4, 2026-12-06). The inner pages' headers now
+// speak the home page's display voice instead of the starter's: the headline
+// in light, tight Fraunces at the issue scale (`.issue-h2 .issue-h2--xl`, the
+// same classes as home's big section heads, up to 5rem), and the subhead as
+// the issue deck (italic Fraunces, `.issue-deck`, the home hero's line under
+// the term title). The eyebrow rubric and the closing hairline stay, so every
+// page keeps the brand's signature marks. This was the deliberate design call
+// the parity note above anticipated; both variants change together.
 const headlineClass = editorial
-  ? 'mt-3 max-w-4xl font-display text-h1 leading-headline-tight text-foreground'
-  : 'mt-3 font-display text-h1 leading-headline-tight text-foreground';
+  ? 'mt-3 max-w-4xl issue-h2 issue-h2--xl text-foreground'
+  : 'mt-3 max-w-5xl issue-h2 issue-h2--xl text-foreground';
 const subheadClass = editorial
-  ? 'mt-m max-w-2xl text-lg leading-relaxed text-foreground/80'
-  : 'mt-m max-w-2xl text-lg text-foreground/80';
+  ? 'mt-m max-w-2xl issue-deck text-foreground/85'
+  : 'mt-m max-w-2xl issue-deck text-foreground/85';
 ---
 
 <section class="bg-background" aria-labelledby={headingId}>
