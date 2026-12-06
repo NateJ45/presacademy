@@ -56,7 +56,7 @@ function who(c: any): string {
   const next = c?.nextOffering;
   const when = next
     ? [next.term?.title, next.status === 'waitlist' ? 'waitlist' : null].filter(Boolean).join(' · ')
-    : 'new dates soon';
+    : ''; // no cohort: the card says "Not on the timetable yet" (scheduled: false)
   return [teacher, when].filter(Boolean).join(' · ');
 }
 
@@ -85,6 +85,7 @@ for (const c of courseDocs ?? []) {
           term: c.nextOffering?.term?.title,
         })
       : ctaBase,
+    scheduled: Boolean(c.nextOffering),
     // Only a track this course OPENS is worth saying on a "where to start" card.
     track: (() => {
       const t = (c.tracks ?? []).find((x: any) => x?.slug && x.firstId === c._id);

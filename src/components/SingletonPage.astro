@@ -201,6 +201,13 @@ interface Props {
    */
   finalCtaBackgroundImage?: any;
   /**
+   * Adds an "Email us" button (mailto: the Site Settings email) beside the
+   * closing CTA (2026-12-06, audit follow-ups). For pages whose close promises a
+   * person ("Talk to a real person", the FAQ's "still have a question"), so a
+   * visitor gets a direct route as well as the form. Hidden when no email is set.
+   */
+  finalCtaEmail?: boolean;
+  /**
    * Optional draft-aware fetcher for the AUTO sections' collection queries
    * (2026-08-26, Phase 4). Only the preview route passes one, and today only for
    * home, whose preview has always rendered draft courses, faculty and
@@ -224,6 +231,7 @@ const {
   heroFallbacks = {},
   finalCtaFallbacks = {},
   finalCtaBackgroundImage,
+  finalCtaEmail = false,
   fetcher,
   editDoc,
 } = Astro.props as Props;
@@ -335,6 +343,11 @@ const sectionsEditDoc = sectionsAreFromDoc ? editDoc : undefined;
     headline={page?.finalCtaHeadline ?? finalCtaFallbacks.headline}
     subhead={page?.finalCtaSubhead ?? finalCtaFallbacks.subhead}
     cta={page?.finalCta?.label ? page.finalCta : finalCtaFallbacks.cta}
+    secondaryCta={
+      finalCtaEmail && settings?.email
+        ? { label: 'Email us', linkType: 'external', externalUrl: `mailto:${settings.email}` }
+        : null
+    }
     backgroundImage={finalCtaBackgroundImage}
   />
 )}

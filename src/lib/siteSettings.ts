@@ -77,13 +77,16 @@ export interface RawFooterColumn {
  * Built-in default menu. Renders when Site Settings -> Top menu links is empty,
  * so a fresh clone of the template still has a sensible header. The order is
  * the one approved with the 2026-10-13 masthead (Pricing joined the menu).
+ * Resources left the menus on 2026-12-06 while it has no essays (the page
+ * still builds at /resources/); put it back here and in Studio with the first
+ * essay. The footer's "Get started" column lost its duplicate "Get started"
+ * link the same day: three labels for one page read as three choices.
  */
 export const FALLBACK_NAV_ITEMS: NavItem[] = [
   { kind: 'flat', label: 'Courses', href: '/courses/' },
   { kind: 'flat', label: 'Faculty', href: '/faculty/' },
   { kind: 'flat', label: 'Pricing', href: '/pricing/' },
   { kind: 'flat', label: 'Events', href: '/events/' },
-  { kind: 'flat', label: 'Resources', href: '/resources/' },
   { kind: 'flat', label: 'About', href: '/about/' },
 ];
 
@@ -96,7 +99,6 @@ export const FALLBACK_FOOTER_COLUMNS: FooterColumn[] = [
       { label: 'Courses', href: '/courses/' },
       { label: 'Faculty', href: '/faculty/' },
       { label: 'Events', href: '/events/' },
-      { label: 'Resources', href: '/resources/' },
     ],
   },
   {
@@ -111,7 +113,6 @@ export const FALLBACK_FOOTER_COLUMNS: FooterColumn[] = [
   {
     title: 'Get started',
     links: [
-      { label: 'Get started', href: '/get-started/' },
       { label: 'Request information', href: '/get-started/' },
       { label: 'Book a free intro', href: '/get-started/' },
       { label: 'Contact', href: '/contact/' },
