@@ -74,6 +74,12 @@ interface Props {
   form: FormDoc;
   /** Site contact email, offered to the visitor when a send fails. */
   fallbackEmail?: string;
+  /**
+   * Skip the form's own heading and intro. A host block that already prints a
+   * heading over the form (Get Started's request panel) passes this, so the page
+   * does not show two headings with the same sentence under each (2026-12-06).
+   */
+  hideHeading?: boolean;
 }
 
 type Status = 'idle' | 'submitting' | 'success' | 'error';
@@ -129,7 +135,7 @@ const selectCls = inputBase;
 /** Border colour: the input token normally, the destructive token when invalid. */
 const borderFor = (invalid: boolean) => (invalid ? 'border-destructive' : 'border-input');
 
-export default function FormRenderer({ form, fallbackEmail }: Props) {
+export default function FormRenderer({ form, fallbackEmail, hideHeading = false }: Props) {
   if (!form) return null;
 
   // ---- Embed mode -------------------------------------------------------
@@ -138,8 +144,12 @@ export default function FormRenderer({ form, fallbackEmail }: Props) {
     if (!hasEmbed) return null;
     return (
       <div>
-        {form.heading && <h2 className="font-display text-h3 text-foreground">{form.heading}</h2>}
-        {form.intro && <p className="mt-s leading-relaxed text-foreground/80">{form.intro}</p>}
+        {!hideHeading && form.heading && (
+          <h2 className="font-display text-h3 text-foreground">{form.heading}</h2>
+        )}
+        {!hideHeading && form.intro && (
+          <p className="mt-s leading-relaxed text-foreground/80">{form.intro}</p>
+        )}
         <div className="mt-m">
           <Embed
             mode={form.embedUrl ? 'url' : 'html'}
@@ -482,8 +492,12 @@ export default function FormRenderer({ form, fallbackEmail }: Props) {
 
   return (
     <div>
-      {form.heading && <h2 className="font-display text-h3 text-foreground">{form.heading}</h2>}
-      {form.intro && <p className="mt-s leading-relaxed text-foreground/80">{form.intro}</p>}
+      {!hideHeading && form.heading && (
+        <h2 className="font-display text-h3 text-foreground">{form.heading}</h2>
+      )}
+      {!hideHeading && form.intro && (
+        <p className="mt-s leading-relaxed text-foreground/80">{form.intro}</p>
+      )}
 
       <form
         ref={formRef}
