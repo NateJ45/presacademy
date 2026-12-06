@@ -9,14 +9,21 @@ interface Props {
   form?: FormDoc | null;
   fallbackEmail?: string;
   fallbackLabel?: string;
+  /** Skip the form's own heading and intro (the host block prints one). */
+  hideHeading?: boolean;
 }
-const { form = null, fallbackEmail, fallbackLabel = 'Email Us' } = Astro.props;
+const { form = null, fallbackEmail, fallbackLabel = 'Email Us', hideHeading = false } = Astro.props;
 const pill =
   'press-tactile inline-flex items-center justify-center min-h-[44px] px-l py-s rounded-full text-xs font-semibold uppercase tracking-[0.18em] bg-primary text-primary-foreground hover:bg-primary-dark transition-colors';
 ---
 
 {form ? (
-  <FormRenderer client:visible form={form} fallbackEmail={fallbackEmail} />
+  <FormRenderer
+    client:visible
+    form={form}
+    fallbackEmail={fallbackEmail}
+    hideHeading={hideHeading}
+  />
 ) : (
   fallbackEmail && (
     <a href={`mailto:${fallbackEmail}`} class={pill}>
