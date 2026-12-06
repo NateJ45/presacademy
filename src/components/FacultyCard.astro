@@ -49,6 +49,14 @@ const areaSlugs = (person.teachingAreas ?? [])
       </h3>
       {degLine && <p class="mt-1 text-xs text-gold-ink">{degLine}</p>}
       {person.title && <p class="mt-1 text-sm text-foreground/70">{person.title}</p>}
+      {/* What you could take with this teacher (up to three titles, from the
+          catalog by back-query; UX pass round 2, 2026-12-06). Hidden when they
+          teach nothing yet. */}
+      {person.teaches?.length > 0 && (
+        <p class="mt-1 text-sm text-foreground/80">
+          <span class="mono-detail text-foreground/70">Teaches</span> {person.teaches.join(' · ')}
+        </p>
+      )}
       {credential && (
         <span class="mt-2 inline-block rounded-[2px] border border-border px-2 py-0.5 text-[11px] tracking-[0.08em] text-foreground/70 uppercase">
           {credential}
