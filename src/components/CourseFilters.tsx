@@ -50,6 +50,30 @@ export default function CourseFilters({ levels, topics, formats, teachers, terms
   const [shown, setShown] = useState<number | null>(null);
   const [total, setTotal] = useState<number | null>(null);
 
+  // Phones: each facet row scrolls sideways with its scrollbar hidden, so nothing
+  // said there were more chips past the edge (2026-12-06). A row that still has
+  // chips beyond its right edge gets data-more, which fades that edge (CSS mask,
+  // `.facet-row` in globals.css); scrolled to the end, the fade goes. Rows that
+  // wrap (sm and up) never overflow, so they never get it.
+  useEffect(() => {
+    const rows = Array.from(
+      rootRef.current?.querySelectorAll<HTMLElement>('[data-facet-row]') ?? [],
+    );
+    const sync = (row: HTMLElement) =>
+      row.toggleAttribute('data-more', row.scrollLeft + row.clientWidth < row.scrollWidth - 4);
+    const onScroll = (e: Event) => sync(e.currentTarget as HTMLElement);
+    const onResize = () => rows.forEach(sync);
+    rows.forEach((row) => {
+      sync(row);
+      row.addEventListener('scroll', onScroll, { passive: true });
+    });
+    window.addEventListener('resize', onResize);
+    return () => {
+      rows.forEach((row) => row.removeEventListener('scroll', onScroll));
+      window.removeEventListener('resize', onResize);
+    };
+  }, [teachersOpen]);
+
   useEffect(() => {
     // Scoped to the catalog grid: the page's "Start here" rail uses the same card,
     // and counting or hiding those too made the count read 10 of 10 for 8 courses.
@@ -124,7 +148,8 @@ export default function CourseFilters({ levels, topics, formats, teachers, terms
               aria-labelledby={`facet-${g.key}`}
               // Phones: one row per facet that scrolls sideways, so four facets cost about
               // four lines instead of most of the screen. sm and up: rows wrap.
-              className="-my-1 flex [scrollbar-width:none] items-center gap-x-2 gap-y-3 overflow-x-auto py-1 sm:flex-wrap sm:overflow-visible [&::-webkit-scrollbar]:hidden"
+              data-facet-row
+              className="facet-row -my-1 flex [scrollbar-width:none] items-center gap-x-2 gap-y-3 overflow-x-auto py-1 sm:flex-wrap sm:overflow-visible [&::-webkit-scrollbar]:hidden"
             >
               <span
                 id={`facet-${g.key}`}
@@ -160,6 +185,13 @@ export default function CourseFilters({ levels, topics, formats, teachers, terms
                       <span className={on ? 'ml-1.5 opacity-80' : 'ml-1.5 text-muted-foreground'}>
                         {o.count}
                       </span>
+                      {/* A chosen chip shows a ✕, so it reads as "tap to remove"
+                          (aria-pressed already tells a screen reader). */}
+                      {on && (
+                        <span className="ml-1.5" aria-hidden="true">
+                          &times;
+                        </span>
+                      )}
                     </button>
                   );
                 })
