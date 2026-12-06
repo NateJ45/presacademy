@@ -1454,7 +1454,7 @@ export const guides: Guide[] = [
         kind: 'callout',
         tone: 'primary',
         title: 'Recurring vs. one-time',
-        text: 'A recurring event has no end date and stays on the page until you take it down. A one-time event needs its **Start date & time** set so the site can sort it and retire it after it passes.',
+        text: 'A recurring event has no end date and stays on the page until you take it down. A one-time event needs its **Start date & time** set so the site can sort it and retire it after it passes. Write a monthly event’s **When** as "First Tuesday, 7pm" (First to Fourth, or Last, then the day and the time): the page then lists the next three dates and offers an **Add to calendar** file. A **Registration / RSVP link** shows as a button on the row.',
       },
     ],
   },

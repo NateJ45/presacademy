@@ -222,6 +222,11 @@ the Westminster Standards and the Book of Confessions."`
 
 ## Open — code/content work queued
 
+- **Most courses have no Spring 2027 cohort** (found 2026-12-06). Six of eight courses only have a Fall 2026 offering, which has passed; only PRE 160 and LDR 110 are on the Spring 2027 timetable (HIS 170 in Summer). The finder's default course (SCR 101) now says "Not on the timetable yet" honestly, but the faculty need to add Spring offerings (or change the finder's default course on home and /for-you).
+- **Put Resources back in the menus with the first essay** (2026-12-06). It left the header and footer while the page is empty (Studio: Site Settings, Navigation; and `FALLBACK_NAV_ITEMS` / `FALLBACK_FOOTER_COLUMNS` in `src/lib/siteSettings.ts`). The page still builds at /resources/.
+- **A public phone number, if the Academy wants one** (2026-12-06 audit). Site Settings has a phone field (empty); filling it shows a tap-to-call link on Contact and in the footer. The interest form's optional phone field now invites a call meanwhile.
+- **Event places and end times** (2026-12-06 audit). The recurring events have no location, so the rows and calendar files carry none. Fill **Location** on each event in Studio and both pick it up.
+
 - **Waiting on the faculty: tracks and the new course fields** (code shipped 2026-12-03, edtech rethink Phase 2). Nothing shows until someone fills it in: create the tracks in Studio (Catalog, Tracks; guide "Set up a track"), and on each course fill **Time each week**, **Before you take this**, **What you need** and the sessions' **Reading** lines. The faculty name and order the tracks; nobody should invent them.
 - **The finder exists twice now** (2026-12-03, edtech rethink Phase 3): home and /for-you each carry their own reply card with the same answers. An editor changing which course an answer suggests has to change both, until the faculty decide one of them should go or differ.
 

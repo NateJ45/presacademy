@@ -15,8 +15,18 @@
 // credential-less CI build. The fallback is markup-adjacent content, kept in
 // code on purpose: seeding it into the dataset would freeze a list that is
 // meant to be replaced the moment real recurring events exist.
+//
+// 2026-12-06 (audit follow-ups): a row whose label reads as a monthly rhythm
+// ("First Tuesday, 7pm", src/lib/recurrence.ts) also lists its next dates and
+// an "Add to calendar" link to /events/<slug>.ics. Four dates are rendered at
+// build time and a small script hides any that have passed and keeps three, so
+// a page that has not been rebuilt for a while never shows a past date. An
+// event's own registration link (registrationUrl / registrationLabel in
+// Studio) shows as a button. Labels that do not parse render exactly as before.
 import { getRecurringEvents } from '@/lib/queries';
 import { whenLabel } from '@/lib/event-when-label';
+import { nextDates, parseMonthlyRule, todayIn } from '@/lib/recurrence';
+import { site } from '@/data/site';
 
 interface Props {
   block: any;
@@ -47,6 +57,34 @@ const recurring: any[] = (await getRecurringEvents().catch(() => [])) ?? [];
 const items = recurring.length > 0 ? recurring : RECURRING_FALLBACK;
 
 const headingId = block?.headingId || 'recurring-heading';
+
+// "Tue, Jan 5". The date is a plain calendar day, read at noon UTC so no zone
+// can move it to the day before.
+const dayFmt = new Intl.DateTimeFormat('en-US', {
+  weekday: 'short',
+  month: 'short',
+  day: 'numeric',
+  timeZone: 'UTC',
+});
+const today = todayIn(site.timeZone);
+const rows = items.map((ev: any) => {
+  const rule = parseMonthlyRule(ev?.scheduleLabel);
+  const dates = rule
+    ? nextDates(rule, today, 4).map((iso) => ({
+        iso,
+        label: dayFmt.format(new Date(`${iso}T12:00:00Z`)),
+      }))
+    : [];
+  const slug = ev?.slug?.current;
+  return {
+    ev,
+    dates,
+    ics: rule && slug ? `/events/${slug}.ics` : null,
+    register: ev?.registrationUrl
+      ? { href: ev.registrationUrl, label: ev.registrationLabel?.trim() || 'Register' }
+      : null,
+  };
+});
 ---
 
 <section class="surface-warm bg-muted" aria-labelledby={headingId}>
@@ -61,15 +99,80 @@ const headingId = block?.headingId || 'recurring-heading';
       class="mt-l max-w-3xl list-none divide-y divide-border-soft border-t border-b border-border-soft p-0"
       data-stagger-grid
     >
-      {items.map((ev: any) => (
+      {rows.map(({ ev, dates, ics, register }) => (
         <li class="py-m">
           <div class="flex flex-col gap-1 sm:flex-row sm:items-baseline sm:justify-between">
             <span class="font-display text-h4 text-foreground">{ev.title}</span>
             <span class="shrink-0 text-sm text-foreground/70">{whenLabel(ev)}</span>
           </div>
           {ev.summary && <p class="mt-1 text-foreground/75">{ev.summary}</p>}
+          {dates.length > 0 && (
+            <p class="mt-2 flex flex-wrap items-baseline gap-x-3 gap-y-1 text-foreground/80">
+              <span class="mono-detail text-gold-ink">Next</span>
+              {dates.map((d, i) => (
+                <time
+                  datetime={d.iso}
+                  data-occurrence={d.iso}
+                  class:list={['mono-detail', i >= 3 && 'hidden']}
+                >
+                  {d.label}
+                </time>
+              ))}
+            </p>
+          )}
+          {(register || ics) && (
+            <div class="mt-2 flex flex-wrap items-center gap-x-6 gap-y-1">
+              {register && (
+                <a
+                  href={register.href}
+                  class="link-arrow hit-44 relative inline-flex items-center gap-1.5 text-sm font-semibold text-link underline underline-offset-4 hover:text-primary-dark"
+                >
+                  {register.label}
+                  <span class="link-arrow__icon" aria-hidden="true">
+                    &rarr;
+                  </span>
+                </a>
+              )}
+              {ics && (
+                <a
+                  href={ics}
+                  download
+                  class="hit-44 relative text-sm text-foreground/80 underline underline-offset-4 hover:text-primary-dark"
+                >
+                  Add to calendar<span class="sr-only">: {ev.title}</span>
+                </a>
+              )}
+            </div>
+          )}
         </li>
       ))}
     </ul>
   </div>
 </section>
+
+<script>
+  // Hide occurrences that have passed since the build, keep the next three.
+  // The build already rendered the right three for its own day; this only
+  // matters when the page has not been rebuilt for a while.
+  function trimOccurrences() {
+    const today = new Intl.DateTimeFormat('en-CA', {
+      timeZone: 'America/New_York',
+      year: 'numeric',
+      month: '2-digit',
+      day: '2-digit',
+    }).format(new Date());
+    document.querySelectorAll<HTMLElement>('[data-occurrence]').forEach((el) => {
+      el.parentElement?.setAttribute('data-occurrences', '');
+    });
+    document.querySelectorAll<HTMLElement>('[data-occurrences]').forEach((row) => {
+      let shown = 0;
+      row.querySelectorAll<HTMLElement>('[data-occurrence]').forEach((el) => {
+        const keep = (el.dataset.occurrence ?? '') >= today && shown < 3;
+        el.classList.toggle('hidden', !keep);
+        if (keep) shown++;
+      });
+    });
+  }
+  trimOccurrences();
+  document.addEventListener('astro:page-load', trimOccurrences);
+</script>

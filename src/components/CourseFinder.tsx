@@ -46,6 +46,12 @@ export interface FinderCourse {
   cta?: string;
   /** The first track this course sits in, if any (Phase 2). */
   track?: { title: string; href: string } | null;
+  /**
+   * False when the course has no upcoming cohort (2026-12-06). The card then
+   * says so and points at the catalog, so "new dates soon" never sits under a
+   * banner announcing a term that is enrolling.
+   */
+  scheduled?: boolean;
 }
 
 export interface FinderQuestion {
@@ -224,6 +230,14 @@ export default function CourseFinder(props: Props) {
               </a>
             </p>
             {course.who && <p className="reply-card__muted">{course.who}</p>}
+            {course.scheduled === false && (
+              <p className="reply-card__muted">
+                Not on the timetable yet.{' '}
+                <a href="/courses/" className="hit-44 underline underline-offset-2">
+                  See what is running
+                </a>
+              </p>
+            )}
             {course.track && (
               <p className="reply-card__muted">
                 First step of{' '}
