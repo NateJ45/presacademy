@@ -18,6 +18,9 @@
 //           its own `bg-background` section, bottom padding only, and h2 tier
 //           names. Rendered OUTSIDE SectionShell (decision D1), which is why
 //           SectionRenderer.astro checks this field before it wraps the block.
+//           Since 2026-12-06 (UX pass item 3) the tiers here are rows of one
+//           ruled ledger box with a single button, beside the free-visit coupon,
+//           instead of PricingTierCards (which the `shell` surface still uses).
 //
 //   rates   the Term Issue home's rates box (2026-10-13, PR 2): its own
 //           page-surface <section>, outside SectionShell like `ledger`. The
@@ -174,12 +177,71 @@ const hasHeader = Boolean(block?.eyebrow || block?.heading || block?.intro);
             {block.intro && <p class="mt-m max-w-2xl text-foreground/80">{block.intro}</p>}
           </div>
         )}
-        <PricingTierCards
-          tiers={tiers}
-          ctaLabel={ctaLabel}
-          ctaUrl={ctaUrl}
-          headingTag={headingTag}
-        />
+        {/* The tier ledger (UX pass item 3, 2026-12-06). It replaced three
+            equal cards with three identical buttons: the tiers are levels of the
+            same thing, so they read better as rows of one ruled box, in the home
+            rates box's look (dot leaders, the price at the right edge), each row
+            carrying its summary and what it includes on a quiet line, and ONE
+            button under the box. Beside it, the free-visit coupon (the rates
+            box's coupon copy and defaults), with a text link so the page still
+            has one button. */}
+        <div class="grid items-start gap-x-[clamp(2rem,5vw,4rem)] gap-y-10 lg:grid-cols-[1.4fr_1fr]">
+          <div class="rates-box min-w-0" data-tier-ledger>
+            <ul>
+              {tiers.map((t: any, i: number) => {
+                const Heading = headingTag as any;
+                const details = [t.summary, ...((t.includes ?? []) as string[])].filter(Boolean);
+                return (
+                  <li
+                    class:list={[
+                      'leader-row',
+                      i === 0 && 'border-t-0',
+                      i === tiers.length - 1 && 'leader-row--last',
+                    ]}
+                  >
+                    <Heading class="leader-row__name">{t.name}</Heading>
+                    {t.featured && <span class="mono-detail text-gold-ink">most chosen</span>}
+                    <span class="dot-leader" aria-hidden="true" />
+                    <span class="leader-row__price">
+                      {money(t)}
+                      {t.unit && (
+                        <span class="ml-1 font-body text-sm text-muted-foreground">{t.unit}</span>
+                      )}
+                    </span>
+                    {details.length > 0 && (
+                      <p class="w-full basis-full text-sm text-foreground/80">
+                        {details.join(' · ')}
+                      </p>
+                    )}
+                  </li>
+                );
+              })}
+            </ul>
+            <a
+              href={ctaUrl}
+              class={pillClasses(
+                'press-tactile mt-l inline-flex min-h-[44px] w-full items-center justify-center rounded-full bg-primary px-l py-s text-xs font-semibold tracking-[0.18em] text-primary-foreground uppercase transition-colors hover:bg-primary-dark sm:w-auto',
+                primaryVariant,
+              )}
+            >
+              {ctaLabel}
+            </a>
+          </div>
+          <div class="coupon min-w-0">
+            <p class="mono-detail coupon__kicker">{r.couponKicker}</p>
+            <h3 class="font-display text-3xl leading-tight text-foreground">{r.couponHeading}</h3>
+            <p class="text-[0.9375rem] text-foreground/80">{r.couponBody}</p>
+            <a
+              href={r.couponCtaHref}
+              class="link-arrow hit-44 relative inline-flex items-center gap-1.5 self-start font-semibold text-link underline underline-offset-4 hover:text-primary-dark"
+            >
+              {r.couponCtaLabel}
+              <span class="link-arrow__icon" aria-hidden="true">
+                &rarr;
+              </span>
+            </a>
+          </div>
+        </div>
       </div>
     </section>
   ) : (
