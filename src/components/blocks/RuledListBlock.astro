@@ -107,7 +107,7 @@ const rows = items.map((ev: any) => {
           </div>
           {ev.summary && <p class="mt-1 text-foreground/75">{ev.summary}</p>}
           {dates.length > 0 && (
-            <p class="mt-2 flex flex-wrap items-baseline gap-x-3 gap-y-1 text-foreground/80">
+            <p class="occurrences mt-2 flex flex-wrap items-baseline gap-x-2 gap-y-1 text-foreground/80">
               <span class="mono-detail text-gold-ink">Next</span>
               {dates.map((d, i) => (
                 <time
