@@ -124,9 +124,20 @@ const expressHref = interestHref('/get-started/', {
 // The phone action bar says this course's status instead of the site-wide term
 // line, and its button is the same Express interest label the card uses.
 const begins = fmtDate(no?.term?.startDate);
+// The bare tier amount, for the two short lines below. `price` above may be a
+// free-text note ("$195, audit $95"), too long for a phone bar, so the bar and
+// the decision line use the tier's number and leave the note to the card.
+const shortPrice = course.priceTier?.amount != null ? `$${course.priceTier.amount}` : null;
+const statusLine =
+  no?.status === 'open' && begins ? `Open · begins ${begins}` : (status ?? 'New dates coming');
+// The decision line under the title, phones and tablets only (UX pass item 2,
+// 2026-12-06): the cohort status and the price in the catalog voice, so the
+// first screen answers "can I come, and what does it cost" before the summary.
+// From lg the sticky card beside the title carries both, so it hides there.
+const decisionLine = [statusLine, shortPrice].filter(Boolean).join(' · ');
 const actionBar = {
-  text:
-    no?.status === 'open' && begins ? `Open · begins ${begins}` : (status ?? 'New dates coming'),
+  // The phone bar adds the price after the status, like a booking bar.
+  text: decisionLine,
   label: coursesPage?.detailExpressLabel ?? 'Express interest',
   href: expressHref,
 };
@@ -201,6 +212,21 @@ const pillGhost =
               ))}
             </p>
           )}
+          <div
+            class="mt-m flex flex-wrap items-baseline gap-x-4 gap-y-1 lg:hidden"
+            data-course-decision
+          >
+            <p class="mono-detail text-foreground/80">{decisionLine}</p>
+            <a
+              href={expressHref}
+              class="link-arrow hit-44 relative inline-flex items-center gap-1.5 text-sm font-semibold text-link underline underline-offset-4 hover:text-primary-dark"
+            >
+              {coursesPage?.detailExpressLabel ?? 'Express interest'}
+              <span class="link-arrow__icon" aria-hidden="true">
+                &rarr;
+              </span>
+            </a>
+          </div>
           {course.summary && (
             <p class="mt-l max-w-prose text-lg leading-relaxed text-foreground/85">
               {course.summary}
