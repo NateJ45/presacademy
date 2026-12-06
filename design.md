@@ -150,7 +150,10 @@ this direction; never swap it mid-project.
     `PageHeader.astro`). Every text-hero page (About, Courses, Faculty,
     Events, Pricing, Get Started, For You, Resources and the rest) sets its h1
     in light Fraunces at the issue scale (`.issue-h2 .issue-h2--xl`) and its
-    subhead as the italic `.issue-deck`, the same pair as the home cover. The
+    subhead as the italic `.issue-deck`, the same pair as the home cover. The detail pages
+    (course, teacher, event, track) and the 404 set their h1 in the same
+    classes. Photo heroes (`Hero.astro`, `PhotoHero.astro`) keep their own
+    type over the scrim. The
     eyebrow rubric and the closing brass hairline stay.
 
 The italic display "moment" (epigraphs, blockquotes) is now quieted to true
