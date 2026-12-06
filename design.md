@@ -146,6 +146,13 @@ this direction; never swap it mid-project.
       issue" and an outline Request information button). A mono bottom line
       carries the copyright, the type credit and the designer credit.
 
+11. **Inner page headers speak the issue's voice** (UX pass, 2026-12-06;
+    `PageHeader.astro`). Every text-hero page (About, Courses, Faculty,
+    Events, Pricing, Get Started, For You, Resources and the rest) sets its h1
+    in light Fraunces at the issue scale (`.issue-h2 .issue-h2--xl`) and its
+    subhead as the italic `.issue-deck`, the same pair as the home cover. The
+    eyebrow rubric and the closing brass hairline stay.
+
 The italic display "moment" (epigraphs, blockquotes) is now quieted to true
 epigraphs only, and the calligraphic script accent stays OFF by default.
 
