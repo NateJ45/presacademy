@@ -17,7 +17,7 @@
 //   - Phones only (below 768px). Appears once the page's h1 (or a [data-action-bar-anchor] inside
 //     <main>) has scrolled up out of view; hides while the footer is on screen.
 //   - Respects the safe-area inset; while it shows, html gets data-action-bar-on and
-//     --action-bar-h, so scroll-padding keeps focused fields clear and BackToTop rides above it.
+//     --action-bar-h, so scroll-padding keeps focused fields clear and BackToTop steps aside (2026-12-06).
 //   - Rendered inside <footer>, so it sits in the contentinfo landmark. The button is 44px tall.
 
 interface Props {
@@ -131,12 +131,15 @@ const { text, label, href } = Astro.props;
       outline-offset: 2px;
     }
     /* While the bar shows: a focused element is never hidden under it, and BackToTop
-       (fixed bottom-6) rides above it. */
+       (fixed bottom-6) steps aside. It used to ride above the bar, where it sat on
+       top of the page's own text at the right edge (seen on the catalog, 2026-12-06);
+       the bar is the one thing a phone needs down there. It comes back with the
+       footer, when the bar hides. */
     :global(html[data-action-bar-on]) {
       scroll-padding-bottom: calc(var(--action-bar-h, 4.5rem) + 12px);
     }
     :global(html[data-action-bar-on] .fixed.bottom-6) {
-      translate: 0 calc(-1 * var(--action-bar-h, 4.5rem));
+      display: none;
     }
   }
   @media (max-width: 359px) {

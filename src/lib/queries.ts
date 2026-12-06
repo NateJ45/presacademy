@@ -1019,7 +1019,11 @@ const FACULTY_CARD = `{
   _id, name, honorific, title, "slug": slug.current, ordination, denomination, displayOrder,
   photo${IMAGE_PROJECTION},
   "topDegree": degrees[0]{ degree, field, institution },
-  "teachingAreas": teachingAreas[]->{ _id, title, "slug": slug.current }
+  "teachingAreas": teachingAreas[]->{ _id, title, "slug": slug.current },
+  // "Teaches": up to three course titles this teacher is an instructor on, so a
+  // roster card says what you could take with them (UX pass round 2, 2026-12-06).
+  "teaches": *[_type == "course" && archived != true && references(^._id)]
+    | order(displayOrder asc, title asc)[0...3].title
 }`;
 
 export async function getFacultyPage(fetcher = sanityFetch) {
@@ -1103,11 +1107,15 @@ export async function getFacultyBySlug(slug: string) {
       affiliations[]{ _key, role, organization },
       publications[]{ _key, title, publisher, year, url },
       "coursesTaught": *[_type == "course" && archived != true && references(^._id)] | order(displayOrder asc, title asc){
-        _id, title, "slug": slug.current,
-        "teachingArea": teachingAreas[0]->title
+        _id, title, "slug": slug.current, courseCode,
+        "teachingArea": teachingAreas[0]->title,
+        // The status and price a visitor weighs, on each course row of the
+        // profile (UX pass round 2, 2026-12-06).
+        "priceTier": priceTier->{ amount, unit },
+        ${NEXT_OFFERING}
       }
     }`,
-    { slug },
+    { slug, today: TODAY() },
     null,
   );
 }

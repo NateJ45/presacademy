@@ -2778,6 +2778,14 @@ html {
   }
 }
 
+/* Catalog facet rows on phones (CourseFilters.tsx, 2026-12-06): a row with chips
+   past its right edge carries data-more and fades that edge, so a hidden
+   scrollbar no longer hides that there is more to swipe to. */
+.facet-row[data-more] {
+  -webkit-mask-image: linear-gradient(to right, #000 calc(100% - 2.5rem), transparent);
+  mask-image: linear-gradient(to right, #000 calc(100% - 2.5rem), transparent);
+}
+
 /* Portfolio filter visibility. The chips island toggles .is-filtered-out on
    non-matching items; CSS handles the fade-and-shrink so the grid stays
    considered while items leave or rejoin. */

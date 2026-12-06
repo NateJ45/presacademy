@@ -25,6 +25,7 @@ import PortableText from '@/components/PortableText';
 import FinalCta from '@/components/FinalCta.astro';
 import IntroAudio from '@/components/IntroAudio';
 import { introAudioFor } from '@/lib/intro-audio';
+import { cohortStatus } from '@/lib/course-filter';
 
 export async function getStaticPaths() {
   const slugs = await getAllFacultySlugs();
@@ -187,6 +188,44 @@ const schemas = [
             </div>
           )}
 
+          {/* Courses taught, moved up from the end of the page to sit right under
+              the person (UX pass round 2, 2026-12-06): a visitor who likes the
+              teacher sees what they could take next before the degrees and
+              publications. Each row adds the cohort status and the tier price. */}
+          {person.coursesTaught?.length > 0 && (
+            <div class="mt-l">
+              <p class="text-xs tracking-eyebrow text-foreground/80 uppercase">Courses taught</p>
+              <ul class="mt-3 grid grid-cols-1 gap-4 sm:grid-cols-2">
+                {person.coursesTaught.map((c: any) => {
+                  const facts = [
+                    cohortStatus(c.nextOffering) ?? 'New dates coming',
+                    c.priceTier?.amount != null ? `${c.priceTier.amount}` : null,
+                  ]
+                    .filter(Boolean)
+                    .join(' · ');
+                  return (
+                    <li class="list-none">
+                      <a
+                        href={`/courses/${c.slug}/`}
+                        class="card-lift group block h-full border border-t-2 border-border-soft border-t-gold p-4 no-underline"
+                      >
+                        {(c.courseCode || c.teachingArea) && (
+                          <span class="mono-detail text-gold-ink">
+                            {[c.courseCode, c.teachingArea].filter(Boolean).join(' · ')}
+                          </span>
+                        )}
+                        <p class="mt-1 font-display text-h5 text-foreground transition-colors group-hover:text-link">
+                          {c.title}
+                        </p>
+                        <p class="mt-2 text-sm text-foreground/80">{facts}</p>
+                      </a>
+                    </li>
+                  );
+                })}
+              </ul>
+            </div>
+          )}
+
           <div class="mt-l grid grid-cols-1 gap-x-10 gap-y-l sm:grid-cols-2">
             {person.degrees?.length > 0 && (
               <div>
@@ -252,29 +291,6 @@ const schemas = [
               )}
             </div>
           </div>
-
-          {person.coursesTaught?.length > 0 && (
-            <div class="mt-l">
-              <p class="text-xs tracking-eyebrow text-foreground/80 uppercase">Courses taught</p>
-              <div class="mt-3 grid grid-cols-1 gap-4 sm:grid-cols-2" data-stagger-grid>
-                {person.coursesTaught.map((c: any) => (
-                  <a
-                    href={`/courses/${c.slug}/`}
-                    class="card-lift group block border border-t-2 border-border-soft border-t-gold p-4 no-underline"
-                  >
-                    {c.teachingArea && (
-                      <span class="text-xs tracking-eyebrow text-gold-ink uppercase">
-                        {c.teachingArea}
-                      </span>
-                    )}
-                    <p class="mt-1 font-display text-h5 text-foreground transition-colors group-hover:text-link">
-                      {c.title}
-                    </p>
-                  </a>
-                ))}
-              </div>
-            </div>
-          )}
         </div>
       </div>
     </div>
