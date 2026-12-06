@@ -43,14 +43,47 @@ const categoryOrder: string[] = block?.categoryOrder?.length
   : DEFAULT_CATEGORY_ORDER;
 
 const grouped = groupFaqs(faqs, categoryOrder);
+
+// Topic links (UX pass round 2, 2026-12-06): with more than one group, a row of
+// plain links under the page header jumps to each group's heading, so a phone
+// visitor with a money question does not scroll past four other topics. Each
+// heading gets a stable id from its category name.
+const topicId = (c: string) =>
+  'faq-' +
+  String(c)
+    .toLowerCase()
+    .replace(/[^a-z0-9]+/g, '-')
+    .replace(/^-|-$/g, '');
 ---
 
 {grouped.length > 0 && (
   <section class="bg-background" aria-label={block?.landmarkLabel ?? 'Frequently asked questions'}>
+    {grouped.length > 1 && (
+      <nav aria-label="FAQ topics" class="mx-auto max-w-3xl px-m pt-section-md">
+        <p class="mono-detail text-foreground/70">Jump to</p>
+        <ul class="mt-2 flex flex-wrap gap-x-5 gap-y-1">
+          {grouped.map((group) => (
+            <li>
+              <a
+                href={`#${topicId(group.category)}`}
+                class="hit-44 relative font-display text-lg text-link underline underline-offset-4 hover:text-primary-dark"
+              >
+                {group.category}
+              </a>
+            </li>
+          ))}
+        </ul>
+      </nav>
+    )}
     <div class="mx-auto max-w-3xl space-y-section-md px-m py-section-lg" data-stagger-grid>
       {grouped.map((group) => (
         <div>
-          <h2 class="mb-m font-display text-h3 text-foreground">{group.category}</h2>
+          <h2
+            id={topicId(group.category)}
+            class="mb-m scroll-mt-24 font-display text-h3 text-foreground"
+          >
+            {group.category}
+          </h2>
           <div class="divide-y divide-border-soft border-t border-b border-border-soft">
             {group.items.map((f: any) => (
               <details class="group py-m">
