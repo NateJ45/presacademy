@@ -199,7 +199,7 @@ const schemas = [
                 {person.coursesTaught.map((c: any) => {
                   const facts = [
                     cohortStatus(c.nextOffering) ?? 'New dates coming',
-                    c.priceTier?.amount != null ? `${c.priceTier.amount}` : null,
+                    c.priceTier?.amount != null ? `$${c.priceTier.amount}` : null,
                   ]
                     .filter(Boolean)
                     .join(' · ');
