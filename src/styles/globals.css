@@ -2786,6 +2786,15 @@ html {
   mask-image: linear-gradient(to right, #000 calc(100% - 2.5rem), transparent);
 }
 
+/* Event occurrence dates (RuledListBlock, 2026-12-06): a middle dot between
+   the dates that are showing, so "Tue, Jan 5 · Tue, Feb 2" does not run
+   together. Hidden (past) dates are skipped by the :not(.hidden) chain. */
+.occurrences time:not(.hidden) ~ time:not(.hidden)::before {
+  content: '·';
+  margin-right: 0.5rem;
+  opacity: 0.6;
+}
+
 /* Portfolio filter visibility. The chips island toggles .is-filtered-out on
    non-matching items; CSS handles the fade-and-shrink so the grid stays
    considered while items leave or rejoin. */
