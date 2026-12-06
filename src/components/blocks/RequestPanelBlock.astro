@@ -51,9 +51,40 @@ const pillPrimary = pillClasses(
         </p>
         <h2 class="mt-2 font-display text-h3 text-foreground">{block?.requestHeadline}</h2>
         <p class="mt-3 text-foreground/80">{block?.requestBody}</p>
+        {/* Phones and tablets: the intro call sits in the aside, which stacks
+            UNDER the form, so the softer ask was a whole form away. One plain
+            line here offers it before the first field (2026-12-06). From lg the
+            aside is beside the form and this line hides. */}
+        <p class="mt-3 text-foreground/80 lg:hidden">
+          Rather talk first?{' '}
+          {calendlyUrl ? (
+            <a
+              href={calendlyUrl}
+              target="_blank"
+              rel="noopener noreferrer"
+              class="hit-44 relative font-semibold text-link underline underline-offset-4 hover:text-primary-dark"
+            >
+              Book a free intro
+            </a>
+          ) : (
+            <a
+              href={`mailto:${fallbackEmail}`}
+              class="hit-44 relative font-semibold text-link underline underline-offset-4 hover:text-primary-dark"
+            >
+              Email to set up an intro
+            </a>
+          )}
+        </p>
       </div>
       <div class="mt-l">
-        <FormBlock form={block?.form} fallbackEmail={fallbackEmail} fallbackLabel="Email us" />
+        {/* The block's own heading above names the form, so the form's heading
+            and intro (the same sentence again) are skipped when one is set. */}
+        <FormBlock
+          form={block?.form}
+          fallbackEmail={fallbackEmail}
+          fallbackLabel="Email us"
+          hideHeading={Boolean(block?.requestHeadline)}
+        />
       </div>
     </div>
 
