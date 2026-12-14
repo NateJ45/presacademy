@@ -142,8 +142,9 @@ the Westminster Standards and the Book of Confessions."`
 - **Switch on the Studio kit's server half** (2026-10-18, starter cards 106 to 120).
   The kit is live without these; each piece says "not set up yet" in plain words
   until its setting exists. In order of value:
-  1. **Visitors on Home** (card 115). In Cloudflare, add a Web Analytics site for
-     presbyterianacademy.org (the site has no beacon today), then: a token with ONE
+  1. **Visitors on Home** (card 115). Web Analytics is on for
+     presbyterianacademy.org (manual JS snippet and the `PUBLIC_CF_ANALYTICS_TOKEN` build
+     variable, both done 2026-12-14, so visits are counted). Still to do: a token with ONE
      permission, **Account · Account Analytics · Read**
      (`npx wrangler secret put CF_ANALYTICS_TOKEN`, never in a file), and the site
      tag as a `CF_WEB_ANALYTICS_SITE_TAG` var in `wrangler.jsonc` (`CF_ACCOUNT_ID`
