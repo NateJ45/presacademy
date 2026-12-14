@@ -254,7 +254,7 @@ The items below apply to any project built on this starter. Replace the angle-br
 
 - [x] Forms: since 2026-10-13 every Sanity-built form posts to the site's own `/api/contact/` endpoint (D1 `presacademy-contact`, Cloudflare Email Routing, Turnstile). See "Form submissions" below. Still open: the verified destination address and the live `notified = 1` test (`docs/PENDING.md`).
 - [ ] Calendly: set `PUBLIC_CALENDLY_URL` env var to the real booking URL
-- [ ] Cloudflare Web Analytics: create a site, add the token to `wrangler.jsonc`
+- [x] Cloudflare Web Analytics: on since 2026-12-14 (manual JS snippet, not Automatic setup, so Cloudflare injects nothing). The beacon token is the `PUBLIC_CF_ANALYTICS_TOKEN` build variable in Workers Builds. It is not in `wrangler.jsonc`.
 - [x] Google Analytics 4: live since 2026-10-04 (`PUBLIC_GA_ID` = `G-1S5Z7MGZ9J`, GA4 property 557366198), set as a BUILD variable in Cloudflare Workers Builds. The Privacy Policy stored in Sanity (the `privacyBody` section of `privacyPage`) names Google Analytics and its cookies; keep that true if analytics ever changes.
 
 **Seed + populate content:**
@@ -278,9 +278,9 @@ The Studio is the Academy's admin (starter cards 106 to 120, adopted 2026-10-18)
 
 ### Visitor numbers (Home's Visitors card, PORTS.md card 115)
 
-Home's Visitors card reads Cloudflare Web Analytics through `/api/studio/visitors/` (signed-in Studio members only). It replaced the old Site stats tool (Workers request counts) on 2026-10-18. Web Analytics is not on for this site yet (no beacon in the pages), so:
+Home's Visitors card reads Cloudflare Web Analytics through `/api/studio/visitors/` (signed-in Studio members only). It replaced the old Site stats tool (Workers request counts) on 2026-10-18. Web Analytics is on (manual JS snippet since 2026-12-14; the site renders its own beacon, which skips automated browsers and local addresses, starter card 239). Steps 2 to 6 below are still open; step 1 is done:
 
-1. **Turn on Web Analytics** for presbyterianacademy.org (Cloudflare dashboard, Analytics & Logs, Web Analytics, Add a site). The beacon token it shows goes in `PUBLIC_CF_ANALYTICS_TOKEN` as a **build** variable in Cloudflare Workers Builds, so visits are counted at all. That is NOT the site tag.
+1. **Done 2026-12-14: Web Analytics is on** for presbyterianacademy.org, and its beacon token is set as the `PUBLIC_CF_ANALYTICS_TOKEN` **build** variable in Cloudflare Workers Builds, so visits are counted. That is NOT the site tag.
 2. **Find the site tag.** Open the site in Web Analytics: the address bar ends in `siteTag~in=<32 characters>`.
 3. **Create the read-only token.** My Profile, API Tokens, Create Token, Create Custom Token: one permission row, **Account**, **Account Analytics**, **Read**; Account Resources: Include, this account. Copy it once.
 4. **Give it to the Worker as a secret** (never in the repo or in chat): `npx wrangler secret put CF_ANALYTICS_TOKEN`. Keep a copy in 1Password.
