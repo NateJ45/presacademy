@@ -126,13 +126,14 @@ export const guides: Guide[] = [
         items: [
           '**Home**: where the Studio opens. The term you are working on and its courses, what needs you, whether your last change is on the website yet, and what is coming up.',
           '**Quick update**: short forms for the jobs you do from a phone: a notice, an event, a new deadline.',
+          '**Messages**: what people sent through the website forms, with a status you can set.',
           '**The term**: Terms, Courses and Events, and **New term**, the start-of-term checklist, in order.',
           '**The school**: Faculty, Tracks, Teaching areas, Pricing tiers and Testimonials.',
           '**The website**: Pages, Live preview, Notices, Questions, Forms, Media and Content.',
           '**Live preview**: the website as visitors will see it, with your unpublished changes in place. Click any words to edit them there.',
           '**Media**: every photo you have uploaded, in one searchable place.',
           '**Content**: every list in one place, with the two that have no line of their own: **Site Settings** (the name, contact details and menus) and the **Trash** (things you deleted wait there, and one click brings them back).',
-          '**The office**: Messages (what people sent through the website forms) and Checkup (anything that needs fixing, with a button to go straight to it).',
+          '**The office**: Checkup (anything that needs fixing, with a button to go straight to it).',
           '**Site Guide**: these guides, searchable and printable, at the foot of the menu.',
         ],
       },
@@ -1901,7 +1902,7 @@ guides.push(
     body: [
       {
         kind: 'p',
-        text: 'Beside your account at the top there is a short line that says how the website is doing. It reads the same thing as the **Your website** card on Home, so the two always agree.',
+        text: 'At the top right, under your account, there is a thin line that says how the website is doing. It reads the same thing as the **Your website** card on Home, so the two always agree.',
       },
       {
         kind: 'bullets',

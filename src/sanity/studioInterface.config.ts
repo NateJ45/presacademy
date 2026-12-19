@@ -30,12 +30,18 @@ import { AcademyMasthead } from './components/AcademyMasthead';
 
 const SEO = ['seoTitle', 'seoDescription', 'seoImage', 'hideFromSearch'];
 
+/** Archived documents keep to Trash and "Archived and older deleted items", as in the desk's lists. */
+const KEPT = 'archived != true';
 /** Today as "YYYY-MM-DD", for comparing with a term's plain dates in GROQ. */
 const TODAY = 'string::split(string(now()), "T")[0]';
 /** The terms being worked on: open for enrollment or in session, else the next to begin. */
 const RUNNING = '*[_type == "term" && status in ["open", "inSession"]]._id';
 const NEXT = `*[_type == "term" && status != "closed" && startDate >= ${TODAY}] | order(startDate asc)[0]._id`;
 const ON_THIS_TERM = `coalesce(count(offerings[term._ref in ${RUNNING} || (count(${RUNNING}) == 0 && term._ref == ${NEXT})]), 0) > 0`;
+
+/** An event whose last hour has passed. One with no date, or a recurring one, is never over. */
+const EVENT_OVER =
+  'eventType != "recurring" && defined(start) && dateTime(coalesce(end, start)) < dateTime(now())';
 
 const GOOGLE = (one: string, fallback?: string) =>
   ({
@@ -60,7 +66,8 @@ export const studioInterfaceConfig: StudioInterfaceConfig = {
     brand: AcademyMasthead,
     markShape: 'plain',
     groups: [
-      { title: '', tools: ['home', 'quick-update'] },
+      // Messages sits here, not with the office: answering them is the first job of the day.
+      { title: '', tools: ['home', 'quick-update', 'messages'] },
       {
         title: 'The term',
         tools: [
@@ -92,7 +99,7 @@ export const studioInterfaceConfig: StudioInterfaceConfig = {
           'structure',
         ],
       },
-      { title: 'The office', tools: ['messages', 'checkup', 'report'] },
+      { title: 'The office', tools: ['checkup', 'report'] },
     ],
     hints: {
       structure: 'Every list and page on the website, Site Settings and the Trash',
@@ -214,8 +221,8 @@ export const studioInterfaceConfig: StudioInterfaceConfig = {
         explain: 'Every course the Academy teaches, and the terms it runs in.',
         tabs: [
           'all',
-          { key: 'this-term', label: 'This term', filter: ON_THIS_TERM },
-          { key: 'no-term', label: 'Not on a term', filter: '!defined(offerings[0])' },
+          { key: 'this-term', label: 'This term', filter: `${KEPT} && ${ON_THIS_TERM}` },
+          { key: 'no-term', label: 'Not on a term', filter: `${KEPT} && !defined(offerings[0])` },
           'drafts',
         ],
         extraLabel: 'Runs in',
@@ -239,12 +246,12 @@ export const studioInterfaceConfig: StudioInterfaceConfig = {
           {
             key: 'ahead',
             label: 'Now and ahead',
-            filter: `status != "closed" && coalesce(endDate, startDate) >= ${TODAY}`,
+            filter: `${KEPT} && status != "closed" && coalesce(endDate, startDate) >= ${TODAY}`,
           },
           {
             key: 'past',
             label: 'Past',
-            filter: `status == "closed" || coalesce(endDate, startDate) < ${TODAY}`,
+            filter: `${KEPT} && (status == "closed" || coalesce(endDate, startDate) < ${TODAY})`,
           },
         ],
         defaultSort: { key: 'date', dir: 'desc' },
@@ -259,9 +266,21 @@ export const studioInterfaceConfig: StudioInterfaceConfig = {
         title: 'Events',
         one: 'event',
         explain: 'Information sessions, lectures, workshops and term starts.',
-        tabs: ['coming', 'past', 'drafts', 'all'],
-        extraLabel: 'Kind',
-        groq: { extra: 'category' },
+        // The tabs are the Academy's own, because an event with no date ("Monthly information
+        // session") is an ongoing one: it belongs with what is coming, never with the past.
+        tabs: [
+          { key: 'ahead', label: 'Coming up', filter: `${KEPT} && !(${EVENT_OVER})` },
+          { key: 'gone', label: 'Past', filter: `${KEPT} && ${EVENT_OVER}` },
+          'drafts',
+          'all',
+        ],
+        defaultTab: 'ahead',
+        tabSort: {
+          ahead: { key: 'date', dir: 'asc' },
+          gone: { key: 'date', dir: 'desc' },
+        },
+        // No second column: the event's name needs the room.
+        extraLabel: null,
       },
       facultyMember: {
         title: 'Faculty',
@@ -270,7 +289,7 @@ export const studioInterfaceConfig: StudioInterfaceConfig = {
         explain: 'Everyone who teaches. “Change the order” sets the order the site shows them in.',
         tabs: ['all', 'live', 'drafts'],
         extraLabel: 'Role',
-        groq: { extra: 'title' },
+        groq: { title: 'name', extra: 'title' },
       },
       announcement: {
         title: 'Notices',
@@ -281,18 +300,18 @@ export const studioInterfaceConfig: StudioInterfaceConfig = {
           {
             key: 'up-now',
             label: 'Up now',
-            filter:
-              'enabled == true && (!defined(startDate) || startDate <= now()) && (!defined(endDate) || endDate > now())',
+            filter: `${KEPT} && enabled == true && (!defined(startDate) || dateTime(startDate) <= dateTime(now())) && (!defined(endDate) || dateTime(endDate) > dateTime(now()))`,
           },
-          { key: 'ended', label: 'Ended', filter: 'defined(endDate) && endDate <= now()' },
+          {
+            key: 'ended',
+            label: 'Ended',
+            filter: `${KEPT} && defined(endDate) && dateTime(endDate) <= dateTime(now())`,
+          },
           'drafts',
         ],
-        groq: {
-          title: 'coalesce(message, title)',
-          extra:
-            'select(enabled != true => "Switched off", style == "urgent" => "Urgent", style == "special" => "Special", "Info")',
-        },
-        extraLabel: 'Kind',
+        // The message is what people look for, so it gets the room.
+        extraLabel: null,
+        groq: { title: 'coalesce(message, title)' },
       },
       page: {
         title: 'Pages',

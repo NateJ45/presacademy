@@ -59,8 +59,11 @@
   font-weight: 400;
   color: var(--ash-ink);
 }
-:root .ash-nav .ash-item {
+:root .ash-item {
   border-radius: 2px;
+}
+:root .ash-badge {
+  box-sizing: border-box;
 }
 /* A dotted leader from the name to its count, as a contents page has. */
 :root .ash-nav .ash-item:has(.ash-item__time) .ash-item__label {
@@ -86,9 +89,13 @@
   color: var(--ash-ink);
   font-weight: 600;
 }
-:root .ash-rail[data-collapsed] .ash-group__title {
-  border: 0;
+/* Folded to icons, a heading is only a hairline. */
+:root [data-collapsed] .ash-rail .ash-nav .ash-group__title {
+  height: 1px;
+  padding: 0;
   margin: 8px 10px 6px;
+  border: 0;
+  font-size: 0;
 }
 
 /* ---------- Home ---------- */
@@ -325,4 +332,60 @@
 .pa-dates__what {
   font-size: 13px;
   color: var(--si-muted);
+}
+
+/* Round corners are for buttons; the picture of the website is not one. */
+:root .ahm-shot,
+:root .ahm-site__problem {
+  border-radius: 4px;
+}
+
+/* ---- Lists: a ruled page, not a boxed table ----
+   The public catalog prints its listings between a heavy rule and hairlines, with the labels
+   in Plex Mono. The lists here are set the same way, on the page's own paper. */
+:root .ct .ct-table {
+  border: 0;
+  border-top: 2px solid var(--ui-ink);
+  border-bottom: 1px solid var(--ui-ink);
+  border-radius: 0;
+  background: transparent;
+}
+:root .ct .ct-row {
+  padding-inline: 8px;
+}
+:root .ct .ct-row--head {
+  background: transparent;
+}
+:root .ct .ct-hcell {
+  font-family: var(--pa-plex);
+  font-weight: 400;
+  letter-spacing: 0.04em;
+  color: var(--ui-ink);
+}
+:root .ct .ct-thumb {
+  border-radius: 2px;
+}
+/* No cover to show: leave the space quiet instead of drawing an empty box. */
+:root .ct .ct-thumb--none {
+  border-color: transparent;
+  background: transparent;
+}
+/* The views are underlined words, like the tabs of a catalog, rather than filled pills. */
+:root .ct .ct-tab {
+  padding-inline: 10px;
+  border-radius: 2px;
+}
+:root .ct .ct-tab:is([aria-selected='true'], [aria-pressed='true']) {
+  background: transparent;
+  color: var(--ui-heading);
+  box-shadow: inset 0 -2px 0 var(--si-rail-mark);
+}
+:root .ct .ct-tab small,
+:root .ct .ct-count {
+  font-family: var(--pa-plex);
+  font-weight: 400;
+}
+:root .ct .ct-tab small {
+  padding: 0 0 0 2px;
+  background: transparent;
 }

@@ -15,7 +15,8 @@ The tools behind it: `studio-kit.md`.
 
 **Where the build differs from the design below.** A table has one extra column, so the fuller
 "as a table" lists stay beside the new ones. Faculty's drag order is its own list, "Change the order".
-Sanity's field comments stay on, because `OPERATIONS.md` tells the school to use them. Sanity's Tasks are
+Messages sits with Home and Quick update at
+the head of the menu, so it shows without scrolling. Sanity's field comments stay on, because `OPERATIONS.md` tells the school to use them. Sanity's Tasks are
 off. To go back to Sanity's own frame: `enabled: false` in the config.
 
 ## The idea
