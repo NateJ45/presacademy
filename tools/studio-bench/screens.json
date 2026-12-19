@@ -1,0 +1,13 @@
+{
+  "courses": "structure/catalog;course",
+  "terms": "structure/catalog;term",
+  "events": "structure/event",
+  "faculty": "structure/facultyMember",
+  "faculty-order": "structure/facultyMember;facultyMember-order",
+  "notices": "structure/content;announcement",
+  "pages": "structure/pages",
+  "content": "structure/content",
+  "quick": "quick-update",
+  "new-term": "term-setup",
+  "preview": "presentation"
+}

@@ -5,7 +5,7 @@
 // root; the trailing default-list filter is a safety net for any future type
 // that hasn't been placed (and hides sanity-plugin-media's media.* types).
 //
-// Home, the Site Guide and the Checkup are top-bar tools from the Studio kit
+// Home, the Site Guide and the Checkup are tools in the side menu from the Studio kit
 // (src/sanity/kit/, settings in kit.config.ts, PORTS.md card 106). They
 // replaced the desk's old Welcome pane and "How This Works" list on
 // 2026-10-18, so the desk is only the content.
@@ -21,6 +21,11 @@
 //    Archive in the live preview's page list, and by the pre-2026-10-18
 //    delete) still keeps documents out of every list here and off the site;
 //    those are under "Older deleted items" at the bottom.
+//  - A list becomes a table in the interface (src/sanity/interface/) when its id is
+//    its document type and it comes from collection(). A drag-to-order list stays a
+//    drag list, so Faculty has both: the table, and "Change the order" beside it.
+//    Both Faculty and Events are folders named after their type, so old links to
+//    `structure/event` and `structure/facultyMember` still land on the list.
 //  - Icons come from the brand icon registry (brandIcons.tsx, card 119): a
 //    type's icon by meaning, drawn as a tiny course cover where the brand has
 //    art for it.
@@ -138,8 +143,8 @@ const tablesFor = (S: StructureBuilder, type: string) =>
 // Year-scoped Events (ported from the WCP site's yearScopedList, 2026-08-31)
 // =============================================================================
 // Events accumulate forever. A flat list means a year-three editor scrolls
-// past dozens of dead rows to find this term's, so Events opens as "This
-// school year" (the default view) plus one pane per past year, with an
+// past dozens of dead rows to find this term's, so the Events table opens on
+// what is coming up, with one pane per school year beside it and an
 // Everything list at the bottom. Nothing moves or archives; this is
 // presentation only, and every pane keeps soft-deleted events out of sight
 // (NOT_ARCHIVED, same as collection()). School years run Aug 1 to Jul 31 and
@@ -152,7 +157,7 @@ const currentFallYear = (): number => {
 };
 const yearLabel = (y: number): string => `${y}–${String((y + 1) % 100).padStart(2, '0')}`;
 
-function yearScopedEvents(S: StructureBuilder) {
+function yearScopedEvents(S: StructureBuilder, context: StructureResolverContext) {
   const icon = typeIcon('event');
   const fall = currentFallYear();
   // An UNDATED event is an ongoing one ("Monthly info session", "Visit a
@@ -190,6 +195,15 @@ function yearScopedEvents(S: StructureBuilder) {
         .id('event')
         .title('Events')
         .items([
+          collection(
+            S,
+            context,
+            'event',
+            'Events',
+            'Information sessions, lectures, workshops and term starts. Each one shows until its day has passed.',
+            'Add the first event',
+          ),
+          S.divider().title('By school year'),
           yearPane(fall, `This school year (${yearLabel(fall)})`),
           ...(past.length > 0 ? [S.divider().title('Past years'), ...past] : []),
           S.divider(),
@@ -282,17 +296,36 @@ const fullDesk = (S: StructureBuilder, context: StructureResolverContext) =>
             ]),
         ),
 
-      // People: faculty. Drag-to-reorder; the order is the site's order.
-      orderableDocumentListDeskItem({
-        type: 'facultyMember',
-        id: 'facultyMember',
-        title: 'Faculty',
-        icon: typeIcon('facultyMember'),
-        filter: NOT_ARCHIVED,
-        S,
-        context,
-      }),
-      ...tablesFor(S, 'facultyMember'),
+      // People: faculty. The list, then the same people to drag into the site's order.
+      S.listItem()
+        .title('Faculty')
+        .id('facultyMember')
+        .icon(typeIcon('facultyMember'))
+        .child(
+          S.list()
+            .id('facultyMember')
+            .title('Faculty')
+            .items([
+              collection(
+                S,
+                context,
+                'facultyMember',
+                'Faculty',
+                'Everyone who teaches at the Academy, with their photo, role and bio.',
+                'Add the first faculty member',
+              ),
+              orderableDocumentListDeskItem({
+                type: 'facultyMember',
+                id: 'facultyMember-order',
+                title: 'Change the order',
+                icon: typeIcon('facultyMember'),
+                filter: NOT_ARCHIVED,
+                S,
+                context,
+              }),
+              ...tablesFor(S, 'facultyMember'),
+            ]),
+        ),
 
       S.divider(),
 
@@ -354,7 +387,7 @@ const fullDesk = (S: StructureBuilder, context: StructureResolverContext) =>
       S.divider(),
 
       // Events: info sessions, lectures, workshops, term starts shown on /events.
-      yearScopedEvents(S),
+      yearScopedEvents(S, context),
 
       S.divider(),
 

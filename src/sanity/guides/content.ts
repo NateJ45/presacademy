@@ -96,7 +96,7 @@ export const guides: Guide[] = [
     category: 'Start here',
     title: 'Start here: how it all works',
     icon: 'guide',
-    lead: 'The big picture: what this Studio is, how your changes reach the live website, and how the left menu is organized.',
+    lead: 'The big picture: what this Studio is, how your changes reach the live website, and how the side menu is organized.',
     diy: 'self',
     body: [
       { kind: 'h', text: 'The Studio vs. the website' },
@@ -109,39 +109,40 @@ export const guides: Guide[] = [
         kind: 'callout',
         tone: 'positive',
         title: 'You cannot break the live site just by editing.',
-        text: 'While you type, your changes save automatically as a private **draft** that only Studio users can see. The website does not change until you click the `Publish` button at the bottom right. So click around, try things, and only publish when it looks right.',
+        text: 'While you type, your changes save automatically as a private **draft** that only Studio users can see. The website does not change until you click the `Publish` button in the bar at the top of what you are editing. So click around, try things, and only publish when it looks right.',
       },
       { kind: 'h', text: 'When your change shows up on the website' },
       {
         kind: 'p',
         text: 'When you click `Publish`, the website rebuilds itself and your change appears a few minutes later, not the instant you publish. Re-read your text here before you publish, then open the website in another browser tab after the rebuild to see it live.',
       },
-      { kind: 'h', text: 'The top bar, left to right' },
+      {
+        kind: 'p',
+        text: 'The **side menu** holds everything, in groups. On a phone, the menu button at the top left opens it. The number at the end of a line is how many there are.',
+      },
+      { kind: 'h', text: 'The side menu, top to bottom' },
       {
         kind: 'bullets',
         items: [
-          '**Home**: where the Studio opens. What to do this term and this week, whether your last change is on the website yet, a Fix-it list, the pages you can change and how many people visited.',
+          '**Home**: where the Studio opens. The term you are working on and its courses, what needs you, whether your last change is on the website yet, and what is coming up.',
           '**Quick update**: short forms for the jobs you do from a phone: a notice, an event, a new deadline.',
-          '**Content**: every page and list on the website (the left menu below).',
+          '**The term**: Terms, Courses and Events, and **New term**, the start-of-term checklist, in order.',
+          '**The school**: Faculty, Tracks, Teaching areas, Pricing tiers and Testimonials.',
+          '**The website**: Pages, Live preview, Notices, Questions, Forms, Media and Content.',
           '**Live preview**: the website as visitors will see it, with your unpublished changes in place. Click any words to edit them there.',
-          '**Messages**: what people sent through the website forms, with a status you can set.',
-          '**New term**: the start-of-term checklist, in order.',
-          '**Site Guide**: these guides, searchable and printable.',
-          '**Checkup**: anything that needs fixing, with a button to go straight to it.',
+          '**Media**: every photo you have uploaded, in one searchable place.',
+          '**Content**: every list in one place, with the two that have no line of their own: **Site Settings** (the name, contact details and menus) and the **Trash** (things you deleted wait there, and one click brings them back).',
+          '**The office**: Messages (what people sent through the website forms) and Checkup (anything that needs fixing, with a button to go straight to it).',
+          '**Site Guide**: these guides, searchable and printable, at the foot of the menu.',
         ],
       },
-      { kind: 'h', text: 'The left menu (Content), top to bottom' },
+      { kind: 'h', text: 'The bar across the top' },
       {
         kind: 'bullets',
         items: [
-          '**Site Settings**: the site-wide basics (name, contact details, menus).',
-          '**Pages**: the fixed pages of your site (Home, About, Courses, and so on). One of each, plus **Custom pages** you build yourself.',
-          '**Catalog**: the course library and what supports it (Courses, Terms, Teaching Areas, Pricing Tiers).',
-          '**Faculty**: the people who teach, each with a short scholarly profile.',
-          '**Content**: reusable lists you add to over time (Testimonials, FAQ, Forms, Announcements).',
-          '**Events**: info sessions, open lectures, workshops, and term starts shown on the Events page.',
-          '**Trash**: things you deleted wait here, and one click brings them back.',
-          '**Media** (in the top bar): every photo you have uploaded, in one searchable place.',
+          '**Search**: finds a page, a course, a person or a screen by name. Ctrl+K opens it from anywhere (Command+K on a Mac).',
+          '**New**: starts a course, an event, a notice and the rest.',
+          '**Your account**: light or dark, and signing out.',
         ],
       },
       {
@@ -167,7 +168,7 @@ export const guides: Guide[] = [
       {
         kind: 'bullets',
         items: [
-          '**Publish**: make your change live on the website. The green `Publish` button sits at the bottom right of every document.',
+          '**Publish**: make your change live on the website. The green `Publish` button sits in the bar at the top of every document.',
           '**Draft**: a saved change that is not live yet. While you type, the Studio saves a draft automatically. A colored dot next to a document means it has unpublished edits.',
           '**Unpublish**: take a document off the live site without losing it. It stays in the Studio as a draft, ready to publish again.',
         ],
@@ -289,7 +290,7 @@ export const guides: Guide[] = [
         kind: 'callout',
         tone: 'primary',
         title: 'The preview is editable too',
-        text: 'Open **Preview** (the eye icon at the top) and you get the page as visitors see it, beside the fields. Hover a section there and it outlines. **Right-click inside the outline** for the section menu: add a section above or below it (with pictures of each kind), duplicate it, move it, or remove it. The small tag at the outline’s corner is a handle you can drag. Click any words to jump to the box that holds them. Everything you do in the picture lands in the same fields, so use whichever feels easier, and `Publish` when you are happy.',
+        text: 'Open **Live preview** from the side menu and you get the page as visitors see it, beside the fields. Hover a section there and it outlines. **Right-click inside the outline** for the section menu: add a section above or below it (with pictures of each kind), duplicate it, move it, or remove it. The small tag at the outline’s corner is a handle you can drag. Click any words to jump to the box that holds them. Everything you do in the picture lands in the same fields, so use whichever feels easier, and `Publish` when you are happy.',
       },
       { kind: 'h', text: 'The empty-box rule (friendly and important)' },
       {
@@ -376,7 +377,7 @@ export const guides: Guide[] = [
       },
       {
         kind: 'p',
-        text: 'Open **Preview** (the eye icon at the top). The list down the left side is every page on the site. Beside each page you built yourself there is a `⋯` button, and everything below lives in it. The fixed pages (Home, About, Courses and the rest) have no `⋯`, because there is only ever one of each: nothing to copy, nothing to put away.',
+        text: 'Open **Live preview** from the side menu. The list down the left side is every page on the site. Beside each page you built yourself there is a `⋯` button, and everything below lives in it. The fixed pages (Home, About, Courses and the rest) have no `⋯`, because there is only ever one of each: nothing to copy, nothing to put away.',
       },
       { kind: 'h', text: 'Copy a page' },
       {
@@ -507,7 +508,7 @@ export const guides: Guide[] = [
       {
         kind: 'steps',
         items: [
-          'Open **Preview** (the eye icon at the top) and find the page in the list on the left.',
+          'Open **Live preview** from the side menu and find the page in the list on the left.',
           'Click the small share button beside it. The link is copied to your clipboard right away.',
           'Paste it into an email or a text message.',
         ],
@@ -962,7 +963,7 @@ export const guides: Guide[] = [
       {
         kind: 'steps',
         items: [
-          'Open **Preview** (the eye icon at the top) and find the page in the list on the left.',
+          'Open **Live preview** from the side menu and find the page in the list on the left.',
           'Click the `⋯` beside it, then **Add to menu**. A link to that page is added to the end of the top menu, using the page name as its label.',
           'Rows already in the menu show a small **In menu** note, and their `⋯` offers **Remove from menu** instead.',
           'To rename it or move it up the row, open Site Settings as above. The order and the wording live there.',
@@ -1027,7 +1028,7 @@ export const guides: Guide[] = [
         kind: 'callout',
         tone: 'positive',
         title: 'Easiest from the page picture',
-        text: 'Open **Preview** (the eye icon at the top) and click the header or the footer on the page itself. Site Settings opens beside it, and your menu changes show up in the picture as you make them.',
+        text: 'Open **Live preview** from the side menu and click the header or the footer on the page itself. Site Settings opens beside it, and your menu changes show up in the picture as you make them.',
       },
       {
         kind: 'seealso',
@@ -1099,7 +1100,7 @@ export const guides: Guide[] = [
     lead: 'How to upload, crop, and describe photos so they look sharp and work for everyone.',
     diy: 'self',
     body: [
-      { kind: 'path', items: ['Media (top bar)'], link: { tool: 'media' } },
+      { kind: 'path', items: ['Media'], link: { tool: 'media' } },
       { kind: 'h', text: 'Add a photo' },
       {
         kind: 'steps',
@@ -1138,7 +1139,7 @@ export const guides: Guide[] = [
       { kind: 'h', text: 'The Media library' },
       {
         kind: 'p',
-        text: 'The **Media** icon in the top bar holds every photo you have uploaded. Search, tag, and reuse photos there instead of uploading the same picture twice.',
+        text: '**Media** in the side menu holds every photo you have uploaded. Search, tag, and reuse photos there instead of uploading the same picture twice.',
       },
     ],
   },
@@ -1299,7 +1300,7 @@ export const guides: Guide[] = [
       {
         kind: 'steps',
         items: [
-          'Open **Faculty** in the left menu, then `+`.',
+          'Click **Faculty** in the side menu, then `New faculty member`.',
           'Enter the **Name**, and an **Honorific** if there is one, like "Dr.", "The Rev.", or "The Rev. Dr.". It shows before the name.',
           'Write the **Teaching role** in plain English, like "Teacher of Scripture". Not endowed-chair language.',
           'Add a **Portrait** with alt text.',
@@ -1354,7 +1355,7 @@ export const guides: Guide[] = [
         kind: 'callout',
         tone: 'positive',
         title: 'Drag to set the order',
-        text: 'The Faculty list is drag-to-reorder: the order you set in the list is the order the site shows. Drag a person by the handle to move them.',
+        text: 'Open **Faculty** and click **Change the order** over the list. Drag a person by the handle to move them: the order you set there is the order the site shows.',
       },
       { kind: 'seealso', items: ['Add or edit a course'] },
     ],
@@ -1398,7 +1399,7 @@ export const guides: Guide[] = [
         kind: 'callout',
         tone: 'positive',
         title: 'There is a checklist for the season change',
-        text: 'When a new term is coming, the `New term` tool in the top bar walks the whole rollover in order: create the term, update the courses, check pricing, and post the term-start event.',
+        text: 'When a new term is coming, `New term` in the side menu walks the whole rollover in order: create the term, update the courses, check pricing, and post the term-start event.',
       },
       { kind: 'seealso', items: ['Add or edit a course', 'Open a new term', 'Close a term'] },
     ],
@@ -1419,13 +1420,13 @@ export const guides: Guide[] = [
       { kind: 'path', items: ['Events', '+ New event'], link: { pane: 'event' } },
       {
         kind: 'p',
-        text: 'The Events list opens on **This school year**, with one folder per past year behind it and an **Everything** list at the bottom, so this term’s events are always on top, however many years pile up.',
+        text: 'The Events list opens on **Coming up**, with the next one first. The tabs over it show the past ones and your drafts, and the links beside its name open one school year at a time, so this term’s events are always on top, however many years pile up.',
       },
       { kind: 'h', text: 'Add an event' },
       {
         kind: 'steps',
         items: [
-          'In the left menu, click **Events**, then the `+` button to start a new one.',
+          'In the side menu, click **Events**, then `New event`.',
           'Fill in the **Event title**.',
           'Choose a **Type**: **Recurring** for something that repeats (a monthly info session) so it always shows, or **One-time** for a single date, which drops off the upcoming list once it passes.',
           'Pick a **Category** (Info session, Open lecture, Workshop, Webinar / Online, Term start, Application deadline, Community, or Other), and a **Who it is for** audience if you like.',
@@ -1447,7 +1448,7 @@ export const guides: Guide[] = [
         items: [
           'Click **Events**, then click the event in the list.',
           'Change whatever you need, then click `Publish` again.',
-          'To take it down, open it and choose `Unpublish` (keeps a saved copy) or `Move to Trash` (you can bring it back from the **Trash** at the bottom of the left menu).',
+          'To take it down, open it and choose `Unpublish` (keeps a saved copy) or `Move to Trash` (you can bring it back from the **Trash**, under **Content**).',
         ],
       },
       {
@@ -1469,14 +1470,14 @@ export const guides: Guide[] = [
     body: [
       {
         kind: 'path',
-        items: ['Content', 'Announcements', '+ New announcement'],
+        items: ['Notices', '+ New notice'],
         link: { pane: 'content;announcement' },
       },
       { kind: 'h', text: 'Put up an announcement' },
       {
         kind: 'steps',
         items: [
-          'Open **Content**, then **Announcements**, then `+`.',
+          'Click **Notices** in the side menu, then `New notice`.',
           'Type your **Message**. Keep it to one short line.',
           'Add a **Link** if people should click through (optional). A good use: "Fall registration is open" pointing at /courses.',
           'Pick a **Style**: Info for normal notices, Special for good news, Urgent for closings or weather.',
@@ -1495,12 +1496,12 @@ export const guides: Guide[] = [
         kind: 'callout',
         tone: 'primary',
         title: 'Only one shows at a time',
-        text: 'If several are enabled, the site shows the current one based on the dates. You do not have to delete old announcements, just disable them. (The `Checkup` tool in the top bar flags any left on past their end date.)',
+        text: 'If several are enabled, the site shows the current one based on the dates. You do not have to delete old announcements, just disable them. (`Checkup` in the side menu flags any left on past their end date.)',
       },
       { kind: 'h', text: 'See it before it goes out' },
       {
         kind: 'p',
-        text: 'Open any page and click the `Presentation` tab. The banner appears at the top of the preview exactly where it will sit on the real site, drafts included, so you can read it in place before you publish. Click the banner in the preview to jump back to the announcement and edit the wording.',
+        text: 'Open **Live preview** from the side menu and pick any page. The banner appears at the top of the preview exactly where it will sit on the real site, drafts included, so you can read it in place before you publish. Click the banner in the preview to jump back to the announcement and edit the wording.',
       },
       {
         kind: 'p',
@@ -1753,7 +1754,7 @@ export const guides: Guide[] = [
     body: [
       {
         kind: 'path',
-        items: ['Home (top bar)', 'Visitors'],
+        items: ['Home', 'Visitors'],
         link: { tool: 'home' },
       },
       { kind: 'h', text: 'What it shows' },
@@ -1814,7 +1815,7 @@ export const guides: Guide[] = [
       {
         kind: 'steps',
         items: [
-          'Open **Trash (bring things back)** at the bottom of the left menu.',
+          'Open **Content** in the side menu, then **Trash (bring things back)**.',
           'Click the item, then `Bring it back`.',
           'It returns to its own list under the same address, exactly as it was. Anything that pointed at it (a course pointing at a term, say) works again. If it was on the website before, it goes back on the website too.',
         ],
@@ -1868,14 +1869,14 @@ guides.push(
       {
         kind: 'bullets',
         items: [
-          '**The big buttons**: the jobs you do most, like opening a new term, adding a course or posting a notice.',
+          '**The big buttons**: the jobs you do most, like marking a course full, putting up a notice or adding an event.',
+          '**The term**: the term taking enrollment, or the next one to begin, with its dates and each course on it: Open, Waitlist or Full. Click a course to open it.',
           '**This week**: the small jobs that keep the website current. Most check themselves when the work is done; the ones the website cannot see you check by hand. The list starts fresh every Monday.',
-          '**Coming up**: pages, notices and events set to publish by themselves, soonest first. To schedule one, fill in **Publish automatically at** under Publishing and leave it as a draft.',
-          '**Is it live?**: whether your last published change is on the website yet.',
-          '**Fix-it list**: what the Checkup found, by name, like a course with no summary or a photo with no description. `Edit` opens it at the right spot.',
+          '**Coming up**: the next events, notices about to come down, term dates and anything set to publish by itself, soonest first. To schedule something, fill in **Publish automatically at** under Publishing and leave it as a draft.',
+          '**Your website**: whether your last published change is on the website yet.',
+          '**Needs you**: drafts you have not published yet, and what the Checkup found, by name, like a course with no summary or a photo with no description. Click one to open it.',
+          '**Recent edits**: the last things anyone changed, newest first.',
           '**Visitors**: how many people visited in the last 7 days against the week before, the most read pages and how people found the site.',
-          '**Your pages**: every page you can change, in groups, one click each. Pages you build yourself are added automatically.',
-          '**Pick up where you left off**: drafts you have not published yet, with Publish and Discard buttons.',
         ],
       },
       {
@@ -1884,20 +1885,23 @@ guides.push(
         title: 'Visitors says "not set up yet"?',
         text: `The numbers come from Cloudflare, which counts visits without cookies. ${SITE.contactName} switches it on once, and after that it fills in by itself.`,
       },
-      { kind: 'seealso', items: ['The line under the top bar', 'Start here: how it all works'] },
+      {
+        kind: 'seealso',
+        items: ['The website line in the top bar', 'Start here: how it all works'],
+      },
     ],
   },
   {
     slug: 'website-status',
     category: 'Start here',
-    title: 'The line under the top bar',
+    title: 'The website line in the top bar',
     icon: 'overview',
     lead: 'A quiet answer to "is my change on the website yet?", wherever you are in the Studio.',
     diy: 'self',
     body: [
       {
         kind: 'p',
-        text: 'Under the top bar there is a thin line that says how the website is doing. It reads the same thing as the **Is it live?** card on Home, so the two always agree.',
+        text: 'Beside your account at the top there is a short line that says how the website is doing. It reads the same thing as the **Your website** card on Home, so the two always agree.',
       },
       {
         kind: 'bullets',
@@ -1920,7 +1924,7 @@ guides.push(
     body: [
       {
         kind: 'p',
-        text: 'When something is open for editing, click `Help for this page` at the top of it (it can also sit in the menu with three dots). A panel opens beside the boxes you are typing in.',
+        text: 'When something is open for editing, click `Help for this page` in the bar at the top of it (it can also sit in that bar’s menu, the three dots). A panel opens beside the boxes you are typing in.',
       },
       {
         kind: 'bullets',
@@ -1943,7 +1947,7 @@ guides.push(
     body: [
       {
         kind: 'p',
-        text: 'Click `Quick update` in the top bar (on a phone, open the menu first). Each big button opens a short form with only the boxes that job needs, and nothing else on screen.',
+        text: 'Click `Quick update` in the side menu (on a phone, open the menu first). Each big button opens a short form with only the boxes that job needs, and nothing else on screen.',
       },
       {
         kind: 'bullets',
@@ -2022,7 +2026,7 @@ guides.push(
     body: [
       {
         kind: 'p',
-        text: 'Click `Messages` in the top bar. Every form on the website lands here as well as in email, newest first. Click a name to read the message.',
+        text: 'Click `Messages` in the side menu. Every form on the website lands here as well as in email, newest first. Click a name to read the message.',
       },
       {
         kind: 'bullets',
@@ -2055,7 +2059,7 @@ guides.push(
     diy: 'self',
     video: 'new-term',
     body: [
-      { kind: 'path', items: ['New term (top bar)'], link: { tool: 'term-setup' } },
+      { kind: 'path', items: ['New term'], link: { tool: 'term-setup' } },
       {
         kind: 'p',
         text: 'Do this six to eight weeks before the term begins, so people have time to enroll. The tool never changes anything by itself: each step has a button that opens the right place, and the step turns green once it is done and published.',
@@ -2170,7 +2174,7 @@ guides.push(
     body: [
       {
         kind: 'path',
-        items: ['Quick update (top bar)', 'Mark a course full or waitlisted'],
+        items: ['Quick update', 'Mark a course full or waitlisted'],
         link: { tool: 'quick-update' },
       },
       {
@@ -2181,7 +2185,7 @@ guides.push(
       {
         kind: 'steps',
         items: [
-          'Click `Quick update` in the top bar (on a phone, open the menu first).',
+          'Click `Quick update` in the side menu (on a phone, open the menu first).',
           'Press **Mark a course full or waitlisted**, then pick the course from the list.',
           'Under **Seats right now**, choose **Open**, **Waitlist** or **Full**.',
           'Add a short note if you like, such as "Waitlist only" or "Two seats left". It shows on the course page.',

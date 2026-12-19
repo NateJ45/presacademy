@@ -274,7 +274,7 @@ The items below apply to any project built on this starter. Replace the angle-br
 
 ## The Studio kit (Home, Messages, preview links, the change note)
 
-The Studio is the Academy's admin (starter cards 106 to 120, adopted 2026-10-18): Home, Quick update, Content, Live preview, Messages, New term, Site Guide and Checkup in the top bar. Settings live in `src/sanity/kit.config.ts`; how it all works is `docs/agent/studio-kit.md`. Everything below is a one-time switch; until it is set, each piece says "not set up yet" in plain words and nothing else is affected. The open list is `docs/PENDING.md`, "Switch on the Studio kit's server half".
+The Studio is the Academy's admin (starter cards 106 to 120, adopted 2026-10-18): Home, Quick update, Content, Live preview, Messages, New term, Site Guide and Checkup in the side menu, with every list beside them (the interface, 2026-12-19: `docs/agent/studio-design.md`). Settings live in `src/sanity/kit.config.ts`; how it all works is `docs/agent/studio-kit.md`. Everything below is a one-time switch; until it is set, each piece says "not set up yet" in plain words and nothing else is affected. The open list is `docs/PENDING.md`, "Switch on the Studio kit's server half".
 
 ### Visitor numbers (Home's Visitors card, PORTS.md card 115)
 

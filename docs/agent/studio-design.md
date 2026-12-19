@@ -1,8 +1,22 @@
 # The Academy's Studio design: the contents page
 
-Status: **design, not built yet** (written 2026-12-18). The shared interface (side menu, calm Home,
-tables, focused editor) comes from the starter; this page says how The Presbyterian Academy fills it
-in. Who edits and the full list of jobs: `studio-plan.md`. Today's Studio: `studio-kit.md`.
+Status: **built 2026-12-19** (starter card 241). The shared interface (side menu, calm Home,
+tables, focused editor) comes from the starter, with its own guide (`studio-interface.md`); this page
+says how The Presbyterian Academy fills it in. Who edits and the full list of jobs: `studio-plan.md`.
+The tools behind it: `studio-kit.md`.
+
+| What                                           | Where                                                             |
+| ---------------------------------------------- | ----------------------------------------------------------------- |
+| Menu, Home, tables, editor cards, ready rules  | `src/sanity/studioInterface.config.ts`                            |
+| Contents lines, masthead and term card styling | `src/sanity/studioInterface.css`                                  |
+| The masthead                                   | `src/sanity/components/AcademyMasthead.tsx`                       |
+| The term card and Coming up                    | `src/sanity/components/AcademyHome.tsx`, `src/lib/studio-term.ts` |
+| Pictures of every screen                       | `node tools/studio-bench/shoot.mjs` (list in `screens.json`)      |
+
+**Where the build differs from the design below.** A table has one extra column, so the fuller
+"as a table" lists stay beside the new ones. Faculty's drag order is its own list, "Change the order".
+Sanity's field comments stay on, because `OPERATIONS.md` tells the school to use them. Sanity's Tasks are
+off. To go back to Sanity's own frame: `enabled: false` in the config.
 
 ## The idea
 

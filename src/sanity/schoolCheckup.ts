@@ -131,7 +131,7 @@ const emptyNextTerm: CheckupRule = {
       severity: 'Needs doing',
       label: `${plural(soon.length, 'term')} starting soon with no courses in it`,
       detail:
-        'Open each course that runs this term and add an offering for it under "When it runs". New term on the top bar walks you through it.',
+        'Open each course that runs this term and add an offering for it under "When it runs". New term in the side menu walks you through it.',
       target: { tool: 'term-setup' },
       targetLabel: 'Open New term',
       items: itemsOf(soon, nameOf),

@@ -13,3 +13,5 @@
 @import '@fontsource/ibm-plex-mono/400.css';
 /* The Term Issue's details on the kit's design language (card 128). */
 @import './studioLook.css';
+/* The menu's contents lines, the masthead and the term card (card 241). */
+@import './studioInterface.css';

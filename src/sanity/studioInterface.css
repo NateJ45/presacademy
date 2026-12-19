@@ -1,0 +1,328 @@
+/* Safe to edit by hand.
+   The Academy's own details on the Studio interface (docs/agent/studio-design.md):
+   the side menu as a contents page, the masthead, and Home's term card. The settings
+   are in studioInterface.config.ts; this is what they have no key for.
+
+   Written against the shared frame's class names (src/sanity/interface/), so if those
+   change these rules stop applying and the frame's own drawing shows. `:root` in front
+   outranks the frame's sheet, which loads after this file. Imported by studioFonts.css. */
+
+:root {
+  --pa-green: #1f3227;
+  --pa-cream: #f1ead9;
+  --pa-brass: #c7a875;
+  --pa-plex: 'IBM Plex Mono', ui-monospace, 'SFMono-Regular', Menlo, monospace;
+}
+
+/* ---------- The masthead ---------- */
+.pa-mast {
+  display: block;
+  padding: 20px 18px 0;
+  background: var(--pa-green);
+}
+.pa-mast__plate {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+.pa-mast__name {
+  display: block;
+  font-family: var(--si-display);
+  font-size: 20px;
+  line-height: 1.2;
+  color: var(--pa-cream);
+}
+.pa-mast__name em {
+  color: var(--pa-brass);
+}
+.pa-mast__spines {
+  display: block;
+  height: 6px;
+  margin: 18px -18px 0;
+  background: url('/studio-art/spine-strip.svg') center / 100% 6px no-repeat;
+}
+:root .ash-brand--own {
+  border-bottom: 0;
+}
+:root .ash-brand--own:focus-visible {
+  outline-color: var(--pa-brass);
+}
+
+/* ---------- The menu: contents lines ---------- */
+:root .ash-nav .ash-group__title {
+  padding-bottom: 5px;
+  margin-bottom: 4px;
+  border-bottom: 1px solid var(--ash-rule);
+  font-family: var(--si-display);
+  font-style: italic;
+  font-size: 15px;
+  font-weight: 400;
+  color: var(--ash-ink);
+}
+:root .ash-nav .ash-item {
+  border-radius: 2px;
+}
+/* A dotted leader from the name to its count, as a contents page has. */
+:root .ash-nav .ash-item:has(.ash-item__time) .ash-item__label {
+  display: flex;
+  align-items: baseline;
+  gap: 6px;
+}
+:root .ash-nav .ash-item:has(.ash-item__time) .ash-item__label::after {
+  content: '';
+  flex: 1 1 auto;
+  min-width: 10px;
+  border-bottom: 1.5px dotted color-mix(in srgb, var(--ash-muted) 55%, transparent);
+}
+:root .ash-nav .ash-group--recent .ash-item .ash-item__label {
+  display: block;
+}
+:root .ash-nav .ash-item__time {
+  font-family: var(--pa-plex);
+  font-size: 12px;
+  font-weight: 400;
+}
+:root .ash-nav .ash-item[aria-current='page'] {
+  color: var(--ash-ink);
+  font-weight: 600;
+}
+:root .ash-rail[data-collapsed] .ash-group__title {
+  border: 0;
+  margin: 8px 10px 6px;
+}
+
+/* ---------- Home ---------- */
+:root .ahm-greet__hello {
+  font-weight: 350;
+}
+/* A rule over a card's heading, as the site sets its departments. */
+:root .ahm .asu-card:not(.pa-term) {
+  border-top: 2px solid var(--si-ink);
+  border-radius: 0 0 4px 4px;
+}
+:root .ahm-date,
+:root .ahm-stat__value {
+  font-variant-numeric: tabular-nums;
+}
+
+/* The term card spans the page; what needs you and the slim column sit under it. */
+:root .ahm-cols[data-arrangement='split'][data-columns='3'] {
+  grid-template-columns: minmax(0, 1fr);
+}
+:root .ahm-cols > .ahm-col > .pa-term {
+  order: 0;
+}
+:root .ahm-cols .ahm-col > .ui-week,
+:root .ahm-cols .ahm-col > :not(.asu-card):not(.ahm-col) {
+  order: 2;
+}
+@container (min-width: 760px) {
+  :root .ahm-cols[data-arrangement='split'][data-columns='3'] > .ahm-col {
+    display: block;
+    grid-column: 1 / -1;
+  }
+  :root .ahm-cols[data-arrangement='split'][data-columns='3'] > .ahm-col--rest {
+    display: grid;
+    grid-template-columns: minmax(0, 1.7fr) minmax(0, 1fr);
+    gap: 16px;
+    align-items: start;
+  }
+  :root .ahm-cols[data-arrangement='split'] > .ahm-col--rest > .ahm-col {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    gap: 16px;
+    align-content: start;
+  }
+}
+
+/* ---------- The term card: the one dark surface, light scheme and dark ---------- */
+:root .asu-card.pa-term {
+  --si-soft: rgb(241 234 217 / 18%);
+  padding: 28px 32px 26px;
+  gap: 18px;
+  background: var(--pa-green);
+  border-color: var(--pa-green);
+  color: var(--pa-cream);
+}
+.pa-term__head {
+  display: grid;
+  gap: 8px;
+}
+.pa-term__name {
+  margin: 0;
+  font-family: var(--si-display);
+  font-size: clamp(34px, 4.6cqi, 56px);
+  font-weight: 300;
+  line-height: 1.02;
+  letter-spacing: -0.01em;
+  color: var(--pa-cream);
+  overflow-wrap: anywhere;
+}
+.pa-term__name em {
+  font-style: italic;
+  color: var(--pa-brass);
+}
+.pa-term a {
+  color: inherit;
+}
+.pa-term__name a {
+  text-decoration: none;
+}
+.pa-term__name a:hover {
+  text-decoration: underline;
+  text-decoration-thickness: 1px;
+  text-underline-offset: 0.12em;
+}
+:root .ahm .pa-term :is(a, button):focus-visible {
+  outline: 2px solid var(--pa-brass);
+  outline-offset: 3px;
+}
+.pa-term__line {
+  margin: 0;
+  max-width: 72ch;
+  font-family: var(--pa-plex);
+  font-size: 13px;
+  line-height: 1.6;
+  color: var(--pa-cream);
+}
+.pa-term__list {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  border-top: 1px solid rgb(241 234 217 / 28%);
+}
+.pa-term__list li {
+  border-bottom: 1px solid rgb(241 234 217 / 16%);
+}
+.pa-term__row {
+  display: flex;
+  align-items: baseline;
+  gap: 12px;
+  min-height: 40px;
+  padding: 9px 0;
+  text-decoration: none;
+  font-size: 16px;
+  line-height: 1.35;
+}
+.pa-term__code {
+  flex: 0 0 auto;
+  min-width: 4.8em;
+  font-family: var(--pa-plex);
+  font-size: 12.5px;
+  color: var(--pa-brass);
+}
+.pa-term__title {
+  min-width: 0;
+}
+.pa-term__row:hover .pa-term__title {
+  text-decoration: underline;
+  text-decoration-thickness: 1px;
+  text-underline-offset: 3px;
+}
+.pa-term__dots {
+  flex: 1 1 16px;
+  border-bottom: 1.5px dotted rgb(241 234 217 / 45%);
+}
+.pa-term__seats {
+  flex: 0 0 auto;
+  font-family: var(--pa-plex);
+  font-size: 12.5px;
+}
+.pa-term__seats[data-tone='warn'] {
+  color: var(--pa-brass);
+}
+.pa-term__seats[data-tone='quiet'] {
+  opacity: 0.8;
+}
+.pa-term__button,
+.pa-term__fold {
+  justify-self: start;
+  display: inline-flex;
+  align-items: center;
+  min-height: 40px;
+  padding: 0 20px;
+  border: 1px solid var(--pa-cream);
+  border-radius: 999px;
+  background: none;
+  font: inherit;
+  font-size: 14px;
+  font-weight: 600;
+  color: var(--pa-cream);
+  text-decoration: none;
+  cursor: pointer;
+}
+:root .pa-term a.pa-term__button {
+  background: var(--pa-cream);
+  color: var(--pa-green);
+}
+.pa-term__fold {
+  display: none;
+}
+@container (max-width: 759px) {
+  :root .asu-card.pa-term {
+    padding: 22px 18px 20px;
+  }
+  .pa-term__fold {
+    display: inline-flex;
+    min-height: 44px;
+  }
+  .pa-term:not([data-open]) .pa-term__list {
+    display: none;
+  }
+  .pa-term__row {
+    flex-wrap: wrap;
+    min-height: 44px;
+    gap: 2px 10px;
+  }
+  .pa-term__code {
+    flex-basis: 100%;
+  }
+  .pa-term__title {
+    flex: 0 1 auto;
+    max-width: calc(100% - 6.5em);
+  }
+}
+
+/* ---------- Coming up ---------- */
+.pa-dates {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+.pa-dates li + li {
+  border-top: 1px solid var(--si-rule);
+}
+.pa-dates__row {
+  display: flex;
+  align-items: baseline;
+  gap: 14px;
+  min-height: 44px;
+  padding: 10px 0;
+  color: var(--si-ink);
+  text-decoration: none;
+}
+.pa-dates__day {
+  flex: 0 0 4.4em;
+  font-family: var(--pa-plex);
+  font-size: 12.5px;
+  color: var(--si-muted);
+}
+.pa-dates__words {
+  display: grid;
+  gap: 2px;
+  min-width: 0;
+}
+.pa-dates__title {
+  font-size: 15px;
+  font-weight: 600;
+  line-height: 1.3;
+  overflow-wrap: anywhere;
+}
+.pa-dates__row:hover .pa-dates__title {
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+.pa-dates__what {
+  font-size: 13px;
+  color: var(--si-muted);
+}

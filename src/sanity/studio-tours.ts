@@ -16,8 +16,8 @@
 //
 // Each stop's `anchor` is what gets the spotlight: a kit hook ('home-banner',
 // 'quick-list'), a Quick update tile ('quick:seats', the form's id in
-// kit.config.ts), a tool tab ('tool:quick-update') or `css:<selector>` for the
-// site's own New term cards. No anchor, or one not on screen: the popover sits
+// kit.config.ts), a line of the side menu ('tool-quick-update') or a hook of the
+// site's own ('home-term', 'term-setup-card'). No anchor, or one not on screen: the popover sits
 // in the middle. Full list: docs/agent/studio-kit.md, "Spotlight tours".
 //
 // The words follow the Site Guide: US spelling, plain, warm, no em-dashes.
@@ -36,7 +36,14 @@ export const TOURS: TourDef[] = [
         title: 'This is Home',
         short: 'Home',
         meaning: 'home',
-        body: 'Home opens first every time. It shows what to do this week, whether your last change is on the website yet, and anything that needs fixing.',
+        body: 'Home opens first every time. It shows the term you are working on, what needs you, and whether your last change is on the website yet.',
+      },
+      {
+        anchor: 'home-term',
+        title: 'The term, like a contents page',
+        short: 'The term',
+        meaning: 'times',
+        body: 'The term taking enrollment, or the next one to begin, with its dates and its courses. Click a course to open it.',
       },
       {
         anchor: 'home-this-week',
@@ -46,21 +53,21 @@ export const TOURS: TourDef[] = [
         body: 'The jobs that come round every week. Most check themselves when the website shows they are done; check the others by hand.',
       },
       {
-        anchor: 'tool:quick-update',
+        anchor: 'tool-quick-update',
         title: 'Quick update, for your phone',
         short: 'Quick update',
         meaning: 'quickUpdate',
         body: 'Mark a course full, put up a notice, remind people enrollment closes or move a class, in a few taps. These go on the website straight away.',
       },
       {
-        anchor: 'tool:structure',
+        anchor: 'tool-structure',
         title: 'Content is where you edit',
         short: 'Content',
         meaning: 'content',
-        body: 'Courses, terms, faculty, notices, events and every page. The things you change most are at the top.',
+        body: 'Every list and page in one place. The ones you change most have their own line in this menu.',
       },
       {
-        anchor: 'tool:term-setup',
+        anchor: 'tool-term-setup',
         title: 'A new term has its own checklist',
         short: 'New term',
         meaning: 'times',
@@ -70,7 +77,7 @@ export const TOURS: TourDef[] = [
         title: 'Nothing is public until you press Publish',
         short: 'Publish',
         meaning: 'publishing',
-        body: 'Changes in Content stay private until you press the green Publish button. After that the website updates itself in a few minutes.',
+        body: 'Changes in Content stay private until you press the green Publish button, in the bar at the top. After that the website updates itself in a few minutes.',
       },
       {
         anchor: 'home-help',
@@ -87,6 +94,12 @@ export const TOURS: TourDef[] = [
     tool: 'home',
     steps: [
       {
+        anchor: 'home-term',
+        title: 'The term',
+        meaning: 'times',
+        body: 'The term taking enrollment, or the next one to begin. Each course on it says Open, Waitlist or Full, as the website does.',
+      },
+      {
         anchor: 'home-this-week',
         title: 'This week',
         meaning: 'step',
@@ -94,27 +107,21 @@ export const TOURS: TourDef[] = [
       },
       {
         anchor: 'home-is-it-live',
-        title: 'Is it live?',
+        title: 'Your website',
         meaning: 'publishing',
         body: 'After you publish, this says when the website has caught up, usually within a few minutes.',
       },
       {
         anchor: 'home-fix-it',
-        title: 'Fix it',
+        title: 'Needs you',
         meaning: 'checkup',
-        body: 'Things the Checkup found that need a look, each with a button that opens the right place.',
+        body: 'Drafts you have not published, and things the Checkup found. Click one to open it at the right place.',
       },
       {
         anchor: 'home-recent',
         title: 'Recent edits',
         meaning: 'document',
         body: 'The last things anyone changed, newest first. Click one to open it again.',
-      },
-      {
-        anchor: 'home-videos',
-        title: 'Watch how it is done',
-        meaning: 'guide',
-        body: 'Short videos for the jobs people ask about most. Press play; the words are on screen.',
       },
     ],
   },
@@ -180,7 +187,7 @@ export const TOURS: TourDef[] = [
     tool: 'term-setup',
     steps: [
       {
-        anchor: 'css:.pa-setup-card',
+        anchor: 'term-setup-card',
         title: 'The start of every term, in order',
         meaning: 'times',
         body: 'Each card is one step. Click it to go to the right place, make the change and publish.',
@@ -205,6 +212,17 @@ export const WELCOME: WelcomeConfig = {
 };
 
 export const WHATS_NEW: WhatsNewEntry[] = [
+  {
+    date: '2026-12-19',
+    title: 'The Studio has a new look',
+    items: [
+      'Everything is in one menu down the side, in groups: the term, the school, the website, the office.',
+      'Home opens on the term, with each course marked Open, Waitlist or Full.',
+      'Courses, terms, events, faculty and notices open as tables you can search and sort.',
+      'When you edit, dates, pictures and settings sit in cards beside the words, with a list of what is left to do before you publish.',
+    ],
+    tour: 'first-run',
+  },
   {
     date: '2026-10-19',
     title: 'Quick update does more',
