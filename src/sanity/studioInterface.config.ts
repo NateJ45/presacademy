@@ -464,6 +464,36 @@ export const studioInterfaceConfig: StudioInterfaceConfig = {
     },
   },
 
+  // ---------------------------------------------------------------------------
+  // "Add a section"
+  // ---------------------------------------------------------------------------
+  // Which blocks are offered comes from the schema (PAGE_SECTION_MEMBERS in blocks.ts, which
+  // leaves out HIDDEN_FROM_INSERT). Here: their pictures, and the Academy's own names where the
+  // shared list would rename a block. Held by src/lib/studio-sections.test.ts.
+  sections: {
+    // Screenshots of this site's own sections (scripts/studio-thumbs.mjs).
+    picture: (type) => `/studio-thumbs/${type}.jpg`,
+    words: {
+      hoursSection: {
+        title: 'Office hours',
+        use: 'When the office is open, filled in from the hours in Site Settings.',
+      },
+      contactCardSection: {
+        title: 'Contact card',
+        use: 'Email and phone, on a small card.',
+      },
+      noticeSection: {
+        use: 'A cancelled class or a change of plans. It comes down by itself.',
+      },
+      timelineSection: { use: 'A term or a plan, step by step.' },
+      letterSection: { use: 'A note from the director or a teacher, signed.' },
+      accordionSection: {
+        title: 'Fold-out questions and answers',
+        use: 'Questions that open to show the answer, to keep a page short.',
+      },
+    },
+  },
+
   // Nothing here needs a bell: new messages are counted beside Messages in the menu.
   bell: { hide: true },
 };

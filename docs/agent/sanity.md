@@ -201,6 +201,10 @@ when a section type, a route, or a builder field name changes.
 
 **Insert-menu thumbnails.** `FLEXIBLE_SECTIONS_OPTIONS` in `blocks.ts` adds a grid view to
 the "+ Add section" picker, each tile loading `/studio-thumbs/<sectionType>.jpg`.
+The "Add a section" window (the shared interface, since 2026-12-19) takes its pictures from the
+same files through `sections.picture` in `src/sanity/studioInterface.config.ts`, and the
+Academy's own block names from `sections.words` there. Which blocks it offers is still
+`PAGE_SECTION_MEMBERS` minus `HIDDEN_FROM_INSERT`. Held by `src/lib/studio-sections.test.ts`.
 Regenerate those images with `npm run build && npm run studio-thumbs`
 (`scripts/studio-thumbs.mjs`). They are screenshots of this site's own built pages, so
 re-run after a design change or a new section type. This renderer stamps no per-section
