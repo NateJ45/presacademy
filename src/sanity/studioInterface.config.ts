@@ -215,9 +215,14 @@ export const studioInterfaceConfig: StudioInterfaceConfig = {
       { type: 'term', title: 'Term' },
     ],
     collections: {
+      // The add buttons are spelled out (newLabel), so the Site Guide's word check
+      // (src/lib/guide-wording.test.ts) can find the names the guides use.
+      track: { newLabel: 'New track' },
+      faqItem: { newLabel: 'New question' },
       course: {
         title: 'Courses',
         one: 'course',
+        newLabel: 'New course',
         explain: 'Every course the Academy teaches, and the terms it runs in.',
         tabs: [
           'all',
@@ -239,6 +244,7 @@ export const studioInterfaceConfig: StudioInterfaceConfig = {
       term: {
         title: 'Terms',
         one: 'term',
+        newLabel: 'New term',
         explain: 'Each term, with its dates and the day applications close.',
         dateLabel: 'Dates',
         tabs: [
@@ -265,6 +271,7 @@ export const studioInterfaceConfig: StudioInterfaceConfig = {
       event: {
         title: 'Events',
         one: 'event',
+        newLabel: 'New event',
         explain: 'Information sessions, lectures, workshops and term starts.',
         // The tabs are the Academy's own, because an event with no date ("Monthly information
         // session") is an ongoing one: it belongs with what is coming, never with the past.
@@ -285,6 +292,7 @@ export const studioInterfaceConfig: StudioInterfaceConfig = {
       facultyMember: {
         title: 'Faculty',
         one: 'faculty member',
+        newLabel: 'New faculty member',
         noun: 'faculty',
         explain: 'Everyone who teaches. “Change the order” sets the order the site shows them in.',
         tabs: ['all', 'live', 'drafts'],
@@ -294,6 +302,7 @@ export const studioInterfaceConfig: StudioInterfaceConfig = {
       announcement: {
         title: 'Notices',
         one: 'notice',
+        newLabel: 'New notice',
         explain: 'A short line across the top of every page.',
         tabs: [
           'all',

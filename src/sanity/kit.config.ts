@@ -19,7 +19,14 @@
 import type { KitConfig } from './kit/types';
 import type { PageRules } from '../lib/page-guardrails';
 import { genericRules } from '../lib/studio-checkup';
-import { guides, GUIDE_CATEGORIES, GUIDE_FOR_FIELD, GUIDES_FOR_TYPE, SITE } from './guides/content';
+import {
+  guides,
+  GUIDE_CATEGORIES,
+  GUIDE_FOR_FIELD,
+  GUIDE_START,
+  GUIDES_FOR_TYPE,
+  SITE,
+} from './guides/content';
 import { makeGuideView } from './components/GuideView';
 import { envVal } from './urls';
 import { boardConfig } from '../config/board';
@@ -616,6 +623,7 @@ export const kitConfig: KitConfig = {
   guide: {
     guides,
     categories: GUIDE_CATEGORIES,
+    start: GUIDE_START,
     view: makeGuideView,
     // "Help for this page" (card 110): which guides each document type shows.
     forType: GUIDES_FOR_TYPE,

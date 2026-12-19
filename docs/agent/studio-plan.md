@@ -75,23 +75,23 @@ term's **Status**, and the jobs change with them:
 
 Every job above has a Site Guide. "Shot" means the guide carries a real capture (key in
 `src/sanity/guides/shots.ts`, retaken as `docs/agent/studio-pictures.md` says). The guides have no video
-clips (removed 2026-12-19). `docs/agent/guide-audit.md` lists what each guide needs for the new Studio.
+clips. They were rewritten on 2026-12-19 for the new Studio, one job to a page: `docs/agent/studio-guides.md`.
 
-| Job                              | Guide (slug)                                   | Shot                                       |
-| -------------------------------- | ---------------------------------------------- | ------------------------------------------ |
-| Answer messages                  | Read messages from the website (`messages`)    | No (real enquiries; never captured)        |
-| Quick updates in general         | Quick updates from your phone (`quick-update`) | `quick-update-tiles`                       |
-| Enrollment weeks, the reminder   | Enrollment season, week by week (`enrollment`) | `quick-update-reminder`                    |
-| Mark a course full or waitlisted | Mark a course full or waitlisted (`seats`)     | `seats-form`, `offering-status`            |
-| Cancel or move a class           | Cancel or move a class (`cancel-a-class`)      | Uses `quick-update-tiles` via Quick update |
-| Info session or event            | Post or edit an event (`post-event`)           | No                                         |
-| Notices                          | Announcement banners (`announcements`)         | No                                         |
-| Open a new term                  | Open a new term (`new-term`)                   | `new-term-tool`                            |
-| A term's dates and status        | Set up a term or cohort (`terms`)              | `term-editor`                              |
-| Add or edit a course             | Add or edit a course (`courses`)               | `offering-status`                          |
-| Close a term                     | Close a term (`end-of-term`)                   | No                                         |
-| Faculty, testimonials, questions | `faculty`, `testimonials`, `faqs`              | No                                         |
-| Pages, sections, saved sections  | `edit-page`, `sections`, `saved-sections`      | No                                         |
+| Job                              | Guide (slug)                                                 | Shot                                       |
+| -------------------------------- | ------------------------------------------------------------ | ------------------------------------------ |
+| Answer messages                  | Answer messages from the website (`messages`)                | No (real enquiries; never captured)        |
+| Quick updates in general         | Quick update: the short jobs (`quick-update`)                | `quick-update-tiles`                       |
+| Enrollment weeks, the reminder   | Enrollment, week by week (`enrollment`)                      | `quick-update-reminder`                    |
+| Mark a course full or waitlisted | Mark a course full or waitlisted (`seats`)                   | `seats-form`                               |
+| Cancel or move a class           | Cancel or move a class (`cancel-a-class`)                    | Uses `quick-update-tiles` via Quick update |
+| Info session or event            | `post-event`, `repeating-events`, `change-an-event`          | No                                         |
+| Notices                          | Put up a notice (`announcements`)                            | No                                         |
+| Open a new term                  | Open a new term (`new-term`)                                 | `new-term-tool`                            |
+| A term's dates and status        | What a term does (`terms`)                                   | `term-editor`                              |
+| Add or edit a course             | `courses`, `course-schedule`, `course-cover`, `course-price` | `offering-status`                          |
+| Close a term                     | Close a term (`end-of-term`)                                 | No                                         |
+| Faculty, testimonials, questions | `faculty`, `testimonials`, `faqs`                            | No                                         |
+| Pages, sections, saved sections  | `edit-page`, `sections`, `saved-sections`                    | No                                         |
 
 "How to" chips (card 134, `GUIDE_FOR_FIELD`) sit beside the fields staff most often get
 wrong: a course's offerings, cover code and question, price tier; a term's Apply by; an
@@ -130,11 +130,11 @@ schedule job but would ask for a title and an end date by hand, so Put up a noti
 
 ## Tours, welcome and What's new
 
-Data in `src/sanity/studio-tours.ts`, passed through `kit.config.ts`. A first-run tour of seven
-stops (Home, This week, Quick update, Content, New term, Publish, Help), then "How this screen
+Data in `src/sanity/studio-tours.ts`, passed through `kit.config.ts`. A first-run tour of eight
+stops (Home, The term, This week, Quick update, Content, New term, Publish, Help), then "How this screen
 works" tours for Home, Quick update, the Site Guide and New term (the New term button is in
-`SetupWizard.tsx`). The welcome modal greets a new person once. What's new has two entries dated
-2026-10-19 (Quick update does more; Tours of the Studio), each starting its tour. Reset one
+`SetupWizard.tsx`). The welcome modal greets a new person once. What's new lists what changed, newest
+first, and an entry can start a tour. Reset one
 person's tour by clearing their `ncs-studio-kit:*` keys in the browser.
 
 ## Ideas, not built

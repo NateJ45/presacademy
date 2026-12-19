@@ -50,7 +50,7 @@ export const TOURS: TourDef[] = [
         title: 'This week',
         short: 'This week',
         meaning: 'step',
-        body: 'The jobs that come round every week. Most check themselves when the website shows they are done; check the others by hand.',
+        body: 'The jobs that come round every week. Most tick themselves when the website shows they are done. You tick the others.',
       },
       {
         anchor: 'tool-quick-update',
@@ -71,20 +71,20 @@ export const TOURS: TourDef[] = [
         title: 'A new term has its own checklist',
         short: 'New term',
         meaning: 'times',
-        body: 'New term walks the start of every term in order and checks each step off as you go.',
+        body: 'New term walks the start of every term in order and says which steps are set and which are still to do.',
       },
       {
         title: 'Nothing is public until you press Publish',
         short: 'Publish',
         meaning: 'publishing',
-        body: 'Changes in Content stay private until you press the green Publish button, in the bar at the top. After that the website updates itself in a few minutes.',
+        body: 'What you change stays private until you press Publish, at the top right of whatever you are editing. The website follows in a few minutes. Quick update is the exception: its button puts it up straight away.',
       },
       {
         anchor: 'home-help',
         title: 'Help is always one click away',
         short: 'Help',
         meaning: 'help',
-        body: 'The Site Guide has step-by-step help for every job, with pictures. "Show me around" here brings this tour back.',
+        body: 'The Site Guide has a short page for every job. "Show me around" here brings this tour back.',
       },
     ],
   },
@@ -94,16 +94,28 @@ export const TOURS: TourDef[] = [
     tool: 'home',
     steps: [
       {
+        anchor: 'home-quick-actions',
+        title: 'The jobs you do most',
+        meaning: 'post',
+        body: 'These buttons go straight to the everyday jobs: a full course, a notice, an event, a new course, a new term.',
+      },
+      {
         anchor: 'home-term',
         title: 'The term',
         meaning: 'times',
         body: 'The term taking enrollment, or the next one to begin. Each course on it says Open, Waitlist or Full, as the website does.',
       },
       {
+        anchor: 'home-fix-it',
+        title: 'Needs you',
+        meaning: 'checkup',
+        body: 'Drafts you have not published, and things the Checkup found. The button on a row opens the right place.',
+      },
+      {
         anchor: 'home-this-week',
         title: 'This week',
         meaning: 'step',
-        body: 'The jobs that come round every week. Each one checks itself when it is done, or you check it by hand.',
+        body: 'The jobs that come round every week. Most tick themselves; you tick the others. The list starts again on Monday.',
       },
       {
         anchor: 'home-is-it-live',
@@ -112,16 +124,22 @@ export const TOURS: TourDef[] = [
         body: 'After you publish, this says when the website has caught up, usually within a few minutes.',
       },
       {
-        anchor: 'home-fix-it',
-        title: 'Needs you',
-        meaning: 'checkup',
-        body: 'Drafts you have not published, and things the Checkup found. Click one to open it at the right place.',
+        anchor: 'home-coming-up',
+        title: 'Coming up',
+        meaning: 'times',
+        body: 'The next events, term dates, notices about to come down, and anything set to publish by itself.',
       },
       {
         anchor: 'home-recent',
         title: 'Recent edits',
         meaning: 'document',
         body: 'The last things anyone changed, newest first. Click one to open it again.',
+      },
+      {
+        anchor: 'home-visitors',
+        title: 'Visitors',
+        meaning: 'people',
+        body: 'How many people came this week and what they read. The Report has the whole month.',
       },
     ],
   },
@@ -169,9 +187,14 @@ export const TOURS: TourDef[] = [
     steps: [
       {
         anchor: 'guide-index',
-        title: 'Help for every job',
+        title: 'Find a page',
         meaning: 'guide',
-        body: 'Search or browse. Each guide is step by step, with pictures, and you can print it.',
+        body: 'Type any word to search every page, or open a section to see what is in it.',
+      },
+      {
+        title: 'One job to a page',
+        meaning: 'document',
+        body: 'Each page says what to do first. Take me there opens the right place in the Studio, a line that folds open holds the detail, and you can print any page.',
       },
     ],
   },
@@ -189,7 +212,7 @@ export const TOURS: TourDef[] = [
       {
         title: 'It reads the website each time',
         meaning: 'step',
-        body: 'Come back after publishing and press Check again. Steps that are done turn green, so you can stop halfway and pick up later.',
+        body: 'Come back after publishing and press Check again. Each step says Set, Check or To do, so you can stop halfway and pick up later.',
       },
     ],
   },
@@ -201,11 +224,22 @@ export const WELCOME: WelcomeConfig = {
   points: [
     'Home shows what needs doing this week.',
     'Quick update has the short jobs, made for a phone.',
-    'The Site Guide explains every job, with pictures.',
+    'The Site Guide explains every job, step by step.',
   ],
 };
 
 export const WHATS_NEW: WhatsNewEntry[] = [
+  {
+    date: '2026-12-19',
+    title: 'A new Site Guide',
+    items: [
+      'Every page is rewritten for the new Studio, one job to a page.',
+      'Search it by any word, or from the search box at the top of the Studio.',
+      'The common problems, and how to fix them, are together in one place.',
+      'In Live preview you can add a page to the top menu, or take it out.',
+    ],
+    tour: 'guide',
+  },
   {
     date: '2026-12-19',
     title: 'The Studio has a new look',
