@@ -49,6 +49,67 @@
       "measure": {
         "The dates and status the whole website reads.": "[data-testid=\"field-startDate\"]"
       }
+    },
+    {
+      "key": "new-term-tool",
+      "path": "/term-setup",
+      "waitFor": "[data-tour=\"term-setup-card\"]",
+      "settle": 6000,
+      "clip": {
+        "x": 270,
+        "y": 60,
+        "width": 1010,
+        "height": 900
+      }
+    },
+    {
+      "key": "home-top",
+      "path": "/home",
+      "waitFor": "[data-tour=\"home-term\"]",
+      "settle": 7000,
+      "clip": {
+        "x": 0,
+        "y": 0,
+        "width": 1280,
+        "height": 900
+      }
+    },
+    {
+      "key": "add-section",
+      "path": "/structure/pages;page;page-open-house",
+      "settle": 6000,
+      "steps": [
+        {
+          "do": "click",
+          "target": "role:tab|Sections",
+          "ms": 2500
+        },
+        {
+          "do": "click",
+          "target": "text:Add a section",
+          "ms": 3500
+        }
+      ],
+      "clip": "[role=\"dialog\"]",
+      "pad": 8
+    },
+    {
+      "key": "publish-menu",
+      "path": "/structure/pages;page;page-open-house",
+      "settle": 7000,
+      "steps": [
+        {
+          "do": "click",
+          "target": "[data-testid=\"action-menu-button\"]",
+          "ms": 1200
+        }
+      ],
+      "clip": {
+        "x": 640,
+        "y": 850,
+        "width": 640,
+        "height": 500
+      }
     }
   ]
 }

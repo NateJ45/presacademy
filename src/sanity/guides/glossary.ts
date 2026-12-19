@@ -7,7 +7,10 @@
 // `means` fits a small card: one or two plain sentences, under 220 characters.
 // =============================================================================
 
-export const GLOSSARY = [
+import type { GlossaryEntry } from '../../lib/guide-glossary.ts';
+
+/** This site's own words. */
+export const GLOSSARY: GlossaryEntry[] = [
   // ── Teaching ───────────────────────────────────────────────────────────────
   {
     word: 'Term',

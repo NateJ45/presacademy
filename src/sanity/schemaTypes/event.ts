@@ -6,6 +6,7 @@
 import { defineType, defineField, defineArrayMember } from 'sanity';
 import { archivedField } from './archived';
 import { PUBLISH_AT_GROUP, publishAtField } from './_publishAt';
+import { slugProblem } from '../../lib/slug-rule';
 
 export const event = defineType({
   name: 'event',
@@ -37,7 +38,7 @@ export const event = defineType({
       type: 'slug',
       description: 'URL-friendly version (auto-generated from the title).',
       options: { source: 'title', maxLength: 96 },
-      validation: (Rule) => Rule.required(),
+      validation: (Rule) => Rule.required().custom(slugProblem),
     }),
     defineField({
       name: 'eventType',

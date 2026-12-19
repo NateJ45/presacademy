@@ -13,6 +13,7 @@
 
 import { defineType, defineField, defineArrayMember } from 'sanity';
 import { archivedField } from './archived';
+import { slugProblem } from '../../lib/slug-rule';
 
 export const track = defineType({
   name: 'track',
@@ -37,7 +38,7 @@ export const track = defineType({
       type: 'slug',
       description: 'The end of the link: presbyterianacademy.org/tracks/<this>.',
       options: { source: 'title', maxLength: 64 },
-      validation: (Rule) => Rule.required(),
+      validation: (Rule) => Rule.required().custom(slugProblem),
     }),
     defineField({
       name: 'summary',

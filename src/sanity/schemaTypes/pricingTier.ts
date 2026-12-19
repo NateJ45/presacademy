@@ -7,6 +7,7 @@
 import { defineType, defineField } from 'sanity';
 import { archivedField } from './archived';
 import { orderRankField } from '@sanity/orderable-document-list';
+import { slugProblem } from '../../lib/slug-rule';
 
 export const pricingTier = defineType({
   name: 'pricingTier',
@@ -29,6 +30,7 @@ export const pricingTier = defineType({
       title: 'Slug',
       type: 'slug',
       options: { source: 'name', maxLength: 64 },
+      validation: (Rule) => Rule.custom(slugProblem),
     }),
     defineField({
       name: 'amount',

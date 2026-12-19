@@ -208,6 +208,33 @@
       "enabled": true,
       "endDate": "2026-12-15T23:59:00.000Z",
       "archived": false
+    },
+    {
+      "_id": "page-open-house",
+      "_type": "page",
+      "_rev": "r1",
+      "_createdAt": "2026-12-01T15:00:00Z",
+      "_updatedAt": "2026-12-15T15:00:00Z",
+      "title": "Open house",
+      "slug": {
+        "_type": "slug",
+        "current": "open-house"
+      },
+      "heroHeadline": "Come and see a class",
+      "heroSubhead": "An evening to sit in, meet a teacher and ask questions.",
+      "sections": [
+        {
+          "_type": "sectionCtaBand",
+          "_key": "s1",
+          "heading": "Come to the next one",
+          "body": "Bring a friend."
+        },
+        {
+          "_type": "sectionRichText",
+          "_key": "s2",
+          "heading": "What to expect"
+        }
+      ]
     }
   ]
 }
