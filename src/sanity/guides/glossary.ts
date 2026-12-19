@@ -185,6 +185,7 @@ export const GLOSSARY: GlossaryEntry[] = [
     word: 'Slug',
     means:
       'The end of a web address. A page with the slug about is at /about. Press Generate and the Studio makes one from the title.',
+    more: 'A few boxes are still called Slug, on a term or a teaching area for example. Those have no page of their own; the name is used behind the scenes.',
     guide: 'rename-a-page',
   },
 ];

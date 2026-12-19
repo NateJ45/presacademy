@@ -29,14 +29,13 @@ export const termGuides: Guide[] = [
         kind: 'steps',
         items: [
           'Open `Terms` and click `New term`.',
-          'Type the `Term name`, like **Fall 2027**.',
+          'Type the `Term name`, like **Fall 2027**, and click `Generate` under `Slug`.',
           'Set `Term begins`. The website uses it to work out which term is next.',
           'Set `Term ends`, `Registration opens` and `Apply by` as you know them. The enrollment reminder reads `Apply by`, so get that one right.',
           'Pick a `Status`.',
           'Press `Publish`.',
         ],
       },
-      { kind: 'shot', key: 'term-editor' },
       { kind: 'h', text: 'What each status means' },
       {
         kind: 'table',
@@ -188,7 +187,7 @@ export const peopleGuides: Guide[] = [
         items: [
           'Open `Courses` and click `New course`.',
           'Type the `Course title` in plain words. A code like SCR 101 goes on the cover, not here.',
-          'Under `Slug`, click `Generate`. This is the end of its web address.',
+          'Under `Web address`, click `Generate`. This is the end of the link to the course.',
           'Write a `Summary` of one or two sentences. It shows on the course card.',
           'Pick at least one under `Teaching areas`, and the `Instructors`. This is the only place a teacher is linked to a course.',
           'Fill in `Who this is for` with real people: **Small-group leaders who teach the text**.',
@@ -439,6 +438,7 @@ export const peopleGuides: Guide[] = [
         items: [
           'Open `Faculty` and click `New faculty member`.',
           'Type the `Name`. A title such as **The Rev. Dr.** goes in `Honorific`.',
+          'Under `Web address`, click `Generate`.',
           'Write the `Teaching role` in plain English, like **Teacher of Scripture**.',
           'Add a `Portrait` with alt text.',
           'Pick at least one under `Teaching areas`.',

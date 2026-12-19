@@ -56,27 +56,6 @@ export const GUIDE_SHOTS: Record<string, GuideShotData> = {
       },
     ],
   },
-  'seats-form': {
-    src: '/guide-shots/seats-form.webp',
-    alt: 'The Mark a course full or waitlisted form on a phone: Seats right now set to Waitlist, a note reading Waitlist only, and the Save the seats button.',
-    width: 560,
-    height: 760,
-    marks: [
-      { kind: 'stone', x: 94, y: 40, label: 'Open, Waitlist or Full.' },
-      { kind: 'ring', x: 3.6, y: 64.5, w: 92.8, h: 7 },
-      { kind: 'stone', x: 94, y: 68, label: 'Saves it. The course card changes in a few minutes.' },
-    ],
-  },
-  'term-editor': {
-    src: '/guide-shots/term-editor.webp',
-    alt: 'A term open in the editor: its name, slug, dates and Status, with the start date marked.',
-    width: 840,
-    height: 1038,
-    marks: [
-      { kind: 'ring', x: 14, y: 47.1, w: 72.1, h: 7.9 },
-      { kind: 'stone', x: 86.8, y: 46.7, label: 'The dates and status the whole website reads.' },
-    ],
-  },
   'quick-update-reminder': {
     src: '/guide-shots/quick-update-reminder.webp',
     alt: 'The Remind people enrollment closes form on a phone: an optional box for your own words, an optional last day, and the Put the reminder up button.',

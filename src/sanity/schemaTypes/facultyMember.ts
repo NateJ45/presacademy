@@ -53,7 +53,7 @@ export const facultyMember = defineType({
     }),
     defineField({
       name: 'slug',
-      title: 'Slug',
+      title: 'Web address',
       type: 'slug',
       options: { source: 'name', maxLength: 96 },
       group: 'identity',
