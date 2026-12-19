@@ -26,28 +26,77 @@
 
 import type { GuideShotData } from '../../lib/studio-look.ts';
 
-// Captured 2026-10-19 from the kit harness (/kit-harness/studio/) against the local dev
+// Captured 2026-12-19 from the kit harness (/kit-harness/studio/) against the local dev
 // server, with every Sanity request answered by sample data, so no real document or person
 // is in any picture; the navbar (and its account avatar) is cropped off. The captures are
 // in tools/guide-shots/shots.json (docs/agent/studio-pictures.md).
 export const GUIDE_SHOTS: Record<string, GuideShotData> = {
+  'home-top': {
+    src: '/guide-shots/home-top.webp',
+    alt: 'Home in the Studio: the menu down the left, a search box and a green New button along the top, and the next term with its courses in the middle.',
+    width: 1280,
+    height: 535,
+    marks: [
+      {
+        kind: 'stone',
+        x: 17,
+        y: 17,
+        label: 'The menu. Every list and tool is here.',
+      },
+      {
+        kind: 'stone',
+        x: 58.5,
+        y: 4.5,
+        label: 'Type part of a name to jump straight to it.',
+      },
+      {
+        kind: 'stone',
+        x: 94.8,
+        y: 8.5,
+        label: 'New adds a course, an event, a notice and more.',
+      },
+      {
+        kind: 'stone',
+        x: 83,
+        y: 11.4,
+        label: 'Whether the website has caught up with what you published.',
+      },
+    ],
+  },
   'offering-status': {
     src: '/guide-shots/offering-status.webp',
-    alt: 'A course offering open in the editor: Term, Schedule, Number of sessions and Seats note, with the Status choice at the bottom set to Open, Waitlist or Closed.',
-    width: 852,
-    height: 1062,
+    alt: 'A course offering open in the editor: Term, Schedule, Number of sessions and Seats note, with the Status choice at the bottom: Open, Waitlist or Closed.',
+    width: 666,
+    height: 846,
     marks: [
-      { kind: 'ring', x: 15.2, y: 72.8, w: 69.4, h: 13.9 },
-      { kind: 'stone', x: 85.3, y: 72.5, label: 'Set the Status for this term here.' },
+      {
+        kind: 'ring',
+        x: 4.6,
+        y: 78.8,
+        w: 88.7,
+        h: 17.6,
+      },
+      {
+        kind: 'stone',
+        x: 94.2,
+        y: 78.4,
+        label: 'Set the Status for this term here.',
+      },
     ],
   },
   'quick-update-tiles': {
     src: '/guide-shots/quick-update-tiles.webp',
-    alt: 'Quick update on a phone: big buttons for Put up a notice, Remind people enrollment closes, Mark a course full or waitlisted, Cancel or move a class, Add an info session or event, Change an event time or place, Open or close enrollment for a term, and Answer this week messages.',
+    alt: 'Quick update on a phone: big buttons for Put up a notice, Remind people enrollment closes, Mark a course full or waitlisted, Cancel or move a class, Change the office hours for a day, Add an info session or event, Change an event time or place, and Open or close enrollment for a term.',
     width: 544,
-    height: 1038,
+    height: 1052,
     marks: [
-      { kind: 'ring', x: 2.2, y: 25.5, w: 95.6, h: 11.6 },
+      {
+        kind: 'ring',
+        x: 2.2,
+        y: 25.2,
+        w: 95.6,
+        h: 11.5,
+      },
       {
         kind: 'stone',
         x: 96,
@@ -56,56 +105,122 @@ export const GUIDE_SHOTS: Record<string, GuideShotData> = {
       },
     ],
   },
+  'seats-form': {
+    src: '/guide-shots/seats-form.webp',
+    alt: 'The Mark a course full or waitlisted form on a phone: a Seats right now choice, a box for a short note, and the Save the seats button.',
+    width: 560,
+    height: 600,
+    marks: [
+      {
+        kind: 'ring',
+        x: 3.6,
+        y: 49.4,
+        w: 92.8,
+        h: 8.2,
+      },
+      {
+        kind: 'stone',
+        x: 96,
+        y: 49.4,
+        label: 'Open, Waitlist or Full.',
+      },
+      {
+        kind: 'stone',
+        x: 96,
+        y: 84.5,
+        label: 'Changes the course on the website straight away.',
+      },
+    ],
+  },
   'quick-update-reminder': {
     src: '/guide-shots/quick-update-reminder.webp',
     alt: 'The Remind people enrollment closes form on a phone: an optional box for your own words, an optional last day, and the Put the reminder up button.',
-    width: 1620,
-    height: 1244,
+    width: 560,
+    height: 690,
     marks: [
       {
         kind: 'stone',
-        x: 70.7,
-        y: 42,
+        x: 96,
+        y: 46,
         label: 'Leave it empty and the words come from the next term.',
       },
       {
         kind: 'stone',
-        x: 59.6,
-        y: 78,
+        x: 96,
+        y: 76.4,
         label: 'Leave it empty and it shows until the Apply by date.',
       },
-      { kind: 'ring', x: 28.1, y: 87, w: 43.7, h: 9 },
+      {
+        kind: 'ring',
+        x: 3.6,
+        y: 89,
+        w: 92.8,
+        h: 7.4,
+      },
       {
         kind: 'stone',
-        x: 70.7,
-        y: 91,
+        x: 96,
+        y: 89,
         label: 'Puts it across every page, linking to Get started.',
+      },
+    ],
+  },
+  'term-editor': {
+    src: '/guide-shots/term-editor.webp',
+    alt: 'A term open in the editor: its name on the left, and on the right its Status, its Slug, and the dates it begins, ends, opens and closes for applications.',
+    width: 1023,
+    height: 1101,
+    marks: [
+      {
+        kind: 'stone',
+        x: 96.5,
+        y: 16,
+        label: 'Where the term is now: Upcoming, Registration open, In session or Closed.',
+      },
+      {
+        kind: 'ring',
+        x: 60.9,
+        y: 59.2,
+        w: 37.2,
+        h: 38,
+      },
+      {
+        kind: 'stone',
+        x: 96.5,
+        y: 59.2,
+        label: 'The dates the whole website reads.',
       },
     ],
   },
   'new-term-tool': {
     src: '/guide-shots/new-term-tool.webp',
     alt: 'The New term tool: a checklist in groups, The term itself, The catalog and Tell people, each card marked To do, Check or Set, with a link to the place to change it.',
-    width: 740,
-    height: 850,
+    width: 710,
+    height: 885,
     marks: [
-      { kind: 'ring', x: 3.5, y: 39.6, w: 45.4, h: 11.4 },
+      {
+        kind: 'ring',
+        x: 2.7,
+        y: 39.9,
+        w: 47,
+        h: 12.9,
+      },
       {
         kind: 'stone',
-        x: 49,
-        y: 39,
+        x: 49.7,
+        y: 39.5,
         label: 'Start here: the term itself, its dates and its Apply by.',
       },
       {
         kind: 'stone',
-        x: 21,
-        y: 31.8,
+        x: 17.6,
+        y: 30,
         label: 'Check again reads the website afresh after you publish.',
       },
       {
         kind: 'stone',
-        x: 29,
-        y: 82.5,
+        x: 22,
+        y: 79.5,
         label: 'Each card opens the right place to make the change.',
       },
     ],

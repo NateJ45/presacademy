@@ -21,49 +21,30 @@
       "steps": [
         {
           "do": "waitFor",
-          "target": "[data-quick=\"seats\"]"
+          "target": "[data-quick=\"seats\"]",
+          "timeout": 60000
         },
         {
           "do": "click",
           "target": "[data-quick=\"seats\"]",
-          "ms": 1200
-        },
-        {
-          "do": "click",
-          "target": "text:Romans: The Gospel Unfolded",
           "ms": 1500
         },
         {
           "do": "waitFor",
-          "target": "#quick-seatsNow"
+          "target": "role:button|Romans",
+          "timeout": 60000
         },
         {
           "do": "click",
-          "target": "#quick-seatsNow",
-          "ms": 500
-        },
-        {
-          "do": "type",
-          "target": "#quick-seatsNow",
-          "text": "Waitlist",
-          "ms": 300
-        },
-        {
-          "do": "press",
-          "key": "Enter"
-        },
-        {
-          "do": "type",
-          "target": "#quick-seatsNowNote",
-          "text": "Waitlist only",
-          "ms": 500
+          "target": "role:button|Romans",
+          "ms": 2500
         }
       ],
       "clip": {
         "x": 0,
         "y": 0,
         "width": 560,
-        "height": 760
+        "height": 600
       },
       "pad": 12
     },
@@ -73,19 +54,20 @@
       "steps": [
         {
           "do": "waitFor",
-          "target": "[data-quick=\"enrollment-reminder\"]"
+          "target": "[data-quick=\"enrollment-reminder\"]",
+          "timeout": 60000
         },
         {
           "do": "click",
           "target": "[data-quick=\"enrollment-reminder\"]",
-          "ms": 2000
+          "ms": 2500
         }
       ],
       "clip": {
         "x": 0,
         "y": 0,
         "width": 560,
-        "height": 760
+        "height": 690
       },
       "pad": 0
     }

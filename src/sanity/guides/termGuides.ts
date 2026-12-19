@@ -36,6 +36,7 @@ export const termGuides: Guide[] = [
           'Press `Publish`.',
         ],
       },
+      { kind: 'shot', key: 'term-editor' },
       { kind: 'h', text: 'What each status means' },
       {
         kind: 'table',
