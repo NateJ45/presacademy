@@ -77,6 +77,7 @@ export const startGuides: Guide[] = [
         kind: 'p',
         text: 'The quickest way to anything is the search box at the top, `Search or jump to…`. Type part of a name and press Enter. **Ctrl K** opens it from anywhere (Command K on a Mac).',
       },
+      { kind: 'shot', key: 'home-top' },
       { kind: 'h', text: 'The menu on the left' },
       {
         kind: 'p',
@@ -479,6 +480,7 @@ export const weeklyGuides: Guide[] = [
           },
         ],
       },
+      { kind: 'shot', key: 'seats-form' },
       { kind: 'seealso', items: ['enrollment', 'course-schedule', 'quick-update'] },
     ],
   },
