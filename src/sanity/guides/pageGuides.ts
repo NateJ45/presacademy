@@ -51,7 +51,6 @@ export const pageGuides: Guide[] = [
           ],
           ['`Final CTA`', 'The band at the very bottom, with its button.'],
           ['`Search & sharing`', 'How the page looks in Google and in a message.'],
-          ['`Publishing`', 'A time for it to publish by itself.'],
         ],
       },
       {
@@ -227,7 +226,7 @@ export const pageGuides: Guide[] = [
         body: [
           {
             kind: 'p',
-            text: 'Click the three dots beside `Publish` at the bottom right and choose `Undo last change`. It steps back one change at a time.',
+            text: 'Click the three dots at the bottom right and choose `Undo last change`. It steps back one change at a time.',
           },
         ],
       },
@@ -395,7 +394,7 @@ export const pageGuides: Guide[] = [
         kind: 'steps',
         items: [
           'Open the page that has it.',
-          'Click the three dots beside `Publish` at the bottom right, and choose `Save a section as preset...`.',
+          'Click the three dots at the bottom right, and choose `Save a section as preset...`.',
           'Pick the section, give it a name you will know later, and click `Save section`.',
         ],
       },
@@ -580,7 +579,7 @@ export const pageGuides: Guide[] = [
       },
       {
         kind: 'p',
-        text: 'The copy is private until you publish it. With the page open, `Duplicate` is also behind the three dots beside `Publish`.',
+        text: 'The copy is private until you publish it. With the page open, `Duplicate` is also behind the three dots at the bottom right.',
       },
       {
         kind: 'p',

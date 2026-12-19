@@ -82,12 +82,12 @@ clips. They were rewritten on 2026-12-19 for the new Studio, one job to a page: 
 | Answer messages                  | Answer messages from the website (`messages`)                | No (real enquiries; never captured)        |
 | Quick updates in general         | Quick update: the short jobs (`quick-update`)                | `quick-update-tiles`                       |
 | Enrollment weeks, the reminder   | Enrollment, week by week (`enrollment`)                      | `quick-update-reminder`                    |
-| Mark a course full or waitlisted | Mark a course full or waitlisted (`seats`)                   | No (to be retaken)                         |
+| Mark a course full or waitlisted | Mark a course full or waitlisted (`seats`)                   | `seats-form`                               |
 | Cancel or move a class           | Cancel or move a class (`cancel-a-class`)                    | Uses `quick-update-tiles` via Quick update |
 | Info session or event            | `post-event`, `repeating-events`, `change-an-event`          | No                                         |
 | Notices                          | Put up a notice (`announcements`)                            | No                                         |
 | Open a new term                  | Open a new term (`new-term`)                                 | `new-term-tool`                            |
-| A term's dates and status        | What a term does (`terms`)                                   | No (to be retaken)                         |
+| A term's dates and status        | What a term does (`terms`)                                   | `term-editor`                              |
 | Add or edit a course             | `courses`, `course-schedule`, `course-cover`, `course-price` | `offering-status`                          |
 | Close a term                     | Close a term (`end-of-term`)                                 | No                                         |
 | Faculty, testimonials, questions | `faculty`, `testimonials`, `faqs`                            | No                                         |
@@ -125,8 +125,8 @@ Checkup lists every course with seats set by hand ("Courses with seats set by ha
 guide tells the administrator to set it back when a new term opens.
 
 Not built, because no job type fits: uploading a course syllabus (an upload job needs one fixed
-document, and a syllabus belongs to a course). Posting a notice for later is possible with the
-schedule job but would ask for a title and an end date by hand, so Put up a notice stays the way.
+document, and a syllabus belongs to a course). Posting a notice for later (a `Show from` day) would
+ask for a title and an end date by hand, so Put up a notice stays the way.
 
 ## Tours, welcome and What's new
 

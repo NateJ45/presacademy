@@ -26,6 +26,7 @@
 // always fell back to, including in the credential-less CI build.
 
 import BaseLayout from '@/layouts/BaseLayout.astro';
+import { firstText } from '@/lib/page-title';
 import SingletonPage from '@/components/SingletonPage.astro';
 import { getAboutPage, getSiteSettings } from '@/lib/queries';
 import { breadcrumbSchema } from '@/lib/schemas';
@@ -35,7 +36,7 @@ import { resolveSiteSettings } from '@/lib/siteSettings';
 const [page, siteSettings] = await Promise.all([getAboutPage(), getSiteSettings()]);
 const settings = resolveSiteSettings(siteSettings);
 
-const title = page?.seoTitle ?? `About · ${site.name}`;
+const title = firstText(page?.seoTitle) ?? `About · ${site.name}`;
 const description =
   page?.seoDescription ??
   'A PC(USA) Reformed school of theological formation for adult lay leaders. What we believe, how we teach, and why.';

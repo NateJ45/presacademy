@@ -96,21 +96,9 @@ The site has a section visibility system that lets you launch now and finish sec
 
 **Why this is useful:** lets you launch the site while a section is still being built, without pressure to finish everything at once.
 
-### Scheduled publishing
+### Publishing on a certain day
 
-Sanity supports scheduling a document to go live at a future date and time.
-
-**How to schedule a publish:**
-
-1. Open the document you want to schedule.
-2. Click the small arrow (chevron) to the right of the blue Publish button in the bottom bar.
-3. Choose "Schedule publish" from the menu.
-4. Pick the date and time. Times are local to your browser.
-5. Click "Schedule." The document moves to a "Scheduled" state.
-
-The live site rebuilds automatically when the scheduled publish fires. You can see, edit, or cancel scheduled items by going back to that document before the time fires.
-
-**Note:** as of May 2026, the `@sanity/scheduled-publishing` plugin is incompatible with this Studio's React 19 dependency. Use the built-in document actions scheduling path above until the plugin is updated.
+There is no scheduled publishing in this Studio (removed 2026-12-19, starter card 247). GitHub ran the old job about every 8 hours, not every half hour, so a time an editor picked meant little. To put something out on a certain day, leave it as a draft and press Publish on that day. A notice can also be published ahead of time with `Show from (optional)` set: visitors see nothing until that day, and it comes down after its end date. Sanity's own paid Schedule Publish button stays switched off (`scheduledDrafts: { enabled: false }` in `sanity.config.ts`).
 
 ### Field comments
 

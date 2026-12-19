@@ -181,15 +181,7 @@ when a section type, a route, or a builder field name changes.
   hour inside `@sanity/preview-url-secret` and cannot be widened, and every surface says
   so. Offered only for the types in `SHAREABLE_TYPES` (`sanity.config.ts`): the ones with
   a real `/preview/*` route. Share links need HTTPS, so test them deployed.
-- **Publish later** (`src/sanity/schemaTypes/_publishAt.ts`, `scripts/publish-due.mjs`,
-  `.github/workflows/publish-due.yml`). A "Publishing" tab with one datetime field; a
-  dependency-free script publishes anything due every half hour. `PUBLISH_AT_GROUP` and
-  `publishAtField()` are spread TOGETHER into a type's `groups` and `fields`, always: a
-  field naming a group its type never declared is a fatal Studio 6.4 runtime error. It is
-  on `page` and on every page singleton that has a `groups` array; `eventsPage` is
-  deliberately group-less, so it is skipped. NOTE: this publishes the DOCUMENT. The public
-  site is a static build deployed by hand, so a scheduled page reaches the website at the
-  next build (see `docs/PENDING.md`).
+- **No scheduled publishing** (removed 2026-12-19, PORTS.md card 247). The "Publish automatically at" field, its Publishing tab and `scripts/publish-due.mjs` are gone: GitHub ran the job about every 8 hours, not every half hour. Leave a draft and press Publish on the day; `Show from` and end dates on notices stay. `src/lib/no-scheduled-publishing.test.ts` fails if the field, its guide or its label comes back, or if Sanity's own scheduling is switched on.
 - **Saved sections** (`src/sanity/schemaTypes/sectionPreset.ts`,
   `src/sanity/actions/saveSectionPreset.tsx`, `addSectionToPage` in
   `src/sanity/pageOps.ts`). "Save a section as preset..." captures one band of a page as a

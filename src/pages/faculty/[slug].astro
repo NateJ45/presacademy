@@ -11,6 +11,7 @@
 // human line. Both hide when empty; the player needs the file AND a transcript.
 
 import BaseLayout from '@/layouts/BaseLayout.astro';
+import { firstText } from '@/lib/page-title';
 import {
   getAllFacultySlugs,
   getFacultyBySlug,
@@ -27,9 +28,11 @@ import IntroAudio from '@/components/IntroAudio';
 import { introAudioFor } from '@/lib/intro-audio';
 import { cohortStatus } from '@/lib/course-filter';
 
+import { buildableAddress } from '@/lib/web-address';
+
 export async function getStaticPaths() {
   const slugs = await getAllFacultySlugs();
-  return slugs.map((slug) => ({ params: { slug } }));
+  return slugs.filter(buildableAddress).map((slug) => ({ params: { slug } }));
 }
 
 const { slug } = Astro.params;
@@ -51,8 +54,8 @@ if (!person) {
   return Astro.redirect('/404');
 }
 
-const name = `${person.honorific ? person.honorific + ' ' : ''}${person.name}`;
-const title = person.seoTitle ?? `${name} · ${site.name}`;
+const name = `${person.honorific ? person.honorific + ' ' : ''}${person.name ?? ''}`;
+const title = firstText(person.seoTitle) ?? `${firstText(name.trim()) ?? 'Faculty'} · ${site.name}`;
 const description = person.seoDescription ?? `${person.title ?? 'Faculty'} at ${site.name}.`;
 
 function degLabel(d: any): string {

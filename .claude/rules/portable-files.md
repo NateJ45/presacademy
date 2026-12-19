@@ -16,7 +16,6 @@ paths:
   - 'scripts/lib/write-gate.mjs'
   - 'scripts/propose-drift.mjs'
   - 'scripts/public-data-audit.mjs'
-  - 'scripts/publish-due.mjs'
   - 'scripts/restore-dataset.mjs'
   - 'scripts/sync-check.mjs'
   - 'scripts/with-workerd.mjs'
@@ -66,7 +65,6 @@ paths:
   - 'src/sanity/components/shareDraftLink.tsx'
   - 'src/sanity/components/slugRedirect.tsx'
   - 'src/sanity/pageOps.ts'
-  - 'src/sanity/schemaTypes/_publishAt.ts'
   - 'src/sanity/undoRedo.ts'
 ---
 

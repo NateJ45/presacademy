@@ -97,7 +97,7 @@ export const publishGuides: Guide[] = [
       },
       {
         kind: 'p',
-        text: 'On a page, the three dots beside `Publish` at the bottom right also hold `Check this page...`. It looks for photos with no description, empty sections and links that go nowhere.',
+        text: 'On a page, the three dots at the bottom right also hold `Check this page...`. It looks for photos with no description, empty sections and links that go nowhere.',
       },
       {
         kind: 'callout',
@@ -126,56 +126,7 @@ export const publishGuides: Guide[] = [
           },
         ],
       },
-      { kind: 'seealso', items: ['share-a-preview', 'schedule-a-publish', 'checkup'] },
-    ],
-  },
-  {
-    slug: 'schedule-a-publish',
-    category: 'Publish and fix',
-    title: 'Publish something later',
-    icon: 'times',
-    lead: 'Write it now. It goes out at the time you choose.',
-    diy: 'self',
-    checked: CHECKED,
-    body: [
-      { kind: 'p', text: 'This works on pages, courses, events and notices.' },
-      {
-        kind: 'steps',
-        items: [
-          'Open it and write it as usual. Do not press `Publish`.',
-          'Click the `Publishing` tab.',
-          'Set `Publish automatically at` to the day and time you want.',
-          {
-            text: 'Leave it there.',
-            see: 'the word `Scheduled` beside the title, and a line under `Coming up` on Home.',
-          },
-        ],
-      },
-      {
-        kind: 'p',
-        text: 'The time is your own local time. It publishes within half an hour of it, and the website shows it a few minutes later, so leave a little room.',
-      },
-      {
-        kind: 'p',
-        text: 'Changed your mind? Empty the box before the time comes. Want it out now? Press `Publish`.',
-      },
-      {
-        kind: 'callout',
-        tone: 'primary',
-        title: 'If it is already on the website',
-        text: 'It stays as it is until the time comes. Then your new version takes over.',
-      },
-      {
-        kind: 'fold',
-        title: 'A notice that should start on a certain day',
-        body: [
-          {
-            kind: 'p',
-            text: 'You can also publish it now and set `Show from (optional)`. Visitors see nothing until that day.',
-          },
-        ],
-      },
-      { kind: 'seealso', items: ['announcements', 'before-you-publish'] },
+      { kind: 'seealso', items: ['share-a-preview', 'checkup'] },
     ],
   },
   {
@@ -193,7 +144,7 @@ export const publishGuides: Guide[] = [
         kind: 'steps',
         items: [
           'Open the page you are working on.',
-          'Click the three dots beside `Publish` at the bottom right and choose `Share a preview`.',
+          'Click the three dots at the bottom right and choose `Share a preview`.',
           'Pick how long it should work: 1, 3, 7 or 14 days.',
           'Click `Make the link`, then `Copy`, and paste it into an email.',
         ],
@@ -248,7 +199,7 @@ export const publishGuides: Guide[] = [
       { kind: 'h', text: 'Step back once' },
       {
         kind: 'p',
-        text: 'On a page, click the three dots beside `Publish` at the bottom right and choose `Undo last change`. `Redo` puts it back. **Ctrl Z** does the same when you are not typing in a box. It covers sections and photos as well as words.',
+        text: 'On a page, click the three dots at the bottom right and choose `Undo last change`. `Redo` puts it back. **Ctrl Z** does the same when you are not typing in a box. It covers sections and photos as well as words.',
       },
       {
         kind: 'p',
@@ -299,7 +250,7 @@ export const publishGuides: Guide[] = [
       {
         kind: 'steps',
         items: [
-          'Open it and click the three dots beside `Publish` at the bottom right.',
+          'Open it and click the three dots at the bottom right.',
           {
             text: 'Choose `Move to Trash` and say yes.',
             see: 'it leaves its list at once, and the website a few minutes later.',

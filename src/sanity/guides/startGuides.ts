@@ -12,6 +12,7 @@ import { CHECKED, SITE } from './site.ts';
 export const startGuides: Guide[] = [
   {
     slug: 'start-here',
+    was: ['schedule-a-publish'],
     category: 'Start here',
     title: 'How it all works',
     icon: 'guide',
@@ -28,6 +29,10 @@ export const startGuides: Guide[] = [
         tone: 'positive',
         title: 'You cannot break the website by looking around.',
         text: 'Visitors see nothing new until you press `Publish`. What you type is saved by itself as a private draft, so you can stop halfway and come back tomorrow.',
+      },
+      {
+        kind: 'p',
+        text: 'To put something out on a certain day, leave it as a draft and press `Publish` on that day.',
       },
       { kind: 'h', text: 'How a change reaches the website' },
       {
@@ -50,7 +55,6 @@ export const startGuides: Guide[] = [
           ['`Live`', 'On the website, with nothing waiting.'],
           ['`Changes`', 'On the website, but your newest changes are not published yet.'],
           ['`Draft`', 'Never published. Visitors cannot see it.'],
-          ['`Scheduled`', 'A draft that publishes itself at the time you set.'],
           ['`Ended`', 'A notice or a term whose last day has passed.'],
           ['`Archived`', 'A page that has been put away. Nothing in it is lost.'],
         ],
@@ -77,6 +81,7 @@ export const startGuides: Guide[] = [
         kind: 'p',
         text: 'The quickest way to anything is the search box at the top, `Search or jump to…`. Type part of a name and press Enter. **Ctrl K** opens it from anywhere (Command K on a Mac).',
       },
+      { kind: 'shot', key: 'home-top' },
       { kind: 'h', text: 'The menu on the left' },
       {
         kind: 'p',
@@ -167,10 +172,7 @@ export const startGuides: Guide[] = [
             '`Your website`',
             'A picture of the website, when it was last updated, and a button to open it.',
           ],
-          [
-            '`Coming up`',
-            'The next events, notices about to come down, term dates, and anything set to publish by itself.',
-          ],
+          ['`Coming up`', 'The next events, notices about to come down, and term dates.'],
           ['`Recent edits`', 'The last things anyone changed. Click one to open it again.'],
           [
             '**Visitors**',
@@ -409,7 +411,7 @@ export const weeklyGuides: Guide[] = [
           },
         ],
       },
-      { kind: 'seealso', items: ['cancel-a-class', 'enrollment', 'schedule-a-publish'] },
+      { kind: 'seealso', items: ['cancel-a-class', 'enrollment'] },
     ],
   },
   {
@@ -479,6 +481,7 @@ export const weeklyGuides: Guide[] = [
           },
         ],
       },
+      { kind: 'shot', key: 'seats-form' },
       { kind: 'seealso', items: ['enrollment', 'course-schedule', 'quick-update'] },
     ],
   },
@@ -627,7 +630,7 @@ export const weeklyGuides: Guide[] = [
         text: 'Open `Events` and click the event. The list opens on `Coming up`. Past ones are under `Past`, and the links by the name open one school year at a time. Change what you need and press `Publish`. If you change `Start date & time`, change `Schedule (display text)` too: visitors read that one.',
       },
       { kind: 'h', text: 'Take it down' },
-      { kind: 'p', text: 'Click the three dots beside `Publish` at the bottom right.' },
+      { kind: 'p', text: 'Click the three dots at the bottom right.' },
       {
         kind: 'table',
         head: ['Choose', 'When'],

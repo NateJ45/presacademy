@@ -155,7 +155,16 @@ try {
 
 async function renderCourse(d) {
   if (!coverLib) return;
-  const { color, ornament } = coverLib.resolveCover(d);
+  // Odd content must never stop the build (PORTS.md card 245): a cover that cannot be worked out
+  // skips this one card, like any other card that cannot be drawn.
+  let cover;
+  try {
+    cover = coverLib.resolveCover(d);
+  } catch (e) {
+    console.warn(`  (skipped course-${d.slug}.png: ${e?.message ?? e})`);
+    return;
+  }
+  const { color, ornament } = cover;
   const bg = coverTokens[color];
   const fg = coverTokens[`${color}-fg`];
   if (!bg || !fg) {
@@ -170,7 +179,7 @@ async function renderCourse(d) {
     await renderCourseOg({
       outPath: resolve(outDir, `${name}.png`),
       wordmark: WORDMARK,
-      title: d.title,
+      title: String(d.title).slice(0, 200),
       catalog: [code, area, d.nextTerm].filter(Boolean).join(' · '),
       question: (d.centralQuestion ?? '').trim(),
       cover: {
@@ -217,7 +226,14 @@ const COLLECTIONS = [
 for (const col of COLLECTIONS) {
   const docs = await client.fetch(col.query, col.params ?? {}).catch(() => []);
   for (const d of docs) {
-    if (!d.slug) continue;
+    // An address with a slash, a percent sign or 200+ bytes cannot be a file name: skip its card
+    // (the page falls back to og-default.png). The same rule keeps its page out of the build.
+    if (
+      !d.slug ||
+      !/^[^\\/?#%[\]<>"|*:\u0000-\u001f]{1,150}$/u.test(d.slug) ||
+      /^\.+$/.test(d.slug)
+    )
+      continue;
     if (col.render) {
       if (d.title) await col.render(d);
       continue;

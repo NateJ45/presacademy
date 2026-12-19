@@ -24,10 +24,10 @@ Full stack notes and the `astro.config.mjs` landmines are in `docs/agent/stack-a
 
 ## Commands
 
-- `npm run dev`: dev server; the Studio is at `/studio`. `npm run build`: OG pages then `astro build` (does NOT run typegen). `npm run build:full`: typegen then build.
+- `npm run dev`: dev server; the Studio is at `/studio`. `npm run build`: OG pages, `astro build`, then `scripts/check-deploy-files.mjs` last (leaves out any `_redirects` or `_headers` line Cloudflare would refuse; does NOT run typegen). `npm run build:full`: typegen then build.
 - `npm run typegen`: regenerate `src/lib/sanity.types.ts` after any schema edit (committed, CI-guarded).
 - `npm run check` (astro check + eslint), `npm run lint`, `npm run format` / `npm run format:check`.
-- Tests: `npm run test:unit` (node --test on `src/lib/*.test.ts`, then `npm run test:scripts` on `scripts/lib/*.test.mjs`), `npm test` (Playwright), `npm run test:visual`. Suite map: `docs/TESTING.md`.
+- Tests: `npm run test:unit` (node --test on `src/lib/*.test.ts`, then `npm run test:scripts` on `scripts/lib/*.test.mjs`), `npm test` (Playwright), `npm run test:visual`, `npm run test:awkward` (one build from deliberately awkward content, card 245; it is the last step of the CI static job). Suite map: `docs/TESTING.md`.
 - `npm run audit:data`: read-only check of the live dataset against the compiled schema (starter card 95). Every Sanity write script is dry by default and needs `--apply` plus `NCS_PRODUCTION_WRITE=yes` on production (starter card 86; `.claude/rules/sanity-and-scripts.md`).
 - `npm run deploy`: build then `wrangler deploy -c dist/server/wrangler.json`. `npm run sync-check`: drift against the starter.
 - Stop every `npm run dev` or `npm run preview` you start before the session ends (note its PID, then `taskkill /PID <pid> /T /F`), and reuse one already on the port rather than starting another. Leftover servers outlive the session and pile up (2026-12-03: 15 in one repo held about 9 GB of RAM).

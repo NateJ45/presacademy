@@ -27,6 +27,7 @@
 // file brings the old page back with its content intact. They get unset in the
 // cleanup phase, never by clicking "Remove field" in the Studio.
 import BaseLayout from '@/layouts/BaseLayout.astro';
+import { firstText } from '@/lib/page-title';
 import SingletonPage from '@/components/SingletonPage.astro';
 import HomeHero from '@/components/home/HomeHero.astro';
 import { getHomePage, getSiteSettings, getNextTerm } from '@/lib/queries';
@@ -44,7 +45,7 @@ const [page, siteSettings, nextTerm] = await Promise.all([
 ]);
 const settings = resolveSiteSettings(siteSettings);
 
-const title = page?.seoTitle ?? site.name;
+const title = firstText(page?.seoTitle) ?? site.name;
 const description =
   page?.seoDescription ??
   'Reformed formation taught in person, in cohorts, for the people who lead the church: elders, teachers, small-group hosts, and the lifelong curious.';

@@ -17,6 +17,7 @@
 // DEFAULT_SECTIONS renders the same four cards the page always fell back to.
 
 import BaseLayout from '@/layouts/BaseLayout.astro';
+import { firstText } from '@/lib/page-title';
 import SingletonPage from '@/components/SingletonPage.astro';
 import { getForYouPage, getSiteSettings } from '@/lib/queries';
 import { breadcrumbSchema } from '@/lib/schemas';
@@ -26,7 +27,7 @@ import { resolveSiteSettings } from '@/lib/siteSettings';
 const [page, siteSettings] = await Promise.all([getForYouPage(), getSiteSettings()]);
 const settings = resolveSiteSettings(siteSettings);
 
-const title = page?.seoTitle ?? `For You · ${site.name}`;
+const title = firstText(page?.seoTitle) ?? `For You · ${site.name}`;
 const description =
   page?.seoDescription ?? 'However you lead or learn, there is a starting point here for you.';
 

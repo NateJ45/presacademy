@@ -16,7 +16,6 @@ import {
   prependRedirectLines,
 } from './src/lib/redirects.ts';
 import { dropRedirectsOverLivePages } from './src/lib/redirect-guard.ts';
-import { leaveOutSpacedRedirects } from './src/lib/redirect-spaces.ts';
 import { fixSanityDedupeAlias } from './src/lib/sanity-dedupe-alias.ts';
 import { studioConfigModule } from './src/lib/studio-route.ts';
 import { photoHeroCssOnDemand } from './src/lib/photo-hero-css.ts';
@@ -49,19 +48,13 @@ const LIVE_PATH_BY_TYPE = {
   facultyMember: (slug) => `/faculty/${slug}`,
 };
 const liveDocs = await fetchLiveDocs(Object.keys(LIVE_PATH_BY_TYPE));
-// A space in an address breaks its _redirects line, and Cloudflare then refuses the
-// whole deploy (it stopped another site's on 2026-12-19). Such an entry is left out
-// and named here; it stays in the Studio for someone to fix.
-const { usable: usableRedirects, skipped: spacedRedirects } = leaveOutSpacedRedirects(
-  await fetchRedirectDocs(),
-);
-if (spacedRedirects.length) {
-  console.warn(
-    `[redirects] skipped ${spacedRedirects.length} redirect(s) with a space in the address: ${spacedRedirects.join(', ')}`,
-  );
-}
 const guarded = dropRedirectsOverLivePages(
-  buildRedirectMap(usableRedirects),
+  // One the Redirect form would refuse (a space in it, the home page, http://) is left out
+  // and named here, never shipped: Cloudflare refuses a whole deploy over one bad line
+  // (PORTS.md card 245). It stays in the Studio for someone to fix.
+  buildRedirectMap(await fetchRedirectDocs(), (doc, why) =>
+    console.warn(`[redirects] left out "${doc.from}" to "${doc.to}": ${why}`),
+  ),
   liveDocs.map((doc) => LIVE_PATH_BY_TYPE[doc._type]?.(doc.slug) ?? null),
 );
 if (guarded.dropped.length) {

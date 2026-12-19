@@ -22,3 +22,7 @@ data. It prints the entry for `src/sanity/guides/shots.ts`; write the alt text y
 node --import ./tools/studio-media/sample-data.mjs tools/guide-shots/capture.mjs --serve
 node --import ./tools/studio-media/sample-data.mjs tools/guide-shots/capture.mjs --config tools/guide-shots/phone.json --serve
 ```
+
+Each shot must close what the last one opened: take two from the same screen one at a time, by adding
+the key to the command. Crop `offering-status` to the box itself and cut a half-shown card off
+`quick-update-tiles` before placing the marks.

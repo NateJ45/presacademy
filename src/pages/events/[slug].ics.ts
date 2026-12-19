@@ -12,13 +12,14 @@ import type { APIRoute, GetStaticPaths } from 'astro';
 import { getRecurringEvents } from '@/lib/queries';
 import { buildIcs, nextDates, parseMonthlyRule, todayIn } from '@/lib/recurrence';
 import { site } from '@/data/site';
+import { buildableAddress } from '@/lib/web-address';
 
 export const prerender = true;
 
 export const getStaticPaths: GetStaticPaths = async () => {
   const events: any[] = (await getRecurringEvents().catch(() => [])) ?? [];
   return events
-    .filter((ev) => ev?.slug?.current && parseMonthlyRule(ev.scheduleLabel))
+    .filter((ev) => buildableAddress(ev?.slug?.current) && parseMonthlyRule(ev.scheduleLabel))
     .map((ev) => ({ params: { slug: ev.slug.current }, props: { ev } }));
 };
 

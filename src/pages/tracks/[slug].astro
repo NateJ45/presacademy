@@ -8,6 +8,7 @@
 // nothing links here (the /courses strip and the course "part of" line both
 // read the same query).
 import BaseLayout from '@/layouts/BaseLayout.astro';
+import { firstText } from '@/lib/page-title';
 import FinalCta from '@/components/FinalCta.astro';
 import CourseCover from '@/components/CourseCover.astro';
 import { getAllTrackSlugs, getTrackBySlug, getCoursesPage, getSiteSettings } from '@/lib/queries';
@@ -15,9 +16,11 @@ import { breadcrumbSchema } from '@/lib/schemas';
 import { site } from '@/data/site';
 import { cohortStatus } from '@/lib/course-filter';
 
+import { buildableAddress } from '@/lib/web-address';
+
 export async function getStaticPaths() {
   const slugs = await getAllTrackSlugs();
-  return slugs.map((slug) => ({ params: { slug } }));
+  return slugs.filter(buildableAddress).map((slug) => ({ params: { slug } }));
 }
 
 const { slug } = Astro.params;
@@ -39,7 +42,7 @@ if (!track) {
 }
 
 const courses: any[] = (track.courses ?? []).filter((c: any) => c?.slug);
-const title = track.seoTitle ?? `${track.title} · ${site.name}`;
+const title = firstText(track.seoTitle) ?? `${firstText(track.title) ?? 'Track'} · ${site.name}`;
 const description =
   track.seoDescription ?? track.summary ?? `A track of ${courses.length} courses at ${site.name}.`;
 const meta = [`${courses.length} courses`, track.lengthNote].filter(Boolean).join(' · ');

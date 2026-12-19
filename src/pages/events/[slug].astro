@@ -5,6 +5,7 @@
 // fallback rhythms render as plain rows instead of links).
 
 import BaseLayout from '@/layouts/BaseLayout.astro';
+import { firstText } from '@/lib/page-title';
 import { getAllEventSlugs, getEventBySlug, getEventsPage, getSiteSettings } from '@/lib/queries';
 import { breadcrumbSchema } from '@/lib/schemas';
 import { site } from '@/data/site';
@@ -13,9 +14,11 @@ import SanityImage from '@/components/SanityImage.astro';
 import PortableText from '@/components/PortableText';
 import FinalCta from '@/components/FinalCta.astro';
 
+import { buildableAddress } from '@/lib/web-address';
+
 export async function getStaticPaths() {
   const slugs = await getAllEventSlugs();
-  return slugs.map((slug) => ({ params: { slug } }));
+  return slugs.filter(buildableAddress).map((slug) => ({ params: { slug } }));
 }
 
 const { slug } = Astro.params;
@@ -38,7 +41,7 @@ if (!event) {
   return Astro.redirect('/404');
 }
 
-const title = `${event.title} · ${site.name}`;
+const title = `${firstText(event.title) ?? 'Event'} · ${site.name}`;
 const description = event.summary ?? `An event at ${site.name}.`;
 
 function whenLabel(ev: any): string {

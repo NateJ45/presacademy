@@ -14,7 +14,6 @@ import {
   PAGE_SECTIONS_OPTIONS,
 } from './blocks';
 import { SEO_GROUP, seoFields } from './seo';
-import { PUBLISH_AT_GROUP, publishAtField } from './_publishAt';
 import { heroStyleFields } from './heroStyle';
 
 export const faqPage = defineType({
@@ -28,7 +27,6 @@ export const faqPage = defineType({
     { name: 'hero', title: 'Hero' },
     { name: 'sections', title: 'Page sections' },
     { name: 'final', title: 'Final CTA' },
-    PUBLISH_AT_GROUP,
   ],
   fields: [
     // ---- Search & sharing (shared definition: ./seo.ts) ----
@@ -164,7 +162,6 @@ export const faqPage = defineType({
 
       options: PAGE_SECTIONS_OPTIONS,
     }),
-    publishAtField(),
   ],
   preview: { prepare: () => ({ title: 'FAQ Page' }) },
 });

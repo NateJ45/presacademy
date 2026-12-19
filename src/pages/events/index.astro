@@ -18,6 +18,7 @@
 // the credential-less CI build.
 
 import BaseLayout from '@/layouts/BaseLayout.astro';
+import { firstText } from '@/lib/page-title';
 import SingletonPage from '@/components/SingletonPage.astro';
 import { getEventsPage, getSiteSettings } from '@/lib/queries';
 import { breadcrumbSchema } from '@/lib/schemas';
@@ -27,7 +28,7 @@ import { resolveSiteSettings } from '@/lib/siteSettings';
 const [page, siteSettings] = await Promise.all([getEventsPage(), getSiteSettings()]);
 const settings = resolveSiteSettings(siteSettings);
 
-const title = page?.seoTitle ?? `Events · ${site.name}`;
+const title = firstText(page?.seoTitle) ?? `Events · ${site.name}`;
 const description =
   page?.seoDescription ??
   'Info sessions, open lectures, workshops, and term start dates at The Presbyterian Academy. See what is coming up.';

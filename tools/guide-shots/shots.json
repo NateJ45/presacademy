@@ -17,13 +17,23 @@
       "waitFor": "[data-testid=\"nested-object-dialog\"]",
       "steps": [
         {
-          "do": "click",
-          "target": "role:tab|Schedule",
-          "ms": 4000
+          "do": "waitFor",
+          "target": "role:tab|Schedule & cohorts",
+          "timeout": 60000
         },
         {
           "do": "click",
-          "target": "text:Spring 2027",
+          "target": "role:tab|Schedule & cohorts",
+          "ms": 3000
+        },
+        {
+          "do": "waitFor",
+          "target": "[data-testid='field-offerings'] >> text=Spring 2027",
+          "timeout": 60000
+        },
+        {
+          "do": "click",
+          "target": "[data-testid='field-offerings'] >> text=Spring 2027",
           "ms": 6000
         }
       ],
@@ -56,10 +66,10 @@
       "waitFor": "[data-tour=\"term-setup-card\"]",
       "settle": 6000,
       "clip": {
-        "x": 270,
-        "y": 60,
-        "width": 1010,
-        "height": 900
+        "x": 410,
+        "y": 75,
+        "width": 710,
+        "height": 925
       }
     },
     {
@@ -71,44 +81,7 @@
         "x": 0,
         "y": 0,
         "width": 1280,
-        "height": 900
-      }
-    },
-    {
-      "key": "add-section",
-      "path": "/structure/pages;page;page-open-house",
-      "settle": 6000,
-      "steps": [
-        {
-          "do": "click",
-          "target": "role:tab|Sections",
-          "ms": 2500
-        },
-        {
-          "do": "click",
-          "target": "text:Add a section",
-          "ms": 3500
-        }
-      ],
-      "clip": "[role=\"dialog\"]",
-      "pad": 8
-    },
-    {
-      "key": "publish-menu",
-      "path": "/structure/pages;page;page-open-house",
-      "settle": 7000,
-      "steps": [
-        {
-          "do": "click",
-          "target": "[data-testid=\"action-menu-button\"]",
-          "ms": 1200
-        }
-      ],
-      "clip": {
-        "x": 640,
-        "y": 850,
-        "width": 640,
-        "height": 500
+        "height": 535
       }
     }
   ]

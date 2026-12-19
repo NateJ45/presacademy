@@ -18,6 +18,7 @@
 // They get unset in the cleanup phase, never by clicking "Remove field".
 
 import BaseLayout from '@/layouts/BaseLayout.astro';
+import { firstText } from '@/lib/page-title';
 import { getContactPage, getSiteSettings } from '@/lib/queries';
 import heroContact from '@/assets/placeholders/acad-table-group.jpg';
 import { breadcrumbSchema } from '@/lib/schemas';
@@ -33,7 +34,7 @@ const page = await getContactPage();
 // this helper, with no hardcoded site.ts fallbacks.
 const settings = resolveSiteSettings(siteSettings);
 
-const title = page?.seoTitle ?? `Contact · ${site.name}`;
+const title = firstText(page?.seoTitle) ?? `Contact · ${site.name}`;
 const description =
   page?.seoDescription ??
   'Reach The Presbyterian Academy. Address, phone, email, office hours, and how to find the West Chester campus.';

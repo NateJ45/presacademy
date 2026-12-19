@@ -20,6 +20,7 @@
 // blank, including in the credential-less CI build.
 
 import BaseLayout from '@/layouts/BaseLayout.astro';
+import { firstText } from '@/lib/page-title';
 import Hero from '@/components/Hero.astro';
 import heroPrivacy from '@/assets/placeholders/acad-library-room.jpg';
 import SingletonPage from '@/components/SingletonPage.astro';
@@ -31,7 +32,7 @@ import { resolveSiteSettings } from '@/lib/siteSettings';
 const [page, siteSettings] = await Promise.all([getPrivacyPage(), getSiteSettings()]);
 const settings = resolveSiteSettings(siteSettings);
 
-const title = page?.seoTitle ?? `Privacy Policy · ${site.name}`;
+const title = firstText(page?.seoTitle) ?? `Privacy Policy · ${site.name}`;
 const description =
   page?.seoDescription ??
   'How we handle the information you share when you reach out or subscribe.';

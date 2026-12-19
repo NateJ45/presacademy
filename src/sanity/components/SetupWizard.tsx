@@ -183,7 +183,7 @@ function buildSections(data: SetupData, basePath: string): Section[] {
           icon: BellIcon,
           title: 'Announce registration',
           detail:
-            'When registration opens, put up a notice pointing at /courses/, with an end date so it takes itself down. Set "Publish automatically at" to have it appear on the morning registration opens.',
+            'When registration opens, put up a notice pointing at /courses/, with an end date so it takes itself down. Publish it ahead of time and set "Show from (optional)" to the morning registration opens.',
           status: 'info',
           intent: 'create',
           params: { type: 'announcement' },

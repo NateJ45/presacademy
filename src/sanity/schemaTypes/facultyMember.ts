@@ -17,7 +17,7 @@ import { defineType, defineField, defineArrayMember } from 'sanity';
 import { archivedField } from './archived';
 import { orderRankField } from '@sanity/orderable-document-list';
 import { INTRO_LENGTH_PATTERN, transcriptRule } from '../../lib/intro-audio';
-import { slugProblem } from '../../lib/slug-rule';
+import { addressRule } from '../addressRule';
 
 export const facultyMember = defineType({
   name: 'facultyMember',
@@ -57,7 +57,7 @@ export const facultyMember = defineType({
       type: 'slug',
       options: { source: 'name', maxLength: 96 },
       group: 'identity',
-      validation: (Rule) => Rule.required().custom(slugProblem),
+      validation: addressRule(),
     }),
     defineField({
       name: 'title',

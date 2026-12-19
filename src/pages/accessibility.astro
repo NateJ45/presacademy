@@ -21,6 +21,7 @@
 // phase, never by clicking "Remove field" in the Studio.
 
 import BaseLayout from '@/layouts/BaseLayout.astro';
+import { firstText } from '@/lib/page-title';
 import Hero from '@/components/Hero.astro';
 import heroAccessibility from '@/assets/placeholders/acad-library-room.jpg';
 import SingletonPage from '@/components/SingletonPage.astro';
@@ -32,7 +33,7 @@ import { resolveSiteSettings } from '@/lib/siteSettings';
 const [page, siteSettings] = await Promise.all([getAccessibilityPage(), getSiteSettings()]);
 const settings = resolveSiteSettings(siteSettings);
 
-const title = page?.seoTitle ?? `Accessibility · ${site.name}`;
+const title = firstText(page?.seoTitle) ?? `Accessibility · ${site.name}`;
 const description =
   page?.seoDescription ??
   'How we make this site usable for everyone, and how to tell us if something gets in your way.';

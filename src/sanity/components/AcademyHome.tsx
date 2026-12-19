@@ -163,9 +163,6 @@ async function loadComing(client: SanityClient): Promise<ComingInput> {
       "notices": *[_type == "announcement" && ${NOT_ARCHIVED} && enabled == true && endDate > $now]{
         _id, message, endDate
       },
-      "scheduled": *[defined(publishAt) && publishAt > $now && _id in path("drafts.**")]{
-        _id, _type, publishAt, "name": coalesce(title, name, message)
-      },
       "terms": *[_type == "term" && ${NOT_ARCHIVED}]{ ${TERM_FIELDS} }
     }`,
     { now },
@@ -174,7 +171,6 @@ async function loadComing(client: SanityClient): Promise<ComingInput> {
   return {
     events: latest(raw.events),
     notices: latest(raw.notices),
-    scheduled: raw.scheduled,
     terms: latest(raw.terms),
   };
 }

@@ -131,7 +131,7 @@ export const GUIDES_FOR_TYPE: Record<string, string[]> = {
   pricingPage: ['pricing', 'edit-page', 'sections'],
   event: ['post-event', 'repeating-events', 'change-an-event'],
   eventsPage: ['post-event', 'edit-page', 'sections'],
-  announcement: ['announcements', 'cancel-a-class', 'schedule-a-publish'],
+  announcement: ['announcements', 'cancel-a-class'],
   testimonial: ['testimonials', 'photos'],
   faqItem: ['faqs'],
   faqCategory: ['faqs'],

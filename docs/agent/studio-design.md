@@ -138,11 +138,11 @@ Rows open the focused editor. Every table hides soft-deleted items and has searc
 | Faculty       | Portrait or initials, name, role       | Teaching areas, Courses                         | All, Live, Drafts                     |
 | Events        | Picture, title, kind                   | When, Where, On Home                            | Coming up, Past, Drafts               |
 | Notices       | Message                                | Showing (start to end), Style                   | All, Live, Ended, Drafts              |
-| Pages         | Title, address                         | In the menu                                     | All, Live, Drafts, Scheduled          |
+| Pages         | Title, address                         | In the menu                                     | All, Live, Drafts                     |
 | Smaller lists | Title or question                      | One column that helps: group, course, amount    | All, Live, Drafts                     |
 
 "This term" means the term that is open or in session, else the next one. If site tabs are not
-available, Courses uses All, Live, Drafts and Scheduled, and the Terms column does that job.
+available, Courses uses All, Live and Drafts, and the Terms column does that job.
 Bulk actions are Publish and Move to Trash, only for types already in the Trash list.
 
 ## The editor, type by type
@@ -150,16 +150,16 @@ Bulk actions are Publish and Move to Trash, only for types already in the Trash 
 Writing on the left, small cards on the right. One column on phones and narrow panes. No field,
 group or rule changes; this only says where each field is drawn.
 
-| Type            | Status card                             | Web address | Image        | Organize                                                                                                                                                                      | Google                                   |
-| --------------- | --------------------------------------- | ----------- | ------------ | ----------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | ---------------------------------------- |
-| `course`        | `publishAt`, `seatsNow`, `seatsNowNote` | `slug`      | `coverImage` | `courseCode`, `coverColor`, `coverOrnament`, `level`, `teachingAreas`, `instructors`, `format`, `location`, `priceTier`, `priceNote`, `featured`, `startHere`, `displayOrder` | `seoTitle`, `seoDescription`, `seoImage` |
-| `term`          | `status`                                | `slug`      |              | `startDate`, `endDate`, `registrationOpens`, `registrationDeadline`                                                                                                           |                                          |
-| `track`         |                                         | `slug`      |              | `lengthNote`, `displayOrder`                                                                                                                                                  | `seoTitle`, `seoDescription`             |
-| `facultyMember` |                                         | `slug`      | `photo`      | `teachingAreas`, `email`, `displayOrder`                                                                                                                                      |                                          |
-| `event`         | `publishAt`                             | `slug`      | `image`      | `eventType`, `category`, `audience`, `start`, `end`, `allDay`, `location`, `cost`, `featured`, `featuredOnHome`                                                               |                                          |
-| `announcement`  | `enabled`, `publishAt`                  |             |              | `style`, `startDate`, `endDate`                                                                                                                                               |                                          |
-| `testimonial`   |                                         |             | `photo`      | `courseCompleted`, `featured`, `displayOrder`                                                                                                                                 |                                          |
-| `page`          | `publishAt`                             | `slug`      | `heroImage`  |                                                                                                                                                                               | the SEO fields                           |
+| Type            | Status card                | Web address | Image        | Organize                                                                                                                                                                      | Google                                   |
+| --------------- | -------------------------- | ----------- | ------------ | ----------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | ---------------------------------------- |
+| `course`        | `seatsNow`, `seatsNowNote` | `slug`      | `coverImage` | `courseCode`, `coverColor`, `coverOrnament`, `level`, `teachingAreas`, `instructors`, `format`, `location`, `priceTier`, `priceNote`, `featured`, `startHere`, `displayOrder` | `seoTitle`, `seoDescription`, `seoImage` |
+| `term`          | `status`                   | `slug`      |              | `startDate`, `endDate`, `registrationOpens`, `registrationDeadline`                                                                                                           |                                          |
+| `track`         |                            | `slug`      |              | `lengthNote`, `displayOrder`                                                                                                                                                  | `seoTitle`, `seoDescription`             |
+| `facultyMember` |                            | `slug`      | `photo`      | `teachingAreas`, `email`, `displayOrder`                                                                                                                                      |                                          |
+| `event`         |                            | `slug`      | `image`      | `eventType`, `category`, `audience`, `start`, `end`, `allDay`, `location`, `cost`, `featured`, `featuredOnHome`                                                               |                                          |
+| `announcement`  | `enabled`                  |             |              | `style`, `startDate`, `endDate`                                                                                                                                               |                                          |
+| `testimonial`   |                            |             | `photo`      | `courseCompleted`, `featured`, `displayOrder`                                                                                                                                 |                                          |
+| `page`          |                            | `slug`      | `heroImage`  |                                                                                                                                                                               | the SEO fields                           |
 
 On a course the long list of cohorts (`offerings`) and the session outline stay on the left, where
 they have room. Built-in pages and Site settings keep one column, with the same bar and sheet.
@@ -189,13 +189,13 @@ unless marked (new).
 
 Status pills, words on ground, lowest figure 6.2:
 
-| Tone                   | Light                  | Dark                   |
-| ---------------------- | ---------------------- | ---------------------- |
-| Live, Open             | `#2A4233` on `#DDE6DA` | `#CFE3D5` on `#2B4034` |
-| Changes, Waitlist      | `#5E4312` on `#F3E4C3` | `#F0D9A8` on `#4A3A1C` |
-| Needs a fix            | white on `#7A2A2C`     | `#2A1413` on `#E0A49B` |
-| Scheduled, New message | `#33434F` on `#DEE4E8` | `#D3DEE6` on `#33434F` |
-| Full, Ended, Archived  | `#51564F` on `#ECE9E1` | `#CFC6B6` on `#3A332C` |
+| Tone                  | Light                  | Dark                   |
+| --------------------- | ---------------------- | ---------------------- |
+| Live, Open            | `#2A4233` on `#DDE6DA` | `#CFE3D5` on `#2B4034` |
+| Changes, Waitlist     | `#5E4312` on `#F3E4C3` | `#F0D9A8` on `#4A3A1C` |
+| Needs a fix           | white on `#7A2A2C`     | `#2A1413` on `#E0A49B` |
+| New message           | `#33434F` on `#DEE4E8` | `#D3DEE6` on `#33434F` |
+| Full, Ended, Archived | `#51564F` on `#ECE9E1` | `#CFC6B6` on `#3A332C` |
 
 Oxblood means "answer this" and nothing else. Full is quiet, not red: a full course is good news.
 A pill always carries its word, so color is never the only signal.

@@ -136,9 +136,9 @@ function childEnv(extra = {}) {
   };
 }
 
-// The starter's gated scripts. A site adds its own here (this test is not
+// The site's gated scripts (none now). A site adds its own here (this test is not
 // PORTABLE, so each site keeps its own list).
-const GATED = [['scripts/publish-due.mjs', '--apply']];
+const GATED = [];
 
 test('every gated script refuses its write flag without the variable', () => {
   const cwd = mkdtempSync(join(tmpdir(), 'write-gate-'));

@@ -4,47 +4,24 @@
 // renders slugs that don't collide with a built-in page. With no custom pages
 // in Sanity, getStaticPaths returns [] and nothing is generated.
 import BaseLayout from '@/layouts/BaseLayout.astro';
+import { firstText } from '@/lib/page-title';
 import { getPageBySlug, getAllPageSlugs, getSiteSettings } from '@/lib/queries';
 import Hero from '@/components/Hero.astro';
 import SectionRenderer from '@/components/SectionRenderer.astro';
 import { site } from '@/data/site';
+import { RESERVED_SLUGS } from '@/lib/reservedSlugs';
+import { buildableAddress } from '@/lib/web-address';
 import { resolveSiteSettings } from '@/lib/siteSettings';
 import heroFallback from '@/assets/placeholders/acad-study-overhead.jpg';
 
 export async function getStaticPaths() {
-  // Top-level routes that already exist as their own files. A custom page must
-  // not reuse these slugs (Astro would see duplicate routes), so we skip them.
-  // Defined inside getStaticPaths because Astro hoists this function above the
-  // component script (module-scope consts aren't in scope here).
-  // 'accessibility' and 'style-guide' joined the list 2026-08-26: both have had
-  // their own page files for a while, so a custom page on either slug would
-  // have collided at build time. Keep this in step with src/pages/*.astro.
-  const RESERVED = new Set([
-    'about',
-    'contact',
-    'courses',
-    'tracks',
-    'faculty',
-    'events',
-    'resources',
-    'pricing',
-    'get-started',
-    'for-you',
-    'faq',
-    'privacy',
-    'accessibility',
-    'style-guide',
-    // The motion wall (/styleguide/motion/, starter card 192, 2026-10-27).
-    'styleguide',
-    '404',
-    // The site's own routes for the Studio and its plumbing (card 120): a
-    // custom page on these would collide with /studio/, /preview/ or /api/.
-    'studio',
-    'preview',
-    'api',
-  ]);
+  // Top-level routes that already exist as their own files (src/lib/reservedSlugs.ts) are
+  // skipped, as is any address a page cannot be built at (PORTS.md card 245): one such page
+  // is left out of the build, never allowed to stop it.
   const slugs = await getAllPageSlugs();
-  return slugs.filter((slug) => !RESERVED.has(slug)).map((slug) => ({ params: { slug } }));
+  return slugs
+    .filter((slug) => buildableAddress(slug) && !RESERVED_SLUGS.has(slug))
+    .map((slug) => ({ params: { slug } }));
 }
 
 const { slug } = Astro.params;
@@ -61,7 +38,7 @@ if (!page && import.meta.env.PROD) {
   );
 }
 
-const title = page?.seoTitle ?? page?.title ?? site.name;
+const title = firstText(page?.seoTitle, page?.title) ?? site.name;
 const description = page?.seoDescription ?? '';
 ---
 

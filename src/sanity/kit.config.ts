@@ -19,6 +19,9 @@
 import type { KitConfig } from './kit/types';
 import type { PageRules } from '../lib/page-guardrails';
 import { genericRules } from '../lib/studio-checkup';
+import { addressRules } from '../lib/studio-checkup-addresses';
+import { RESERVED_SLUGS } from '../lib/reservedSlugs';
+import { site } from '../data/site';
 import {
   guides,
   GUIDE_CATEGORIES,
@@ -613,6 +616,19 @@ export const kitConfig: KitConfig = {
         altExemptFields: ['logo', 'favicon', 'icon', 'logoImage', 'seoImage'],
       }),
       ...schoolRules,
+      // Card 245: redirects the build had to leave out, and untidy addresses. A route for EVERY
+      // type that has a page of its own.
+      ...addressRules({
+        reserved: RESERVED_SLUGS,
+        routes: {
+          page: (slug) => `/${slug}`,
+          event: (slug) => `/events/${slug}`,
+          course: (slug) => `/courses/${slug}`,
+          facultyMember: (slug) => `/faculty/${slug}`,
+          track: (slug) => `/tracks/${slug}`,
+        },
+        timeZone: site.timeZone,
+      }),
       // Card 123: words still starting "Example:" from a template or a seasonal saved section.
       // (Not llmsRules: this site keeps /llms-full.txt off until launch, on purpose.)
       exampleTextRule(),
