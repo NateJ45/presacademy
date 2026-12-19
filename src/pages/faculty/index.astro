@@ -27,6 +27,7 @@
 // use: the first now feeds the shared hero, the second the pinned roster.
 
 import BaseLayout from '@/layouts/BaseLayout.astro';
+import { firstText } from '@/lib/page-title';
 import SingletonPage from '@/components/SingletonPage.astro';
 import FacultyRoster from '@/components/pinned/FacultyRoster.astro';
 import { getFacultyPage, getFaculty, getTeachingAreas, getSiteSettings } from '@/lib/queries';
@@ -42,7 +43,7 @@ const [page, faculty, areas, siteSettings] = await Promise.all([
 ]);
 const settings = resolveSiteSettings(siteSettings);
 
-const title = page?.seoTitle ?? `Faculty · ${site.name}`;
+const title = firstText(page?.seoTitle) ?? `Faculty · ${site.name}`;
 const description =
   page?.seoDescription ??
   'Every course is led by an ordained minister or a credentialed Reformed scholar. Meet the faculty of The Presbyterian Academy.';

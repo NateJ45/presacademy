@@ -5,6 +5,7 @@
 // Extracted out of sanity.config.ts when the studio folded into the root
 // package (2026-08-26), so components import a small sibling module instead of
 // reaching up to the repo-root config file.
+import { site } from '../data/site.ts';
 
 // -----------------------------------------------------------------------------
 // Env access that works in BOTH bundlers. The sanity CLI defines
@@ -23,10 +24,14 @@ export const envVal = (...names: string[]): string | undefined => {
   return undefined;
 };
 
-// Preview/site base used by urlForDoc. Defaults to production; override with
-// SANITY_STUDIO_PREVIEW_URL (e.g. http://localhost:4321 for local dev).
+// Preview/site base used by urlForDoc. An explicit SANITY_STUDIO_PREVIEW_URL (or
+// PUBLIC_SITE_URL) wins. Otherwise the EMBEDDED /studio is always served by the site
+// itself, so the browser's own origin is right in dev (localhost:4321) and in
+// production alike; outside a browser (the CLI, tests) it falls back to the site's
+// canonical address, never to somebody's own computer (PORTS.md card 247).
 export const SITE_URL_FOR_PREVIEW =
-  envVal('SANITY_STUDIO_PREVIEW_URL') || 'https://www.presbyterianacademy.org';
+  envVal('SANITY_STUDIO_PREVIEW_URL', 'PUBLIC_SITE_URL') ||
+  (typeof window !== 'undefined' && window.location?.origin ? window.location.origin : site.url);
 
 // The live (production) site base used by the "View on the live site" help
 // banner. Deliberately INDEPENDENT of SITE_URL_FOR_PREVIEW (which may point at

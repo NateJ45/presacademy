@@ -513,7 +513,6 @@ export type Announcement = {
   startDate?: string;
   endDate?: string;
   enabled?: boolean;
-  publishAt?: string;
 };
 
 export type Event = {
@@ -575,7 +574,6 @@ export type Event = {
   };
   featured?: boolean;
   featuredOnHome?: boolean;
-  publishAt?: string;
 };
 
 export type FaqCategoryReference = {
@@ -3122,7 +3120,6 @@ export type AccessibilityPage = {
         _key: string;
       } & SyncedSection)
   >;
-  publishAt?: string;
 };
 
 export type CtaBlock = {
@@ -3344,7 +3341,6 @@ export type PrivacyPage = {
         _key: string;
       } & SyncedSection)
   >;
-  publishAt?: string;
 };
 
 export type Embed = {
@@ -3554,7 +3550,6 @@ export type Page = {
     _type: 'image';
   };
   hideFromSearch?: boolean;
-  publishAt?: string;
 };
 
 export type ResourcesPage = {
@@ -3754,7 +3749,6 @@ export type ResourcesPage = {
       } & SyncedSection)
   >;
   finalCta?: CtaBlock;
-  publishAt?: string;
   listIntro?: string;
   emptyStateBody?: string;
   finalCtaEyebrow?: string;
@@ -3959,7 +3953,6 @@ export type ForYouPage = {
       } & SyncedSection)
   >;
   finalCta?: CtaBlock;
-  publishAt?: string;
   personasIntro?: string;
   finalCtaEyebrow?: string;
   finalCtaHeadline?: string;
@@ -4163,7 +4156,6 @@ export type GetStartedPage = {
       } & SyncedSection)
   >;
   finalCta?: CtaBlock;
-  publishAt?: string;
   finalCtaEyebrow?: string;
   finalCtaHeadline?: string;
   finalCtaSubhead?: string;
@@ -4366,7 +4358,6 @@ export type PricingPage = {
       } & SyncedSection)
   >;
   finalCta?: CtaBlock;
-  publishAt?: string;
   pricingIntro?: string;
   finalCtaEyebrow?: string;
   finalCtaHeadline?: string;
@@ -4570,7 +4561,6 @@ export type FacultyPage = {
       } & SyncedSection)
   >;
   finalCta?: CtaBlock;
-  publishAt?: string;
   directoryIntro?: string;
   aggregateTrustLine?: string;
   emptyState?: string;
@@ -4776,7 +4766,6 @@ export type CoursesPage = {
       } & SyncedSection)
   >;
   finalCta?: CtaBlock;
-  publishAt?: string;
   catalogIntro?: string;
   emptyState?: string;
   detailTrustLine?: string;
@@ -5197,7 +5186,6 @@ export type ContactPage = {
         _key: string;
       } & SyncedSection)
   >;
-  publishAt?: string;
 };
 
 export type FaqPage = {
@@ -5411,7 +5399,6 @@ export type FaqPage = {
         _key: string;
       } & SyncedSection)
   >;
-  publishAt?: string;
 };
 
 export type AboutPage = {
@@ -5607,7 +5594,6 @@ export type AboutPage = {
     _type: 'image';
   };
   hideFromSearch?: boolean;
-  publishAt?: string;
 };
 
 export type HomePage = {
@@ -5815,7 +5801,6 @@ export type HomePage = {
     _type: 'image';
   };
   hideFromSearch?: boolean;
-  publishAt?: string;
 };
 
 export type FacultyMemberReference = {
@@ -5917,7 +5902,6 @@ export type Course = {
     alt?: string;
     _type: 'image';
   };
-  publishAt?: string;
 };
 
 export type PricingTier = {

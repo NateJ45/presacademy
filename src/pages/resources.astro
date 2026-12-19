@@ -14,6 +14,7 @@
 // rendered HTML changes.
 
 import BaseLayout from '@/layouts/BaseLayout.astro';
+import { firstText } from '@/lib/page-title';
 import SingletonPage from '@/components/SingletonPage.astro';
 import { getResourcesPage, getSiteSettings } from '@/lib/queries';
 import { breadcrumbSchema } from '@/lib/schemas';
@@ -23,7 +24,7 @@ import { resolveSiteSettings } from '@/lib/siteSettings';
 const [page, siteSettings] = await Promise.all([getResourcesPage(), getSiteSettings()]);
 const settings = resolveSiteSettings(siteSettings);
 
-const title = page?.seoTitle ?? `Resources · ${site.name}`;
+const title = firstText(page?.seoTitle) ?? `Resources · ${site.name}`;
 const description =
   page?.seoDescription ??
   'Short reads on Scripture, theology, and formation, from the faculty of The Presbyterian Academy.';

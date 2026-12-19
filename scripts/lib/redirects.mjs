@@ -47,8 +47,13 @@ async function runQuery(query) {
 
   // The CDN host is only usable without a token (Sanity rejects token + CDN).
   const host = token ? 'api.sanity.io' : 'apicdn.sanity.io';
+  // A build from a saved copy of the content reads a local server (PORTS.md cards 138 and 245).
+  const snapshot = (env.SANITY_SNAPSHOT_URL ?? process.env.SANITY_SNAPSHOT_URL ?? '')
+    .trim()
+    .replace(/\/+$/, '');
   const url =
-    `https://${projectId}.${host}/v${apiVersion}/data/query/${dataset}` +
+    (snapshot || `https://${projectId}.${host}`) +
+    `/v${apiVersion}/data/query/${dataset}` +
     `?query=${encodeURIComponent(query)}`;
 
   try {

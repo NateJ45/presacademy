@@ -14,6 +14,7 @@
 // Without a Sanity project there are no slugs, so no detail pages are generated.
 
 import BaseLayout from '@/layouts/BaseLayout.astro';
+import { firstText } from '@/lib/page-title';
 import { getAllCourseSlugs, getCourseBySlug, getCoursesPage, getSiteSettings } from '@/lib/queries';
 import { breadcrumbSchema } from '@/lib/schemas';
 import { site } from '@/data/site';
@@ -25,9 +26,11 @@ import CourseCover from '@/components/CourseCover.astro';
 import { cohortStatus } from '@/lib/course-filter';
 import { interestHref } from '@/lib/form-steps';
 
+import { buildableAddress } from '@/lib/web-address';
+
 export async function getStaticPaths() {
   const slugs = await getAllCourseSlugs();
-  return slugs.map((slug) => ({ params: { slug } }));
+  return slugs.filter(buildableAddress).map((slug) => ({ params: { slug } }));
 }
 
 const { slug } = Astro.params;
@@ -51,7 +54,7 @@ if (!course) {
   return Astro.redirect('/404');
 }
 
-const title = course.seoTitle ?? `${course.title} · ${site.name}`;
+const title = firstText(course.seoTitle) ?? `${firstText(course.title) ?? 'Course'} · ${site.name}`;
 const description = course.seoDescription ?? course.summary ?? `A course at ${site.name}.`;
 
 // The share image (Term Issue PR 4, 2026-10-13). A social image set on the

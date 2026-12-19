@@ -21,6 +21,7 @@
 // in the cleanup phase, never by clicking "Remove field" in the Studio.
 
 import BaseLayout from '@/layouts/BaseLayout.astro';
+import { firstText } from '@/lib/page-title';
 import SingletonPage from '@/components/SingletonPage.astro';
 import { getGetStartedPage, getSiteSettings } from '@/lib/queries';
 import { breadcrumbSchema } from '@/lib/schemas';
@@ -30,7 +31,7 @@ import { resolveSiteSettings } from '@/lib/siteSettings';
 const [page, siteSettings] = await Promise.all([getGetStartedPage(), getSiteSettings()]);
 const settings = resolveSiteSettings(siteSettings);
 
-const title = page?.seoTitle ?? `Get Started · ${site.name}`;
+const title = firstText(page?.seoTitle) ?? `Get Started · ${site.name}`;
 const description =
   page?.seoDescription ??
   'Request information, book a free intro, or download a course syllabus. No application fee, no pressure.';

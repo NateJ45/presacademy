@@ -21,6 +21,7 @@
 // always fell back to, including in the credential-less CI build.
 
 import BaseLayout from '@/layouts/BaseLayout.astro';
+import { firstText } from '@/lib/page-title';
 import SingletonPage from '@/components/SingletonPage.astro';
 import { getPricingPage, getSiteSettings } from '@/lib/queries';
 import { breadcrumbSchema } from '@/lib/schemas';
@@ -30,7 +31,7 @@ import { resolveSiteSettings } from '@/lib/siteSettings';
 const [page, siteSettings] = await Promise.all([getPricingPage(), getSiteSettings()]);
 const settings = resolveSiteSettings(siteSettings);
 
-const title = page?.seoTitle ?? `Pricing & Scholarships · ${site.name}`;
+const title = firstText(page?.seoTitle) ?? `Pricing & Scholarships · ${site.name}`;
 const description =
   page?.seoDescription ??
   'What a course costs, said plainly, and how we keep Reformed formation within reach.';

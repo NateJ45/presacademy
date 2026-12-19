@@ -22,6 +22,7 @@
 // the note in SingletonPage.astro).
 
 import BaseLayout from '@/layouts/BaseLayout.astro';
+import { firstText } from '@/lib/page-title';
 import { getFaqPage, getSiteSettings } from '@/lib/queries';
 import heroFaq from '@/assets/placeholders/acad-friends-talking.jpg';
 import { breadcrumbSchema } from '@/lib/schemas';
@@ -34,7 +35,7 @@ import { FALLBACK_FAQS } from '@/lib/faq-fallback';
 const [siteSettings, page] = await Promise.all([getSiteSettings(), getFaqPage()]);
 const settings = resolveSiteSettings(siteSettings);
 
-const title = page?.seoTitle ?? `Frequently Asked Questions · ${site.name}`;
+const title = firstText(page?.seoTitle) ?? `Frequently Asked Questions · ${site.name}`;
 const description =
   page?.seoDescription ??
   'Common questions about courses, format, cost, scholarships, who it is for, and our Reformed identity.';

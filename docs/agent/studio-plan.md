@@ -125,8 +125,8 @@ Checkup lists every course with seats set by hand ("Courses with seats set by ha
 guide tells the administrator to set it back when a new term opens.
 
 Not built, because no job type fits: uploading a course syllabus (an upload job needs one fixed
-document, and a syllabus belongs to a course). Posting a notice for later is possible with the
-schedule job but would ask for a title and an end date by hand, so Put up a notice stays the way.
+document, and a syllabus belongs to a course). Posting a notice for later (a `Show from` day) would
+ask for a title and an end date by hand, so Put up a notice stays the way.
 
 ## Tours, welcome and What's new
 

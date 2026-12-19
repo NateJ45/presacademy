@@ -29,6 +29,7 @@
 // uses it is still code.
 
 import BaseLayout from '@/layouts/BaseLayout.astro';
+import { firstText } from '@/lib/page-title';
 import SingletonPage from '@/components/SingletonPage.astro';
 import CoursesCatalog from '@/components/pinned/CoursesCatalog.astro';
 import {
@@ -53,7 +54,7 @@ const [page, courses, areas, faculty, terms, siteSettings] = await Promise.all([
 ]);
 const settings = resolveSiteSettings(siteSettings);
 
-const title = page?.seoTitle ?? `Courses · ${site.name}`;
+const title = firstText(page?.seoTitle) ?? `Courses · ${site.name}`;
 const description =
   page?.seoDescription ??
   'Reformed formation taught in person, in cohorts. Browse the catalog by topic or teacher.';

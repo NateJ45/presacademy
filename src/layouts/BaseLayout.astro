@@ -13,6 +13,7 @@ import OG_PAGES from '@/data/ogPages.json';
 import { ClientRouter } from 'astro:transitions';
 import { site } from '@/data/site';
 import { urlFor } from '@/lib/sanity';
+import { pageTitle } from '@/lib/page-title';
 import { getActiveAnnouncement } from '@/lib/queries';
 import { organizationSchema } from '@/lib/schemas';
 import Header from '@/components/Header.astro';
@@ -126,15 +127,12 @@ function faviconSquare(img: any): string | null {
 const faviconHref = faviconTab(siteSettings?.favicon) ?? '/favicon.png';
 const appleTouchHref = faviconSquare(siteSettings?.favicon) ?? '/apple-touch-icon.png';
 
-// Build the document title. If the editor-supplied seoTitle already contains
-// the brand name anywhere, use it verbatim. Otherwise append " — {site.name}"
-// so the tab + search-result line carries the brand. Strips a trailing suffix
-// once before evaluating so any legacy pre-baked suffix is handled.
-const brandSuffix = ` — ${site.name}`;
-const cleanTitle = title.endsWith(brandSuffix) ? title.slice(0, -brandSuffix.length) : title;
-const hasBrandInline = cleanTitle.toLowerCase().includes(site.name.toLowerCase());
-const fullTitle =
-  cleanTitle === site.name || hasBrandInline ? cleanTitle : `${cleanTitle} — ${site.name}`;
+// Build the document title (src/lib/page-title.ts, PORTS.md card 246). If the editor-supplied
+// seoTitle already contains the brand name anywhere, use it verbatim. Otherwise append
+// " — {site.name}" (this site's em dash, the library's default) so the tab and the search-result
+// line carry the brand. A pre-baked suffix is stripped once first, and an entry with no title at
+// all gets the site's name instead of stopping the build.
+const { full: fullTitle } = pageTitle(title, site.name);
 
 // Auto-inject the EducationalOrganization schema on every page (uses site
 // constants as fallbacks, so it renders even before Sanity siteSettings is wired).
