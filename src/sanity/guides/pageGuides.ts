@@ -505,7 +505,7 @@ export const pageGuides: Guide[] = [
           'Pick a starting point from the table below.',
           'Type the `Page title`.',
           {
-            text: 'Under `URL slug`, click `Generate`.',
+            text: 'Under `Web address`, click `Generate`.',
             see: 'the end of the address, made from the title.',
           },
           'Replace every word that starts **Example:**, and add or remove sections.',
@@ -574,7 +574,7 @@ export const pageGuides: Guide[] = [
             text: 'Click the three dots beside a page you built and choose `Duplicate`.',
             see: 'the copy open, with "copy" at the end of its name and its address.',
           },
-          'Change the `Page title` and the `URL slug`, and whatever else differs.',
+          'Change the `Page title` and the `Web address`, and whatever else differs.',
           'Press `Publish` when it is ready.',
         ],
       },

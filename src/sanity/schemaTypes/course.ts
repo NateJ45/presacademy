@@ -59,7 +59,7 @@ export const course = defineType({
     }),
     defineField({
       name: 'slug',
-      title: 'Slug',
+      title: 'Web address',
       type: 'slug',
       options: { source: 'title', maxLength: 96 },
       group: 'details',

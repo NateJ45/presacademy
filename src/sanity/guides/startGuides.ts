@@ -375,6 +375,7 @@ export const weeklyGuides: Guide[] = [
         kind: 'steps',
         items: [
           'Open `Notices` and click `New notice`, or click the one to change.',
+          'Give it an `Internal name`, so you can find it later. Visitors never see it.',
           'Type the `Message`, and add a `Link (optional)`.',
           'Pick a `Style`: `Info` is green, `Special` is gold for good news, `Urgent` is red for a canceled class.',
           'Set `Show from (optional)` if it should wait, and `Hide after (optional)` so it comes down by itself.',
@@ -447,7 +448,6 @@ export const weeklyGuides: Guide[] = [
           ['`Full`', 'There is no room this term.'],
         ],
       },
-      { kind: 'shot', key: 'seats-form' },
       { kind: 'h', text: 'When a new term opens' },
       {
         kind: 'p',
@@ -537,6 +537,7 @@ export const weeklyGuides: Guide[] = [
         items: [
           'Open `Events` and click `New event`.',
           'Type the `Event title`.',
+          'Under `Web address`, click `Generate`. It cannot be published without one.',
           'Under `Type`, choose `One-time`. For something that repeats, see [Add an event that repeats](guide:repeating-events).',
           'Pick a `Category`, and who it is for if you like.',
           'Fill in `Schedule (display text)` the way you want it read, like **Saturday, June 27, 11am to 3pm**.',

@@ -42,7 +42,7 @@ export const page = defineType({
     }),
     defineField({
       name: 'slug',
-      title: 'URL slug',
+      title: 'Web address',
       type: 'slug',
       group: 'hero',
       description: 'The page address, e.g. "stewardship" makes /stewardship.',

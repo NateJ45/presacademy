@@ -369,7 +369,7 @@ export const publishGuides: Guide[] = [
       {
         kind: 'steps',
         items: [
-          'Open the page you built and find `URL slug`.',
+          'Open the page you built and find `Web address`.',
           'Type the new one: small letters and dashes, no spaces.',
           {
             text: 'Press `Publish`.',

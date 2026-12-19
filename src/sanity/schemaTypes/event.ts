@@ -34,7 +34,7 @@ export const event = defineType({
     }),
     defineField({
       name: 'slug',
-      title: 'Slug',
+      title: 'Web address',
       type: 'slug',
       description: 'URL-friendly version (auto-generated from the title).',
       options: { source: 'title', maxLength: 96 },
