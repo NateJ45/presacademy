@@ -123,8 +123,8 @@ a greeting band over a grid.
 On a phone the order is greeting and term card (course lines folded behind "See the courses"), quick
 actions two by two, Needs you, This week, Your website, Coming up, Recent edits.
 
-The "Your pages" card goes: the menu and All content list the same places. The videos card goes while
-no videos are recorded; the Site Guide still lists them. The Academy is new and much of its content is
+The "Your pages" card goes: the menu and All content list the same places. The videos card goes
+too: the guides have no clips (removed 2026-12-19). The Academy is new and much of its content is
 still placeholder, so Home prints only what is in the dataset and never states a fact of its own.
 
 ## Tables

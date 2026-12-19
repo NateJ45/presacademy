@@ -6,17 +6,17 @@ changes or a new one appears, change this page, the Quick update forms in
 `src/sanity/kit.config.ts` and the Site Guide (`src/sanity/guides/content.ts`) together.
 
 Written 2026-10-19 for the "Studio complete" work (starter card 137); Phase B (the same day) wired
-the tours, the extra Quick update jobs, the pictures and the videos. Plain words, no business
+the tours, the extra Quick update jobs, and the pictures. Plain words, no business
 details: the repo is public.
 
 ## Who edits
 
-| Role                                  | Skill level                                           | Device                                        | What they touch                                                                        |
-| ------------------------------------- | ----------------------------------------------------- | --------------------------------------------- | -------------------------------------------------------------------------------------- |
-| School administrator (the main owner) | Confident with email and forms, not with web tools    | A desk most days; a phone for anything urgent | Everything below: messages, notices, events, terms, courses, seats                     |
-| The director or dean                  | Occasional editor, reads more than writes             | Desk                                          | Course copy, faculty, About and the Home page, before a new term                       |
-| Faculty                               | Rarely, if ever; they send words to the administrator | Phone                                         | Nothing directly. A class change reaches the website through the administrator's phone |
-| The studio (web help)                 | Developer                                             | Desk                                          | Schema, look, menus that need structure, anything the guides mark "Ask for help"       |
+| Role | Skill level | Device | What they touch |
+| ------------------------------------- | ----------------------------------------------------- | --------------------------------------------- |
+| School administrator (the main owner) | Confident with email and forms, not with web tools | A desk most days; a phone for anything urgent | Everything below: messages, notices, events, terms, courses, seats |
+| The director or dean | Occasional editor, reads more than writes | Desk | Course copy, faculty, About and the Home page, before a new term |
+| Faculty | Rarely, if ever; they send words to the administrator | Phone | Nothing directly. A class change reaches the website through the administrator's phone |
+| The studio (web help) | Developer | Desk | Schema, look, menus that need structure, anything the guides mark "Ask for help" |
 
 Everyone but the studio gets the plain staff view (`staff` in `kit.config.ts` is empty, so any
 non-administrator gets it).
@@ -33,20 +33,20 @@ term's **Status**, and the jobs change with them:
 
 ## Weekly jobs
 
-| Job                                               | When                        | Studio surface                                                                                                                                                           | Phone? |
-| ------------------------------------------------- | --------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------ | ------ |
-| Answer enquiries and expressions of interest      | Every week, all year        | `Messages` tool; Home's This week ("Answer this week's messages", by hand)                                                                                               | Yes    |
-| Remind people enrollment closes                   | Each enrollment week        | Quick update, **Remind people enrollment closes** (worded from the next term)                                                                                            | Yes    |
-| Keep a notice up while enrollment is open         | Enrollment weeks            | Home's This week ("While enrollment is open, a notice says so", checked for you)                                                                                         | Yes    |
-| Mark a course full, waitlisted or closed          | Enrollment weeks            | Quick update, **Mark a course full or waitlisted**; the offering's **Status** in the course for a per-term setting; This week ("Seats and waitlists are right", by hand) | Yes    |
-| Cancel or move a class                            | In session, when it happens | Quick update, **Cancel or move a class** (red notice, comes down by itself)                                                                                              | Yes    |
-| Add an info session or open lecture, with sign-up | Most weeks before a term    | Quick update, **Add an info session or event**; Home's This week checks one is coming                                                                                    | Yes    |
-| Move an event, or change its place or link        | When plans change           | Quick update, **Change an event's time or place**                                                                                                                        | Yes    |
-| Open or close enrollment for a term               | Start and end of enrollment | Quick update, **Open or close enrollment for a term** (the term's Status)                                                                                                | Yes    |
-| Put up a general notice                           | As needed                   | Quick update, **Put up a notice**                                                                                                                                        | Yes    |
-| Close the office for a day or a term break        | Holidays and breaks         | Quick update, **Change the office hours for a day** (a dated change in Site settings, drops off after; shows once the office hours by day are filled in)                 | Yes    |
-| Take down notices that have ended                 | Weekly (mostly automatic)   | Notices take themselves down; This week and Checkup flag any left on                                                                                                     | Desk   |
-| Check nothing needs fixing                        | Weekly                      | Home's fix-it list and the `Checkup` tool                                                                                                                                | Desk   |
+| Job                                               | When                        | Studio surface                                                                                                                                                           |
+| ------------------------------------------------- | --------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------ |
+| Answer enquiries and expressions of interest      | Every week, all year        | `Messages` tool; Home's This week ("Answer this week's messages", by hand)                                                                                               |
+| Remind people enrollment closes                   | Each enrollment week        | Quick update, **Remind people enrollment closes** (worded from the next term)                                                                                            | Yes  |
+| Keep a notice up while enrollment is open         | Enrollment weeks            | Home's This week ("While enrollment is open, a notice says so", checked for you)                                                                                         | Yes  |
+| Mark a course full, waitlisted or closed          | Enrollment weeks            | Quick update, **Mark a course full or waitlisted**; the offering's **Status** in the course for a per-term setting; This week ("Seats and waitlists are right", by hand) | Yes  |
+| Cancel or move a class                            | In session, when it happens | Quick update, **Cancel or move a class** (red notice, comes down by itself)                                                                                              |
+| Add an info session or open lecture, with sign-up | Most weeks before a term    | Quick update, **Add an info session or event**; Home's This week checks one is coming                                                                                    | Yes  |
+| Move an event, or change its place or link        | When plans change           | Quick update, **Change an event's time or place**                                                                                                                        | Yes  |
+| Open or close enrollment for a term               | Start and end of enrollment | Quick update, **Open or close enrollment for a term** (the term's Status)                                                                                                | Yes  |
+| Put up a general notice                           | As needed                   | Quick update, **Put up a notice**                                                                                                                                        | Yes  |
+| Close the office for a day or a term break        | Holidays and breaks         | Quick update, **Change the office hours for a day** (a dated change in Site settings, drops off after; shows once the office hours by day are filled in)                 | Yes  |
+| Take down notices that have ended                 | Weekly (mostly automatic)   | Notices take themselves down; This week and Checkup flag any left on                                                                                                     | Desk |
+| Check nothing needs fixing                        | Weekly                      | Home's fix-it list and the `Checkup` tool                                                                                                                                | Desk |
 
 ## Monthly jobs
 
@@ -74,24 +74,24 @@ term's **Status**, and the jobs change with them:
 ## Guides for each job
 
 Every job above has a Site Guide. "Shot" means the guide carries a real capture (key in
-`src/sanity/guides/shots.ts`); "Video" means a recorded clip (`src/sanity/guides/videos.ts`,
-made as `docs/agent/studio-videos.md` says). None are recorded yet, so every Video cell reads as planned.
+`src/sanity/guides/shots.ts`, retaken as `docs/agent/studio-pictures.md` says). The guides have no video
+clips (removed 2026-12-19). `docs/agent/guide-audit.md` lists what each guide needs for the new Studio.
 
-| Job                              | Guide (slug)                                   | Shot                                       | Video   |
-| -------------------------------- | ---------------------------------------------- | ------------------------------------------ | ------- |
-| Answer messages                  | Read messages from the website (`messages`)    | No (real enquiries; never captured)        | No      |
-| Quick updates in general         | Quick updates from your phone (`quick-update`) | `quick-update-tiles`                       | Yes     |
-| Enrollment weeks, the reminder   | Enrollment season, week by week (`enrollment`) | `quick-update-reminder`                    | Yes     |
-| Mark a course full or waitlisted | Mark a course full or waitlisted (`seats`)     | `seats-form`, `offering-status`            | Yes     |
-| Cancel or move a class           | Cancel or move a class (`cancel-a-class`)      | Uses `quick-update-tiles` via Quick update | Yes     |
-| Info session or event            | Post or edit an event (`post-event`)           | No                                         | Yes     |
-| Notices                          | Announcement banners (`announcements`)         | No                                         | No      |
-| Open a new term                  | Open a new term (`new-term`)                   | `new-term-tool`                            | Yes     |
-| A term's dates and status        | Set up a term or cohort (`terms`)              | `term-editor`                              | No      |
-| Add or edit a course             | Add or edit a course (`courses`)               | `offering-status`                          | No      |
-| Close a term                     | Close a term (`end-of-term`)                   | No                                         | No      |
-| Faculty, testimonials, questions | `faculty`, `testimonials`, `faqs`              | No                                         | No      |
-| Pages, sections, saved sections  | `edit-page`, `sections`, `saved-sections`      | No                                         | Not yet |
+| Job                              | Guide (slug)                                   | Shot                                       |
+| -------------------------------- | ---------------------------------------------- | ------------------------------------------ |
+| Answer messages                  | Read messages from the website (`messages`)    | No (real enquiries; never captured)        |
+| Quick updates in general         | Quick updates from your phone (`quick-update`) | `quick-update-tiles`                       |
+| Enrollment weeks, the reminder   | Enrollment season, week by week (`enrollment`) | `quick-update-reminder`                    |
+| Mark a course full or waitlisted | Mark a course full or waitlisted (`seats`)     | `seats-form`, `offering-status`            |
+| Cancel or move a class           | Cancel or move a class (`cancel-a-class`)      | Uses `quick-update-tiles` via Quick update |
+| Info session or event            | Post or edit an event (`post-event`)           | No                                         |
+| Notices                          | Announcement banners (`announcements`)         | No                                         |
+| Open a new term                  | Open a new term (`new-term`)                   | `new-term-tool`                            |
+| A term's dates and status        | Set up a term or cohort (`terms`)              | `term-editor`                              |
+| Add or edit a course             | Add or edit a course (`courses`)               | `offering-status`                          |
+| Close a term                     | Close a term (`end-of-term`)                   | No                                         |
+| Faculty, testimonials, questions | `faculty`, `testimonials`, `faqs`              | No                                         |
+| Pages, sections, saved sections  | `edit-page`, `sections`, `saved-sections`      | No                                         |
 
 "How to" chips (card 134, `GUIDE_FOR_FIELD`) sit beside the fields staff most often get
 wrong: a course's offerings, cover code and question, price tier; a term's Apply by; an
@@ -134,7 +134,7 @@ Data in `src/sanity/studio-tours.ts`, passed through `kit.config.ts`. A first-ru
 stops (Home, This week, Quick update, Content, New term, Publish, Help), then "How this screen
 works" tours for Home, Quick update, the Site Guide and New term (the New term button is in
 `SetupWizard.tsx`). The welcome modal greets a new person once. What's new has two entries dated
-2026-10-19 (Quick update does more; Tours and short videos), each starting its tour. Reset one
+2026-10-19 (Quick update does more; Tours of the Studio), each starting its tour. Reset one
 person's tour by clearing their `ncs-studio-kit:*` keys in the browser.
 
 ## Ideas, not built

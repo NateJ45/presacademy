@@ -1,13 +1,12 @@
 // Safe to edit by hand (this site's own file; not part of the starter)
 // =============================================================================
-// Sample data for the screenshot and video scripts
+// Sample data for the screenshot script
 // =============================================================================
 // The Academy's dataset holds only its pages so far: no course, term, event or
-// faculty member to show. Pictures and clips of Quick update and the editors
-// need some, and they must never be real people. So the capture and recording
-// scripts run with this module preloaded:
+// faculty member to show. Pictures of Quick update and the editors need some, and
+// they must never be real people. So the capture script runs with this module
+// preloaded:
 //
-//     node --import ./tools/studio-media/sample-data.mjs tools/tutorial-videos/record.mjs <script.json>
 //     node --import ./tools/studio-media/sample-data.mjs tools/guide-shots/capture.mjs
 //
 // It patches Playwright's `chromium.launch` so every browser context answers the

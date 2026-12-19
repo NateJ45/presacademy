@@ -29,7 +29,7 @@ import type { GuideShotData } from '../../lib/studio-look.ts';
 // Captured 2026-10-19 from the kit harness (/kit-harness/studio/) against the local dev
 // server, with every Sanity request answered by sample data, so no real document or person
 // is in any picture; the navbar (and its account avatar) is cropped off. The captures are
-// in tools/guide-shots/shots.json (docs/agent/studio-videos.md).
+// in tools/guide-shots/shots.json (docs/agent/studio-pictures.md).
 export const GUIDE_SHOTS: Record<string, GuideShotData> = {
   'offering-status': {
     src: '/guide-shots/offering-status.webp',
