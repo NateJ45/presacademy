@@ -57,4 +57,5 @@ Read on demand:
 - `docs/claude/file-ownership.md`: safe-to-edit vs foundation file lists. Read before touching foundation files.
 - `docs/claude/topic-index.md`: index of every `docs/agent/*` deep dive, research and checklists. Read when a task touches those areas.
 - `docs/agent/studio-kit.md`: the Studio kit (PORTABLE, from the starter): Home, Site Guide, Checkup, Trash, the look, the edges, Messages, preview links.
+- `docs/agent/studio-design.md`: the design for the new Studio interface (menu groups, Home, tables, editor layout, colors); not built yet.
 - `docs/PENDING.md` (open loops), `docs/TESTING.md`, `OPERATIONS.md`, `design.md`, `PRODUCT.md`, `docs/agent/changelog.md` (change history).
