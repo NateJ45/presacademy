@@ -84,7 +84,7 @@ export const TOURS: TourDef[] = [
         title: 'Help is always one click away',
         short: 'Help',
         meaning: 'help',
-        body: 'The Site Guide has step-by-step help for every job, with pictures and short videos. "Show me around" here brings this tour back.',
+        body: 'The Site Guide has step-by-step help for every job, with pictures. "Show me around" here brings this tour back.',
       },
     ],
   },
@@ -173,12 +173,6 @@ export const TOURS: TourDef[] = [
         meaning: 'guide',
         body: 'Search or browse. Each guide is step by step, with pictures, and you can print it.',
       },
-      {
-        anchor: 'guide-videos',
-        title: 'Videos',
-        meaning: 'help',
-        body: 'A few jobs have a short video with the steps written on screen. Press play, or turn the sound off: nothing depends on it.',
-      },
     ],
   },
   {
@@ -207,7 +201,7 @@ export const WELCOME: WelcomeConfig = {
   points: [
     'Home shows what needs doing this week.',
     'Quick update has the short jobs, made for a phone.',
-    'The Site Guide explains every job, with pictures and videos.',
+    'The Site Guide explains every job, with pictures.',
   ],
 };
 
@@ -236,11 +230,10 @@ export const WHATS_NEW: WhatsNewEntry[] = [
   },
   {
     date: '2026-10-19',
-    title: 'Tours and short videos',
+    title: 'Tours of the Studio',
     items: [
       'Show me around, on Home and in the Site Guide, walks you through the editor.',
       'How this screen works explains the screen you are on.',
-      'Some guides now have a short video showing the job.',
     ],
     tour: 'first-run',
   },

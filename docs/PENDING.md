@@ -241,14 +241,17 @@ the Westminster Standards and the Book of Confessions."`
 - **Starter cards 188 to 197, what the Academy did not take** (2026-10-27). Taken: 188, 189 (inner pages), 192 (fade), 195 (off), 196 (empty). Not taken: 194 (the Academy keeps its own form), the documents library and video blocks (197's page-weight guard is in). Card 196 waits on real values (see "Real office hours wanted" and "Confirm the office address" above).
 
 - **Check the Studio tours and the new Quick update jobs signed in** (2026-10-19, studio-complete
-  Phase B). Tours, the extra jobs, six clips and the pictures are wired (`docs/agent/studio-plan.md`,
-  `docs/agent/studio-videos.md`) and were checked against the harness with invented sample data, not
+  Phase B). Tours, the extra jobs and the pictures are wired (`docs/agent/studio-plan.md`,
+  `docs/agent/studio-pictures.md`) and were checked against the harness with invented sample data, not
   the real Studio. Signed in once: run the first tour (Home, This week, Quick update, Content, New
   term, Publish, Help) and each "How this screen works" and watch that every spotlight lands on its
   control; try **Mark a course full or waitlisted** on a real course and see the card change after the
   rebuild; and set it back. If a spotlight misses, fix the anchor in `src/sanity/studio-tours.ts`.
-  Still open: a video for swapping a seasonal section (`saved-sections`), and a clip of the desk way
-  to mark a course full. Both need the editors on screen.
+
+- **Rewrite the Site Guide for the new Studio** (2026-12-19). The clips are gone and every guide and tour
+  has been checked against the new Studio: `docs/agent/guide-audit.md` has what is out of date, what is
+  missing and the proposed sections. The rewrite waits for the starter's new wiki-style guide layout;
+  then rewrite from the audit, retake the six pictures and delete the audit file.
 
 - **Earlier versions (card 125) is switched off** (2026-10-19). The Studio phone app came
   with the card 125 sync (`/studio/manifest.webmanifest`, `public/studio/sw.js`, the
