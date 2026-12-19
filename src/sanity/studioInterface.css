@@ -389,3 +389,8 @@
   padding: 0 0 0 2px;
   background: transparent;
 }
+/* On a phone the row of views scrolls sideways; a name never breaks in two. */
+:root .ct[data-mode='cards'] .ct-tab {
+  flex: none;
+  white-space: nowrap;
+}
