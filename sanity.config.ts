@@ -49,7 +49,10 @@ import { studioEdges } from './src/sanity/studioEdges.config';
 import './src/sanity/studioFonts.css';
 import brand from './brand/brand.config.json';
 import { ncsStudioKit } from './src/sanity/kit';
-import { kitConfig } from './src/sanity/kit.config';
+import { kitConfig as siteKit } from './src/sanity/kit.config';
+// The frame around the Studio: menu, Home, tables, editor (PORTS.md card 241).
+import { studioInterface } from './src/sanity/interface';
+import { studioInterfaceConfig } from './src/sanity/studioInterface.config';
 import { ncsWorkflowTools } from './src/sanity/workflow';
 import { brandIcon, brandIcons, typeIcon, withBrandPreviews } from './src/sanity/brandIcons';
 
@@ -71,8 +74,42 @@ const DISPLAY_STACK = '"Fraunces Variable", Georgia, "Times New Roman", serif';
 const BODY_STACK = '"Source Sans 3 Variable", system-ui, -apple-system, sans-serif';
 const STUDIO_FONTS = { display: DISPLAY_STACK, body: BODY_STACK };
 
-const studioTheme = buildStudioTheme(STUDIO_FONTS);
 seedLightScheme();
+
+// Singleton document types — one instance each, not duplicable.
+const SINGLETON_TYPES = new Set<string>([
+  'siteSettings',
+  'homePage',
+  'aboutPage',
+  'faqPage',
+  'contactPage',
+  'notFoundPage',
+  'privacyPage',
+  'accessibilityPage',
+  // School index pages + page singletons
+  'eventsPage',
+  'coursesPage',
+  'facultyPage',
+  'pricingPage',
+  'getStartedPage',
+  'forYouPage',
+  'resourcesPage',
+]);
+
+// =============================================================================
+// The Studio interface (docs/agent/studio-interface.md, the design in
+// docs/agent/studio-design.md). Its settings are src/sanity/studioInterface.config.ts.
+// `enabled: false` there puts Sanity's own frame and the parts named here back.
+// =============================================================================
+const studio = studioInterface(studioInterfaceConfig, {
+  kit: siteKit,
+  desk: deskStructure,
+  theme: buildStudioTheme(STUDIO_FONTS),
+  singletons: SINGLETON_TYPES,
+  navbar: StudioWordmarkNavbar,
+  navigator: PreviewNavigator,
+});
+const kitConfig = studio.kit;
 
 // The tab's title and icons come from the site's own /studio page
 // (src/pages/studio/index.astro, card 120).
@@ -159,7 +196,7 @@ const defaultDocumentNode: DefaultDocumentNodeResolver = (S, { schemaType }) => 
 // instead, which is what src/sanity/resolve.ts already says.
 const SHAREABLE_TYPES = new Set<string>([...Object.keys(SINGLETON_PREVIEW_PATHS), 'page']);
 
-// The Academy's own top-bar tool. Home, Site Guide, Checkup and Quick update
+// The Academy's own tool. Home, Site Guide, Checkup and Quick update
 // come from the Studio kit (ncsStudioKit below), Messages from the workflow
 // tools; the kit puts them all in order (kit.config.ts toolOrder).
 // New term: a read-only guided checklist for the start of every term, each
@@ -180,16 +217,19 @@ export default defineConfig({
   // The line under the name on the sign-in card (card 120).
   subtitle: wording.subtitle,
   // The site's words on Sanity's screens: signed-out notice, user menu.
-  i18n: { bundles: wording.bundles },
-  // The wordmark beside the icon. At the ROOT on purpose: the root's middleware
+  i18n: { bundles: [...wording.bundles, ...studio.bundles] },
+  // The interface's bar and menu. At the ROOT on purpose: the root's middleware
   // sits innermost, right around Sanity's bar (see StudioLook.tsx).
-  studio: { components: { navbar: StudioWordmarkNavbar } },
+  studio: { components: { navbar: studio.navbar } },
 
   // Content Releases and Scheduled Drafts are paid Sanity features: on the free
   // plan they only show an "Upgrade to unlock" screen. Scheduling is the site's
   // own "Publish automatically at" field and publish-due.yml instead.
   releases: { enabled: false },
   scheduledDrafts: { enabled: false },
+  // Sanity's Tasks, which nobody here uses: the kit's "This week" does that job.
+  // Field comments stay ON, because OPERATIONS.md tells the school to use them.
+  tasks: { enabled: false },
 
   projectId:
     envVal('SANITY_STUDIO_PROJECT_ID', 'PUBLIC_SANITY_PROJECT_ID') || 'placeholder-project-id',
@@ -202,7 +242,7 @@ export default defineConfig({
   auth: { loginMethod: 'token' },
 
   // The brand theme; see the theme block above.
-  theme: studioTheme,
+  theme: studio.theme,
 
   // Global form customization. Only one input component is allowed at this slot,
   // so StudioFormInput composes two aids: a "what you're editing + view it live"
@@ -219,12 +259,14 @@ export default defineConfig({
 
   plugins: [
     structureTool({
-      structure: deskStructure,
+      structure: studio.structure,
       // Extra per-type tabs (SEO preview, "Used on"). Still no iframe tab on
       // documents: the live draft preview is the Presentation tool below,
       // which renders the SSR /preview/* routes with click-to-edit.
       defaultDocumentNode,
     }),
+    // The wide editor with side cards. Has to come before presentationTool.
+    ...studio.editorPlugins,
     // Click-to-edit live preview against the Studio-only /preview/* routes
     // (never the real public pages — see src/sanity/resolve.ts and the site's
     // src/pages/preview/). previewMode only sets `enable`: `disable` is a
@@ -238,15 +280,9 @@ export default defineConfig({
         initial: '/preview',
         previewMode: { enable: '/api/draft-mode/enable/' },
       },
-      // The Squarespace-style page list beside the preview: click a page,
-      // the preview jumps there and the edit panel follows.
-      components: {
-        unstable_navigator: {
-          component: PreviewNavigator,
-          minWidth: 160,
-          maxWidth: 280,
-        },
-      },
+      // The page list beside the preview (click a page, the preview jumps there
+      // and the edit panel follows), with the open page's sections under it.
+      components: studio.preview,
     }),
     // Unsplash plugin — adds an "Unsplash" tab to every image picker.
     // (Briefly disabled 2026-08-26 while chasing the Studio theming crash; it
@@ -273,20 +309,24 @@ export default defineConfig({
     // Before the kit, so the kit's tool order and staff view place "messages".
     // shareTypes: the types whose own page /preview renders.
     ncsWorkflowTools({ shareTypes: [...SHAREABLE_TYPES] }),
+    ...studio.beforeKit,
     // The Studio kit (src/sanity/kit/, settings in src/sanity/kit.config.ts):
     // Home, Site Guide, Checkup and Quick update, plain tool names, the staff
     // view, Move to Trash, the note after Publish and the first-run tour.
-    // Its tools reducer has to see every other tool, so only brandIcons follows.
+    // Its tools reducer has to see every other tool, so only brandIcons and the
+    // interface's shell follow.
     ncsStudioKit(kitConfig),
     // Icons by meaning on every tool and plugin type (card 119). After the kit
     // so its tools get icons too; it only swaps icons.
     brandIcons(),
+    // The menu and top bar. Last, so they see every tool.
+    ...studio.last,
   ],
 
   schema: {
     // Portable Text styles drawn in the site's fonts (StudioLook.tsx, card 116).
     // Every document type gets its icon and a picture in list rows (card 119).
-    types: withBrandPreviews(withEditorTypography(schemaTypes, STUDIO_FONTS)),
+    types: withBrandPreviews(studio.types(withEditorTypography(schemaTypes, STUDIO_FONTS))),
     // The "+ New" starting points: page templates, course and event starters
     // (src/sanity/templates.ts, the authoring kit, PORTS.md card 109).
     templates: (prev) => [
@@ -302,6 +342,7 @@ export default defineConfig({
     // rendered next to the publish status. Keep Sanity's built-in badges and
     // append ours.
     badges: (prev) => [...prev, ...documentBadges],
+    inspectors: (prev) => studio.inspectors(prev),
     newDocumentOptions: (prev, { creationContext }) => {
       // A custom page is made from a page template (templates.ts, card 109);
       // the bare stock one is hidden because Basics: Blank page is the same
@@ -333,8 +374,8 @@ export default defineConfig({
     //    publish. See src/sanity/components/slugRedirect.tsx.
     actions: (prev, context) => {
       const list = pageActions(prev, context);
-      return list.map((action) =>
-        action.action === 'publish' ? withSlugRedirect(action) : action,
+      return studio.actions(
+        list.map((action) => (action.action === 'publish' ? withSlugRedirect(action) : action)),
       );
     },
   },
@@ -376,23 +417,3 @@ function pageActions(
   }
   return [...prev, ...extras];
 }
-
-// Singleton document types — one instance each, not duplicable.
-const SINGLETON_TYPES = new Set<string>([
-  'siteSettings',
-  'homePage',
-  'aboutPage',
-  'faqPage',
-  'contactPage',
-  'notFoundPage',
-  'privacyPage',
-  'accessibilityPage',
-  // School index pages + page singletons
-  'eventsPage',
-  'coursesPage',
-  'facultyPage',
-  'pricingPage',
-  'getStartedPage',
-  'forYouPage',
-  'resourcesPage',
-]);

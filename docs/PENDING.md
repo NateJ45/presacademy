@@ -223,6 +223,7 @@ the Westminster Standards and the Book of Confessions."`
 
 ## Open — code/content work queued
 
+- **Look at the new Studio signed in** (2026-12-19). The interface is live; the bench (`tools/studio-bench/shoot.mjs`) cannot show the Live preview's page or real data. Sign in at `/studio` and check: Home's term card, Courses, one course open, Live preview, New term, the tour ("Show me around").
 - **Most courses have no Spring 2027 cohort** (found 2026-12-06). Six of eight courses only have a Fall 2026 offering, which has passed; only PRE 160 and LDR 110 are on the Spring 2027 timetable (HIS 170 in Summer). The finder's default course (SCR 101) now says "Not on the timetable yet" honestly, but the faculty need to add Spring offerings (or change the finder's default course on home and /for-you).
 - **Put Resources back in the menus with the first essay** (2026-12-06). It left the header and footer while the page is empty (Studio: Site Settings, Navigation; and `FALLBACK_NAV_ITEMS` / `FALLBACK_FOOTER_COLUMNS` in `src/lib/siteSettings.ts`). The page still builds at /resources/.
 - **A public phone number, if the Academy wants one** (2026-12-06 audit). Site Settings has a phone field (empty); filling it shows a tap-to-call link on Contact and in the footer. The interest form's optional phone field now invites a call meanwhile.

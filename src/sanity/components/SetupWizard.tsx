@@ -235,7 +235,14 @@ function StepCard({ step }: { step: Step }) {
   const router = useRouter();
   const badge = STATUS_BADGE[step.status];
   const inner: ReactNode = (
-    <Card className="pa-setup-card" padding={3} radius={3} border style={{ height: '100%' }}>
+    <Card
+      className="pa-setup-card"
+      data-tour="term-setup-card"
+      padding={3}
+      radius={3}
+      border
+      style={{ height: '100%' }}
+    >
       <Flex align="flex-start" gap={3}>
         <Text size={3} muted aria-hidden>
           <step.icon />
