@@ -116,27 +116,13 @@ the Westminster Standards and the Book of Confessions."`
 - **Wire a deploy webhook so publishing rebuilds the site** (2026-08-28,
   opened with PORTS.md card 20). Nothing in this repo rebuilds the public
   site when a document is published: `.github/workflows/` has CI,
-  backup and uptime (the staging deploy was removed 2026-10-03), and now
-  `publish-due.yml`. Production is `npm run deploy`, by hand. That was
-  survivable while every publish had a human beside it, but scheduled
-  publishing makes the gap visible: a page can publish itself at 6am and
-  still not be on the website. The Studio guide "Schedule a page to
-  publish itself" says so out loud rather than promising something the
-  repo cannot keep. The fix is a Sanity webhook (Project → API → Webhooks)
+  backup and uptime (the staging deploy was removed 2026-10-03).
+  Production is `npm run deploy`, by hand. That was survivable while
+  every publish had a human beside it. The fix is a Sanity webhook (Project → API → Webhooks)
   pointed at a `repository_dispatch` workflow that runs the production build and deploy steps. Worth debouncing so
   a burst of edits does not queue a dozen builds. Note the existing
   "Start here" guide already tells editors the site "rebuilds itself",
   so today that sentence is aspirational too.
-- **Set the `SANITY_AUTH_TOKEN` repo secret, or comment the
-  `publish-due.yml` schedule back out** (2026-08-28). The new workflow
-  runs at `*/30` with the house two-job gate, so with the secret missing
-  it warns and skips 48 times a day, which is the same small waste that
-  got `sanity-backup.yml` and `uptime.yml` disabled in 2026-07. Scheduled
-  publishing is inert either way until the secret exists, and it must be
-  a WRITE token here (Editor permission), not the read token the backup
-  workflow wants. Pick one: set the secret, or comment out the two
-  `schedule:` lines until you do.
-
 - **Rerun the block thumbnails with a read token** (2026-10-19). Run `npm run thumbnails` with `SANITY_API_READ_TOKEN` in `.env`: an anonymous build drops the Home and Courses sections, so TermContents, CourseFinder, NextIssue and ForPastors still show placeholder pictures and FacultyRail and TestimonialRail keep older ones. Commit the regenerated pictures.
 
 - **Switch on the Studio kit's server half** (2026-10-18, starter cards 106 to 120).

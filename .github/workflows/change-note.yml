@@ -12,11 +12,11 @@ name: Morning change note
 # (the pure summary builder, unit-tested by `npm run test:scripts`).
 #
 # ── WHY THIS JOB DOES NOT RUN `npm ci` ───────────────────────────────────────
-# Same reason as publish-due.yml: the script is dependency-free (global fetch),
+# The script is dependency-free (global fetch),
 # so the job is checkout + setup-node + node, a few seconds.
 #
 # ── TO SWITCH IT ON (presacademy) ────────────────────────────────────────────
-# The project id is written in below (uz2sl3zp, as in publish-due.yml), so the
+# The project id is written in below (uz2sl3zp), so the
 # only setting is the SANITY_AUTH_TOKEN repo secret (a READ token; the backup
 # workflow's one). Then uncomment `schedule:` and make sure whoever should get
 # the email is WATCHING the repo (All Activity, or Custom with Issues). The gate

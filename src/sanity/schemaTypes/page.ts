@@ -7,10 +7,10 @@ import { defineType, defineField } from 'sanity';
 import { pageBuilderAuthoring } from '../pageBuilderAuthoring';
 import { archivedField } from './archived';
 import { PAGE_SECTION_MEMBERS, PAGE_SECTIONS_OPTIONS } from './blocks';
-import { PUBLISH_AT_GROUP, publishAtField } from './_publishAt';
 import { SEO_GROUP, seoFields } from './seo';
 import { heroStyleFields } from './heroStyle';
-import { slugProblem } from '../../lib/slug-rule';
+import { addressRule } from '../addressRule';
+import { RESERVED_SLUGS } from '../../lib/reservedSlugs';
 
 export const page = defineType({
   name: 'page',
@@ -28,7 +28,6 @@ export const page = defineType({
     { name: 'hero', title: 'Hero' },
     { name: 'content', title: 'Sections' },
     SEO_GROUP,
-    PUBLISH_AT_GROUP,
   ],
   fields: [
     // Soft-delete flag (see ./archived.ts). Hidden; set by the trash actions.
@@ -47,7 +46,7 @@ export const page = defineType({
       group: 'hero',
       description: 'The page address, e.g. "stewardship" makes /stewardship.',
       options: { source: 'title', maxLength: 96 },
-      validation: (Rule) => Rule.required().custom(slugProblem),
+      validation: addressRule({ reserved: RESERVED_SLUGS }),
     }),
     defineField({ name: 'heroEyebrow', title: 'Hero eyebrow', type: 'string', group: 'hero' }),
     defineField({ name: 'heroHeadline', title: 'Hero headline', type: 'string', group: 'hero' }),
@@ -81,7 +80,6 @@ export const page = defineType({
       options: PAGE_SECTIONS_OPTIONS,
     }),
     ...seoFields({ group: 'seo' }),
-    publishAtField(),
   ],
   preview: {
     select: { title: 'title', slug: 'slug.current' },

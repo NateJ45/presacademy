@@ -337,7 +337,7 @@ export const studioInterfaceConfig: StudioInterfaceConfig = {
     layouts: {
       course: {
         cards: {
-          status: ['publishAt', 'seatsNow', 'seatsNowNote'],
+          status: ['seatsNow', 'seatsNowNote'],
           web: ['slug'],
           image: ['coverImage'],
           organize: [
@@ -378,7 +378,6 @@ export const studioInterfaceConfig: StudioInterfaceConfig = {
       },
       event: {
         cards: {
-          status: ['publishAt'],
           web: ['slug'],
           image: ['image'],
           organize: [
@@ -397,13 +396,13 @@ export const studioInterfaceConfig: StudioInterfaceConfig = {
         },
       },
       announcement: {
-        cards: { status: ['enabled', 'publishAt'], organize: ['style', 'startDate', 'endDate'] },
+        cards: { status: ['enabled'], organize: ['style', 'startDate', 'endDate'] },
       },
       testimonial: {
         cards: { image: ['photo'], organize: ['courseCompleted', 'featured', 'displayOrder'] },
       },
       page: {
-        cards: { status: ['publishAt'], web: ['slug'], image: ['heroImage'], google: SEO },
+        cards: { web: ['slug'], image: ['heroImage'], google: SEO },
       },
     },
   },

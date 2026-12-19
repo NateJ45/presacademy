@@ -102,7 +102,6 @@ export function seatsOf(c: TermCourseRow): Seats {
 export interface ComingInput {
   events: { _id: string; title?: string | null; start?: string | null }[];
   notices: { _id: string; message?: string | null; endDate?: string | null }[];
-  scheduled: { _id: string; _type: string; name?: string | null; publishAt?: string | null }[];
   terms: TermRow[];
 }
 
@@ -144,7 +143,6 @@ export function comingRows(input: ComingInput, now: Date, limit = 5): ComingRow[
   for (const e of input.events) add(e._id, 'event', e.title, 'Event', e.start);
   for (const n of input.notices)
     add(n._id, 'announcement', n.message, 'Notice comes down', n.endDate);
-  for (const d of input.scheduled) add(d._id, d._type, d.name, 'Publishes by itself', d.publishAt);
   for (const t of input.terms) {
     if (t.status === 'closed') continue;
     if (t.status !== 'open') add(t._id, 'term', t.title, 'Registration opens', t.registrationOpens);

@@ -127,7 +127,7 @@ export const TOURS: TourDef[] = [
         anchor: 'home-coming-up',
         title: 'Coming up',
         meaning: 'times',
-        body: 'The next events, term dates, notices about to come down, and anything set to publish by itself.',
+        body: 'The next events, term dates, and notices about to come down.',
       },
       {
         anchor: 'home-recent',

@@ -88,16 +88,13 @@ describe('comingRows', () => {
           { _id: 'e0', title: 'Old', start: '2026-01-05T00:00:00Z' },
         ],
         notices: [{ _id: 'n1', message: 'Enrollment is open', endDate: '2026-12-25T00:00:00Z' }],
-        scheduled: [
-          { _id: 'drafts.p', _type: 'page', name: 'Lent', publishAt: '2027-02-01T00:00:00Z' },
-        ],
         terms: [term({ status: 'open', registrationDeadline: '2026-12-19' })],
       },
       new Date(2026, 11, 19, 12),
     );
     assert.deepEqual(
       rows.map((r) => `${r.what}:${r.id}`),
-      ['Apply by:t', 'Notice comes down:n1', 'Event:e1', 'Term begins:t', 'Publishes by itself:p'],
+      ['Apply by:t', 'Notice comes down:n1', 'Event:e1', 'Term begins:t'],
     );
   });
 });
