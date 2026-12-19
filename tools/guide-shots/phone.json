@@ -66,6 +66,28 @@
         "height": 760
       },
       "pad": 12
+    },
+    {
+      "key": "quick-update-reminder",
+      "path": "/quick-update",
+      "steps": [
+        {
+          "do": "waitFor",
+          "target": "[data-quick=\"enrollment-reminder\"]"
+        },
+        {
+          "do": "click",
+          "target": "[data-quick=\"enrollment-reminder\"]",
+          "ms": 2000
+        }
+      ],
+      "clip": {
+        "x": 0,
+        "y": 0,
+        "width": 560,
+        "height": 760
+      },
+      "pad": 0
     }
   ],
   "cover": {

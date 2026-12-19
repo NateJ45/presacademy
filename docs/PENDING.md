@@ -248,11 +248,6 @@ the Westminster Standards and the Book of Confessions."`
   control; try **Mark a course full or waitlisted** on a real course and see the card change after the
   rebuild; and set it back. If a spotlight misses, fix the anchor in `src/sanity/studio-tours.ts`.
 
-- **Rewrite the Site Guide for the new Studio** (2026-12-19). The clips are gone and every guide and tour
-  has been checked against the new Studio: `docs/agent/guide-audit.md` has what is out of date, what is
-  missing and the proposed sections. The rewrite waits for the starter's new wiki-style guide layout;
-  then rewrite from the audit, retake the six pictures and delete the audit file.
-
 - **Earlier versions (card 125) is switched off** (2026-10-19). The Studio phone app came
   with the card 125 sync (`/studio/manifest.webmanifest`, `public/studio/sw.js`, the
   `icon-192/512/maskable-512.png` icons), but "Earlier versions" needs the nightly backup

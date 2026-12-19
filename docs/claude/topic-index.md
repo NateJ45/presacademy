@@ -58,6 +58,6 @@ Read on demand:
 - `docs/claude/topic-index.md`: index of every `docs/agent/*` deep dive, research and checklists. Read when a task touches those areas.
 - `docs/agent/studio-kit.md`: the Studio kit (PORTABLE, from the starter): Home, Site Guide, Checkup, Trash, the look, the edges, Messages, preview links.
 - `docs/agent/studio-design.md`: the design of this Studio's interface (menu groups, Home, tables, editor layout, colors) and where each part lives.
-- `docs/agent/guide-audit.md`: what every Site Guide page and tour needs for the new Studio (a working list, deleted when the rewrite lands). `docs/agent/studio-pictures.md`: how the guide pictures are taken.
+- `docs/agent/studio-guides.md`: how the Site Guide works and how to write a page (PORTABLE). The Academy’s pages are in `src/sanity/guides/`, one file for each pair of sections. `docs/agent/studio-pictures.md`: how the guide pictures are taken.
 - `docs/agent/studio-interface.md`: the shared interface (PORTABLE, from the starter): every setting, the screenshot bench, how to switch it off.
 - `docs/PENDING.md` (open loops), `docs/TESTING.md`, `OPERATIONS.md`, `design.md`, `PRODUCT.md`, `docs/agent/changelog.md` (change history).

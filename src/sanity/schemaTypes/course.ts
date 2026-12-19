@@ -16,6 +16,7 @@
 import { defineType, defineField, defineArrayMember } from 'sanity';
 import { archivedField } from './archived';
 import { PUBLISH_AT_GROUP, publishAtField } from './_publishAt';
+import { slugProblem } from '../../lib/slug-rule';
 import {
   COURSE_CODE_PATTERN,
   COVER_COLORS,
@@ -62,7 +63,7 @@ export const course = defineType({
       type: 'slug',
       options: { source: 'title', maxLength: 96 },
       group: 'details',
-      validation: (Rule) => Rule.required(),
+      validation: (Rule) => Rule.required().custom(slugProblem),
     }),
     defineField({
       name: 'summary',

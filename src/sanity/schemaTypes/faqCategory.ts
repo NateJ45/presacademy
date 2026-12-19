@@ -6,6 +6,7 @@
 
 import { defineType, defineField } from 'sanity';
 import { orderRankField } from '@sanity/orderable-document-list';
+import { slugProblem } from '../../lib/slug-rule';
 
 export const faqCategory = defineType({
   name: 'faqCategory',
@@ -29,6 +30,7 @@ export const faqCategory = defineType({
       description:
         'Optional. An auto-generated URL fragment for future deep-link use. Not used on the FAQ page yet.',
       options: { source: 'title' },
+      validation: (Rule) => Rule.custom(slugProblem),
     }),
     defineField({
       name: 'displayOrder',

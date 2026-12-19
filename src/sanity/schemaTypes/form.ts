@@ -12,6 +12,7 @@
 
 import { defineType, defineField, defineArrayMember, type ValidationContext } from 'sanity';
 import { archivedField } from './archived';
+import { slugProblem } from '../../lib/slug-rule';
 
 // =============================================================================
 // Validation must never fire on a field the editor cannot see
@@ -55,7 +56,7 @@ export const form = defineType({
       title: 'Slug',
       type: 'slug',
       options: { source: 'title' },
-      validation: (Rule) => Rule.required(),
+      validation: (Rule) => Rule.required().custom(slugProblem),
     }),
     defineField({
       name: 'heading',

@@ -10,6 +10,7 @@ import { PAGE_SECTION_MEMBERS, PAGE_SECTIONS_OPTIONS } from './blocks';
 import { PUBLISH_AT_GROUP, publishAtField } from './_publishAt';
 import { SEO_GROUP, seoFields } from './seo';
 import { heroStyleFields } from './heroStyle';
+import { slugProblem } from '../../lib/slug-rule';
 
 export const page = defineType({
   name: 'page',
@@ -46,7 +47,7 @@ export const page = defineType({
       group: 'hero',
       description: 'The page address, e.g. "stewardship" makes /stewardship.',
       options: { source: 'title', maxLength: 96 },
-      validation: (Rule) => Rule.required(),
+      validation: (Rule) => Rule.required().custom(slugProblem),
     }),
     defineField({ name: 'heroEyebrow', title: 'Hero eyebrow', type: 'string', group: 'hero' }),
     defineField({ name: 'heroHeadline', title: 'Hero headline', type: 'string', group: 'hero' }),

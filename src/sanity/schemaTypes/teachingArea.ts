@@ -5,6 +5,7 @@
 
 import { defineType, defineField } from 'sanity';
 import { archivedField } from './archived';
+import { slugProblem } from '../../lib/slug-rule';
 
 export const teachingArea = defineType({
   name: 'teachingArea',
@@ -26,7 +27,7 @@ export const teachingArea = defineType({
       title: 'Slug',
       type: 'slug',
       options: { source: 'title', maxLength: 64 },
-      validation: (Rule) => Rule.required(),
+      validation: (Rule) => Rule.required().custom(slugProblem),
     }),
     defineField({
       name: 'description',

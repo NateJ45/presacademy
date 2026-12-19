@@ -1,13 +1,8 @@
 # Pictures for the Site Guide
 
-**The recorded clips are gone (2026-12-19).** Six short clips showed the Studio as it was before its
-new interface. Nathan decided the guides are written pages and pictures only, so the clips, their
-captions and posters, and the scripts that recorded them were removed. `src/sanity/guides/videos.ts`
-stays as an empty list because the shared kit still imports it. The shared recorder
-(`tools/tutorial-videos/record.mjs`) belongs to the starter and is left alone.
-
-The six pictures in `src/sanity/guides/shots.ts` also predate the new interface. They are to be
-retaken when the guides are rewritten (`docs/agent/guide-audit.md`).
+The guides are written pages and pictures only. There are no video clips (decided 2026-12-19).
+A picture earns its place when words alone would leave someone hunting for a button; most pages need
+none. The pictures and the marks on them are listed in `src/sanity/guides/shots.ts`.
 
 ## Sample data
 
