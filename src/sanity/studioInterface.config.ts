@@ -25,6 +25,7 @@ import { UsersIcon } from '@sanity/icons/Users';
 import { WarningOutlineIcon } from '@sanity/icons/WarningOutline';
 import { site } from '../data/site';
 import type { StudioInterfaceConfig } from '../lib/studio-interface';
+import { largeArtFrom } from '../lib/studio-large-art';
 import { ComingUpCard, TermCard } from './components/AcademyHome';
 import { AcademyMasthead } from './components/AcademyMasthead';
 
@@ -53,6 +54,11 @@ const GOOGLE = (one: string, fallback?: string) =>
 
 export const studioInterfaceConfig: StudioInterfaceConfig = {
   timeZone: site.timeZone,
+
+  // The large drawings (starter card 249): one on Home's greeting, an empty list, a first step and a
+  // finished job. Courses and terms have one of their own for when their list is empty. The files are
+  // made outside this repo, so do not edit them here; the rules are docs/agent/studio-design.md.
+  largeArt: largeArtFrom('/studio-art/large', undefined, { course: 'edit', term: 'term' }),
 
   // ---------------------------------------------------------------------------
   // The menu: a contents page on cream paper, the nameplate at its head
