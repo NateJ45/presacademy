@@ -26,7 +26,7 @@
 
 import type { GuideShotData } from '../../lib/studio-look.ts';
 
-// Captured 2026-12-19 from the kit harness (/kit-harness/studio/) against the local dev
+// Captured 2026-12-19 (Home 2026-12-20) from the kit harness (/kit-harness/studio/) against the local dev
 // server, with every Sanity request answered by sample data, so no real document or person
 // is in any picture; the navbar (and its account avatar) is cropped off. The captures are
 // in tools/guide-shots/shots.json (docs/agent/studio-pictures.md).
@@ -45,7 +45,7 @@ export const GUIDE_SHOTS: Record<string, GuideShotData> = {
       },
       {
         kind: 'stone',
-        x: 58.5,
+        x: 66.3,
         y: 4.5,
         label: 'Type part of a name to jump straight to it.',
       },

@@ -211,6 +211,24 @@ A pill always carries its word, so color is never the only signal.
   stay in list rows, tables and empty states.
 - **Empty states:** the matching cover (brass for Terms, parchment for Events, oxblood for Notices),
   one line, one button. No terms: "No term is set up yet. Start with its dates."
+- **Large drawings** (starter card 249): seven sketched objects in `public/studio-art/large/`, set by
+  `largeArt` in `studioInterface.config.ts`. They replace the small cover on an empty screen.
+
+  | Object  | Drawing            | Where                                                          |
+  | ------- | ------------------ | -------------------------------------------------------------- |
+  | `home`  | a shelf of books   | beside Home's greeting                                         |
+  | `rest`  | books with glasses | the Checkup with nothing to fix, "Nothing needs you right now" |
+  | `empty` | two bookends       | an empty list or Trash, "Nothing edited yet"                   |
+  | `first` | a cup of pencils   | the welcome window                                             |
+  | `done`  | a cap on two books | Quick update's and Post a photo's finished screen              |
+  | `edit`  | a course book      | Courses, when there are none                                   |
+  | `term`  | a desk calendar    | Terms, when there are none                                     |
+
+  `edit` and `term` show only because the config names the type each stands for (`course`, `term`).
+  Never in a menu, a row or a button, or beside an error, and always with a title in words. The files
+  are drawn outside this repo: replace them whole, do not edit them. How the slot works:
+  `studio-interface.md`, "Large drawings".
+
 - **Corners** 4px on cards and covers, like cut paper. **Rules** instead of shadows: a 2px rule over a
   card's heading, 1px between rows. Buttons stay pills, as on the site.
 - **Motion:** 150 to 200ms fades, nothing slides or bounces. Off under reduced motion.
