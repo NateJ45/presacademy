@@ -10,6 +10,27 @@
 // Run `npm run typegen` after schema changes to regenerate src/lib/sanity.types.ts.
 
 import { sanityFetch } from './sanity';
+import {
+  isSamplePraise,
+  isSampleTier,
+  markCourse,
+  markEvent,
+  markTeacher,
+  markTerm,
+  markTier,
+} from './sample-content';
+
+// Every reader of teachers, prices, dates, events and praise goes through the marks in
+// src/lib/sample-content.ts, so a component only has to read a flag.
+const eachOf = (list: any, mark: (x: any) => any): any[] => (list ?? []).map(mark);
+
+// The words a teacher is judged on (sample-content.ts, TeacherWords).
+const TEACHER_SEED = `"seed": {
+  _id, name, "bio": pt::text(bio), humanLine, yearsTeaching,
+  "degrees": degrees[]{ degree, institution, year },
+  "publications": publications[]{ title },
+  "affiliations": affiliations[]{ role, organization }
+}`;
 
 // Common Portable Text + image projection shorthand
 export const IMAGE_PROJECTION = `{
@@ -679,23 +700,25 @@ export async function getEventsPage(fetcher = sanityFetch) {
 // Recurring rhythms (weekly worship, Bible study) — always shown, ordered by
 // representative start time then title.
 export async function getRecurringEvents() {
-  return sanityFetch(
+  const found = await sanityFetch(
     `*[_type == "event" && archived != true && eventType == "recurring"] | order(start asc, title asc) ${EVENT_CARD}`,
     {},
     [],
   );
+  return eachOf(found, markEvent);
 }
 
 // One-time events that haven't passed yet (end time if set, else start).
 // "now" is resolved at build time; a rebuild refreshes the list.
 export async function getUpcomingEvents() {
   const now = new Date().toISOString();
-  return sanityFetch(
+  const found = await sanityFetch(
     `*[_type == "event" && archived != true && eventType == "oneTime" && coalesce(end, start, "9999-12-31T00:00:00Z") >= $now]
       | order(featured desc, start asc) ${EVENT_CARD}`,
     { now },
     [],
   );
+  return eachOf(found, markEvent);
 }
 
 // Upcoming special services (Christmas Eve, Ash Wednesday, Easter): one-time
@@ -703,27 +726,29 @@ export async function getUpcomingEvents() {
 // "Special services" band.
 export async function getSpecialServices() {
   const now = new Date().toISOString();
-  return sanityFetch(
+  const found = await sanityFetch(
     `*[_type == "event" && archived != true && specialService == true && coalesce(end, start, "9999-12-31T00:00:00Z") >= $now]
       | order(start asc) ${EVENT_CARD}`,
     { now },
     [],
   );
+  return eachOf(found, markEvent);
 }
 
 // Events the editor pinned to the home page (upcoming only).
 export async function getHomeFeaturedEvents() {
   const now = new Date().toISOString();
-  return sanityFetch(
+  const found = await sanityFetch(
     `*[_type == "event" && archived != true && featuredOnHome == true && coalesce(end, start, "9999-12-31T00:00:00Z") >= $now]
       | order(start asc) ${EVENT_CARD}`,
     { now },
     [],
   );
+  return eachOf(found, markEvent);
 }
 
 export async function getEventBySlug(slug: string) {
-  return sanityFetch(
+  const found = await sanityFetch(
     `*[_type == "event" && archived != true && slug.current == $slug][0]{
       _id, title, slug, eventType, category, audience,
       scheduleLabel, start, end, allDay, location,
@@ -735,6 +760,7 @@ export async function getEventBySlug(slug: string) {
     { slug },
     null,
   );
+  return markEvent(found);
 }
 
 export async function getAllEventSlugs(): Promise<string[]> {
@@ -842,8 +868,8 @@ const COURSE_CARD = `{
   coverImage${IMAGE_PROJECTION},
   ${COVER_FIELDS},
   "teachingAreas": teachingAreas[]->{ _id, title, "slug": slug.current },
-  "instructors": instructors[]->{ _id, name, honorific, title, "slug": slug.current },
-  priceNote, "priceTier": priceTier->{ name, amount, unit, isAudit },
+  "instructors": instructors[]->{ _id, name, honorific, title, "slug": slug.current, ${TEACHER_SEED} },
+  priceNote, "priceTier": priceTier->{ name, amount, unit, isAudit, summary, includes },
   ${NEXT_OFFERING}
 }`;
 
@@ -867,20 +893,22 @@ export async function getCoursesPage(fetcher = sanityFetch) {
 }
 
 export async function getCourses() {
-  return sanityFetch(
+  const list = await sanityFetch(
     `*[_type == "course" && archived != true] | order(startHere desc, featured desc, displayOrder asc, title asc) ${COURSE_CARD}`,
     { today: TODAY() },
     [],
   );
+  return eachOf(list, markCourse);
 }
 
 // Featured courses for the home catalog preview.
 export async function getFeaturedCourses(limit = 6, fetcher = sanityFetch) {
-  return fetcher(
+  const list = await fetcher(
     `*[_type == "course" && archived != true && featured == true] | order(displayOrder asc, title asc)[0...$limit] ${COURSE_CARD}`,
     { today: TODAY(), limit },
     [],
   );
+  return eachOf(list, markCourse);
 }
 
 // Every course in catalog order (Term Issue PR 2, 2026-10-13): the home cover
@@ -888,11 +916,12 @@ export async function getFeaturedCourses(limit = 6, fetcher = sanityFetch) {
 // Start-here and Featured flags to the top for the catalog page, this keeps the
 // editor's display order, so the contents read like a printed contents page.
 export async function getAllCourses(fetcher = sanityFetch) {
-  return fetcher(
+  const list = await fetcher(
     `*[_type == "course" && archived != true] | order(displayOrder asc, title asc) ${COURSE_CARD}`,
     { today: TODAY() },
     [],
   );
+  return eachOf(list, markCourse);
 }
 
 // Specific courses by id, as cards (Term Issue PR 2): the course finder's
@@ -908,11 +937,12 @@ const FINDER_COURSE = COURSE_CARD.replace(
 
 export async function getCoursesByIds(ids: string[], fetcher = sanityFetch) {
   if (ids.length === 0) return [];
-  return fetcher(
+  const list = await fetcher(
     `*[_type == "course" && archived != true && _id in $ids] ${FINDER_COURSE}`,
     { today: TODAY(), ids },
     [],
   );
+  return eachOf(list, markCourse);
 }
 
 // The first course of every live track (edtech rethink Phase 2, 2026-12-03). A
@@ -923,15 +953,16 @@ const TRACK_STARTS = `*[_type == "track" && archived != true]{ "first": courses[
 // The recommended starting courses (the "Start here" rail): the ones ticked
 // "Recommended starting course", plus the first course of every track.
 export async function getStartHereCourses(fetcher = sanityFetch) {
-  return fetcher(
+  const list = await fetcher(
     `*[_type == "course" && archived != true && (startHere == true || _id in ${TRACK_STARTS})] | order(displayOrder asc, title asc) ${COURSE_CARD}`,
     { today: TODAY() },
     [],
   );
+  return eachOf(list, markCourse);
 }
 
 export async function getCourseBySlug(slug: string) {
-  return sanityFetch(
+  const found = await sanityFetch(
     `*[_type == "course" && archived != true && slug.current == $slug][0]{
       _id, title, "slug": slug.current, summary, level, format, location, whoFor,
       coverImage${IMAGE_PROJECTION},
@@ -942,7 +973,7 @@ export async function getCourseBySlug(slug: string) {
         _id, name, honorific, title, "slug": slug.current,
         photo${IMAGE_PROJECTION},
         "degrees": degrees[]{ degree, field, institution, year },
-        ordination, denomination
+        ordination, denomination, ${TEACHER_SEED}
       },
       sessionOutline[]{ _key, title, focus, reading },
       timePerWeek, prerequisites, whatYouNeed,
@@ -953,7 +984,7 @@ export async function getCourseBySlug(slug: string) {
         | order(displayOrder asc, title asc){
         _id, title, "slug": slug.current, "courseIds": courses[@->archived != true]._ref
       },
-      priceNote, "priceTier": priceTier->{ name, amount, unit, isAudit, summary },
+      priceNote, "priceTier": priceTier->{ name, amount, unit, isAudit, summary, includes },
       "syllabusUrl": syllabusFile.asset->url,
       "offerings": offerings[]${OFFERING_PROJECTION},
       ${NEXT_OFFERING}
@@ -961,6 +992,7 @@ export async function getCourseBySlug(slug: string) {
     { slug, today: TODAY() },
     null,
   );
+  return markCourse(found);
 }
 
 // ---- Tracks (edtech rethink Phase 2, 2026-12-03) ---------------------------
@@ -985,7 +1017,7 @@ export async function getTracks(fetcher = sanityFetch) {
 }
 
 export async function getTrackBySlug(slug: string) {
-  return sanityFetch(
+  const found = await sanityFetch(
     `*[_type == "track" && archived != true && slug.current == $slug][0]{
       _id, title, "slug": slug.current, summary, lengthNote, seoTitle, seoDescription,
       "courses": courses[@->archived != true]->${TRACK_COURSE}
@@ -993,6 +1025,7 @@ export async function getTrackBySlug(slug: string) {
     { slug, today: TODAY() },
     null,
   );
+  return found ? { ...found, courses: eachOf(found.courses, markCourse) } : found;
 }
 
 export async function getAllTrackSlugs(): Promise<string[]> {
@@ -1019,6 +1052,7 @@ const FACULTY_CARD = `{
   _id, name, honorific, title, "slug": slug.current, ordination, denomination, displayOrder,
   photo${IMAGE_PROJECTION},
   "topDegree": degrees[0]{ degree, field, institution },
+  ${TEACHER_SEED},
   "teachingAreas": teachingAreas[]->{ _id, title, "slug": slug.current },
   // "Teaches": up to three course titles this teacher is an instructor on, so a
   // roster card says what you could take with them (UX pass round 2, 2026-12-06).
@@ -1044,20 +1078,22 @@ export async function getFacultyPage(fetcher = sanityFetch) {
 }
 
 export async function getFaculty() {
-  return sanityFetch(
+  const found = await sanityFetch(
     `*[_type == "facultyMember" && archived != true] | order(orderRank asc, displayOrder asc, name asc) ${FACULTY_CARD}`,
     {},
     [],
   );
+  return eachOf(found, markTeacher);
 }
 
 // A few faculty for the home faculty strip.
 export async function getFeaturedFaculty(limit = 4, fetcher = sanityFetch) {
-  return fetcher(
+  const found = await fetcher(
     `*[_type == "facultyMember" && archived != true] | order(orderRank asc, displayOrder asc, name asc)[0...$limit] ${FACULTY_CARD}`,
     { limit },
     [],
   );
+  return eachOf(found, markTeacher);
 }
 
 // The spoken introduction, as the IntroAudio island needs it. The transcript
@@ -1076,12 +1112,13 @@ const INTRO_AUDIO = `"introAudio": introAudio.asset->{ url, mimeType },
 // with no upcoming term, $termId is "" and every inThisIssue list is empty.
 export async function getContributors(limit = 4, fetcher = sanityFetch) {
   const term = await getNextTerm(fetcher).catch(() => null);
-  return fetcher(
+  const found = await fetcher(
     `*[_type == "facultyMember" && archived != true] | order(orderRank asc, displayOrder asc, name asc)[0...$limit]{
       _id, name, honorific, title, "slug": slug.current, ordination, denomination,
       photo${IMAGE_PROJECTION},
       "topDegree": degrees[0]{ degree, field, institution },
       currentlyReading,
+      ${TEACHER_SEED},
       ${INTRO_AUDIO},
       "inThisIssue": *[_type == "course" && archived != true && ^._id in instructors[]._ref
         && count(offerings[term._ref == $termId]) > 0] | order(displayOrder asc, title asc){
@@ -1091,14 +1128,16 @@ export async function getContributors(limit = 4, fetcher = sanityFetch) {
     { limit, termId: term?._id ?? '' },
     [],
   );
+  return eachOf(found, markTeacher);
 }
 
 export async function getFacultyBySlug(slug: string) {
-  return sanityFetch(
+  const found = await sanityFetch(
     `*[_type == "facultyMember" && archived != true && slug.current == $slug][0]{
       _id, name, honorific, title, "slug": slug.current,
       ordination, denomination, yearsTeaching, humanLine, bio, email, specializations,
       currentlyReading,
+      ${TEACHER_SEED},
       ${INTRO_AUDIO},
       photo${IMAGE_PROJECTION},
       seoTitle, seoDescription, seoImage${IMAGE_PROJECTION},
@@ -1111,13 +1150,17 @@ export async function getFacultyBySlug(slug: string) {
         "teachingArea": teachingAreas[0]->title,
         // The status and price a visitor weighs, on each course row of the
         // profile (UX pass round 2, 2026-12-06).
-        "priceTier": priceTier->{ amount, unit },
+        "priceTier": priceTier->{ amount, unit, summary, includes },
+        priceNote,
         ${NEXT_OFFERING}
       }
     }`,
     { slug, today: TODAY() },
     null,
   );
+  return found
+    ? markTeacher({ ...found, coursesTaught: eachOf(found.coursesTaught, markCourse) })
+    : found;
 }
 
 export async function getAllFacultySlugs(): Promise<string[]> {
@@ -1146,13 +1189,14 @@ export async function getTeachingAreas() {
 // `status` and `registrationOpens` (added for the Term Issue PR 4 issue line in
 // the header, 2026-10-13) say whether the bar can honestly read "enrolling now".
 export async function getNextTerm(fetcher = sanityFetch) {
-  return fetcher(
+  const found = await fetcher(
     `*[_type == "term" && archived != true && startDate >= $today] | order(startDate asc)[0]{
-      _id, title, startDate, registrationOpens, registrationDeadline, status, note
+      _id, title, startDate, endDate, registrationOpens, registrationDeadline, status, note
     }`,
     { today: TODAY() },
     null,
   );
+  return markTerm(found);
 }
 
 // "Next issue" (Term Issue PR 4, 2026-10-13): the term AFTER the next one (the
@@ -1164,7 +1208,7 @@ export async function getNextTerm(fetcher = sanityFetch) {
 export async function getNextIssue(fetcher = sanityFetch) {
   const term = await fetcher(
     `*[_type == "term" && archived != true && startDate >= $today] | order(startDate asc)[1]{
-      _id, title, startDate
+      _id, title, startDate, endDate, registrationDeadline
     }`,
     { today: TODAY() },
     null,
@@ -1176,7 +1220,7 @@ export async function getNextIssue(fetcher = sanityFetch) {
     { today: TODAY(), termId: term._id },
     null,
   );
-  return { term, course: course ?? null };
+  return { term: markTerm(term), course: markCourse(course ?? null) };
 }
 
 // ---- Site chrome: the masthead, the contents menu, the back cover ----------
@@ -1224,12 +1268,17 @@ export async function getChromeData(): Promise<ChromeData> {
   if (_chromePromise && Date.now() - _chromeAt < 60_000) return _chromePromise;
   _chromeAt = Date.now();
   _chromePromise = (async () => {
-    const term = await getNextTerm().catch(() => null);
+    const next: any = await getNextTerm().catch(() => null);
+    // The bar, the menu and the footer print no made-up date: a sample term keeps
+    // its name and state only (src/lib/sample-content.ts).
+    const term = next?.sample
+      ? { ...next, startDate: null, registrationOpens: null, registrationDeadline: null }
+      : next;
     const data = await sanityFetch<any>(
       `{
         "courseCount": count(*[_type == "course" && archived != true]),
         "facultyCount": count(*[_type == "facultyMember" && archived != true]),
-        "lowestPrice": *[_type == "pricingTier" && archived != true && amount > 0] | order(amount asc)[0].amount,
+        "cheapest": *[_type == "pricingTier" && archived != true && amount > 0] | order(amount asc)[0]{ amount, summary, includes },
         "courses": *[_type == "course" && archived != true] | order(displayOrder asc, title asc){
           title, "slug": slug.current, courseCode, coverColor, coverOrnament, startHere, featured,
           "teachingAreas": teachingAreas[]->{ "slug": slug.current },
@@ -1243,7 +1292,10 @@ export async function getChromeData(): Promise<ChromeData> {
       term: term ?? null,
       courseCount: typeof data?.courseCount === 'number' ? data.courseCount : 0,
       facultyCount: typeof data?.facultyCount === 'number' ? data.facultyCount : 0,
-      lowestPrice: typeof data?.lowestPrice === 'number' ? data.lowestPrice : null,
+      lowestPrice:
+        typeof data?.cheapest?.amount === 'number' && !isSampleTier(data.cheapest)
+          ? data.cheapest.amount
+          : null,
       courses: Array.isArray(data?.courses) ? data.courses : [],
     };
   })();
@@ -1251,11 +1303,12 @@ export async function getChromeData(): Promise<ChromeData> {
 }
 
 export async function getTerms() {
-  return sanityFetch(
+  const found = await sanityFetch(
     `*[_type == "term" && archived != true] | order(startDate asc){ _id, title, startDate, endDate, registrationDeadline, status, note }`,
     {},
     [],
   );
+  return eachOf(found, markTerm);
 }
 
 // ---- Pricing page + tiers -------------------------------------------------
@@ -1283,11 +1336,12 @@ export async function getPricingPage(fetcher = sanityFetch) {
 // The optional fetcher (Term Issue PR 2) lets the home preview read draft tiers
 // for the rates box and the course finder; every older caller passes nothing.
 export async function getPricingTiers(fetcher = sanityFetch) {
-  return fetcher(
+  const found = await fetcher(
     `*[_type == "pricingTier" && archived != true] | order(orderRank asc, displayOrder asc){ _id, name, amount, unit, summary, includes, isAudit, featured }`,
     {},
     [],
   );
+  return eachOf(found, markTier);
 }
 
 // ---- Testimonials ---------------------------------------------------------
@@ -1299,19 +1353,21 @@ const TESTIMONIAL_CARD = `{
 }`;
 
 export async function getTestimonials() {
-  return sanityFetch(
+  const found = await sanityFetch(
     `*[_type == "testimonial" && archived != true] | order(orderRank asc, displayOrder asc) ${TESTIMONIAL_CARD}`,
     {},
     [],
   );
+  return (found ?? []).filter((t: any) => !isSamplePraise(t));
 }
 
 export async function getFeaturedTestimonials(limit = 3, fetcher = sanityFetch) {
-  return fetcher(
-    `*[_type == "testimonial" && archived != true && featured == true] | order(displayOrder asc)[0...$limit] ${TESTIMONIAL_CARD}`,
-    { limit },
+  const found = await fetcher(
+    `*[_type == "testimonial" && archived != true && featured == true] | order(displayOrder asc) ${TESTIMONIAL_CARD}`,
+    {},
     [],
   );
+  return (found ?? []).filter((t: any) => !isSamplePraise(t)).slice(0, limit);
 }
 
 // ---- Get Started + For You + Resources page singletons --------------------
@@ -1369,4 +1425,19 @@ export async function getResourcesPage(fetcher = sanityFetch) {
     {},
     null,
   );
+}
+
+// ---- Is anything on this page still a sample? -----------------------------
+
+/** For the sentence at the top of Faculty, Pricing and Events (SingletonPage.astro). */
+export async function pageHasSamples(pageType: string, fetcher = sanityFetch): Promise<boolean> {
+  const any = (list: any[]) => list.some((x) => x.sample === true);
+  if (pageType === 'facultyPage') return any(await getFeaturedFaculty(100, fetcher));
+  if (pageType === 'pricingPage') return any(await getPricingTiers(fetcher));
+  if (pageType === 'eventsPage') {
+    const [recurring, upcoming] = await Promise.all([getRecurringEvents(), getUpcomingEvents()]);
+    // With no events in the content, the page shows its built-in three, which are the seed's.
+    return recurring.length === 0 || any(recurring) || any(upcoming);
+  }
+  return false;
 }

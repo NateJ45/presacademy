@@ -7,6 +7,8 @@
 // directory's teaching-area filter can show/hide it.
 
 import SanityImage from '@/components/SanityImage.astro';
+import SampleTag from '@/components/SampleTag.astro';
+import { initialsOf } from '@/lib/sample-content';
 
 interface Props {
   person: any;
@@ -32,7 +34,15 @@ const areaSlugs = (person.teachingAreas ?? [])
     href={`/faculty/${person.slug}/`}
     class="card-lift group grid grid-cols-[96px_1fr] gap-4 no-underline"
   >
-    <div class="img-zoom image-well aspect-[4/5] overflow-hidden">
+    <div class="img-zoom image-well relative aspect-[4/5] self-start overflow-hidden">
+      {!person.photo?.asset && (
+        <span
+          class="absolute inset-0 flex items-center justify-center font-display text-h4 text-foreground/60"
+          aria-hidden="true"
+        >
+          {initialsOf(person.name)}
+        </span>
+      )}
       {person.photo?.asset && (
         <SanityImage
           source={person.photo}
@@ -46,6 +56,7 @@ const areaSlugs = (person.teachingAreas ?? [])
     <div>
       <h3 class="font-display text-h5 text-foreground transition-colors group-hover:text-link">
         {name}
+        <SampleTag sample={person.sample} />
       </h3>
       {degLine && <p class="mt-1 text-xs text-gold-ink">{degLine}</p>}
       {person.title && <p class="mt-1 text-sm text-foreground/70">{person.title}</p>}

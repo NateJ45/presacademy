@@ -24,6 +24,8 @@
 //   4. The FAQPage JSON-LD is NOT emitted here. It stays in faq.astro's
 //      frontmatter with the rest of the page's structured data, built from the
 //      same list this block renders.
+import SampleTag from '@/components/SampleTag.astro';
+import { isSampleAnswer } from '@/lib/sample-content';
 import PortableTextStatic from '@/components/PortableTextStatic.astro';
 import { getGroupedFaqItems } from '@/lib/queries';
 import { FALLBACK_FAQS, DEFAULT_CATEGORY_ORDER, groupFaqs } from '@/lib/faq-fallback';
@@ -89,6 +91,7 @@ const topicId = (c: string) =>
               <details class="group py-m">
                 <summary class="-my-2 flex min-h-[44px] cursor-pointer list-none items-center justify-between gap-m py-2 text-lg text-foreground">
                   {f.question}
+                  <SampleTag sample={isSampleAnswer(f.answer)} />
                   <span
                     class="shrink-0 text-link transition-transform group-open:rotate-45"
                     aria-hidden="true"

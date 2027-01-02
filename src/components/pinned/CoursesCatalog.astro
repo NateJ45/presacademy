@@ -79,7 +79,7 @@ const topicOptions = (areas ?? [])
 const teacherOptions = (faculty ?? [])
   .map((f: any) => ({
     slug: f.slug,
-    label: `${f.honorific ? f.honorific + ' ' : ''}${f.name}`,
+    label: `${f.honorific ? f.honorific + ' ' : ''}${f.name}${f.sample ? ' (sample)' : ''}`,
     count: courses.filter((c: any) => (c.instructors ?? []).some((i: any) => i.slug === f.slug))
       .length,
   }))

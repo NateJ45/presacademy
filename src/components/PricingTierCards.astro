@@ -17,6 +17,7 @@ const {
   ctaUrl = '/get-started/',
   headingTag = 'h3',
 } = Astro.props as Props;
+import SampleTag from '@/components/SampleTag.astro';
 // Astro renders a capitalized identifier holding a tag-name string as that HTML tag.
 const Heading = headingTag as any;
 
@@ -43,6 +44,7 @@ function priceLabel(t: any): string {
           <Heading class="font-display text-h4 text-foreground">{t.name}</Heading>
           <p class="mt-2 font-display text-h2 text-chapel-ink">
             {priceLabel(t)}
+            <SampleTag sample={t.sample} class="ml-1" />
             {/* muted-foreground, NOT foreground/60: the 60% composite on the near-white
     page measures ~4.4:1 at 14px — an axe color-contrast fail caught by
     tests/a11y.spec.ts (2026-08-25). */}

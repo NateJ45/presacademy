@@ -33,6 +33,7 @@
    Presentation tool shows draft courses in the fan. Undefined at build time,
    where each query falls through to its own published default.
    ========================================================================== */
+import SampleTag from '@/components/SampleTag.astro';
 import CourseCover from '@/components/CourseCover.astro';
 import { getStartHereCourses, getFeaturedCourses } from '@/lib/queries';
 import { splitTermTitle, heroCourses } from '@/lib/term-issue';
@@ -136,7 +137,8 @@ const pillGhost =
       </div>
       {nextTerm?.startDate && (
         <p class="mono-detail mt-l text-foreground/80">
-          {nextCohortLabel} {fmtDate(nextTerm.startDate)} &middot; {cityLine}
+          {nextCohortLabel} {fmtDate(nextTerm.startDate)}
+          <SampleTag sample={nextTerm.sample} /> &middot; {cityLine}
         </p>
       )}
     </div>

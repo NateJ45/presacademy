@@ -25,6 +25,9 @@ import SanityImage from '@/components/SanityImage.astro';
 import PortableText from '@/components/PortableText';
 import FinalCta from '@/components/FinalCta.astro';
 import IntroAudio from '@/components/IntroAudio';
+import SampleTag from '@/components/SampleTag.astro';
+import SampleNote from '@/components/SampleNote.astro';
+import { initialsOf } from '@/lib/sample-content';
 import { introAudioFor } from '@/lib/intro-audio';
 import { cohortStatus } from '@/lib/course-filter';
 
@@ -56,7 +59,12 @@ if (!person) {
 
 const name = `${person.honorific ? person.honorific + ' ' : ''}${person.name ?? ''}`;
 const title = firstText(person.seoTitle) ?? `${firstText(name.trim()) ?? 'Faculty'} · ${site.name}`;
-const description = person.seoDescription ?? `${person.title ?? 'Faculty'} at ${site.name}.`;
+// A sample profile (src/lib/sample-content.ts) stays out of search engines and names nobody in the
+// page's structured data or description.
+const sample = person.sample === true;
+const description = sample
+  ? `A sample faculty profile at ${site.name}.`
+  : (person.seoDescription ?? `${person.title ?? 'Faculty'} at ${site.name}.`);
 
 function degLabel(d: any): string {
   return `${d.degree}${d.field ? ` ${d.field}` : ''}${d.institution ? `, ${d.institution}` : ''}`;
@@ -67,23 +75,33 @@ const reading = typeof person.currentlyReading === 'string' ? person.currentlyRe
 // Null unless there is BOTH a file and a transcript (src/lib/intro-audio.ts).
 const audio = introAudioFor(person);
 
-const schemas = [
-  breadcrumbSchema([
-    { name: 'Home', url: site.url },
-    { name: 'Faculty', url: `${site.url}/faculty/` },
-    { name: name, url: `${site.url}/faculty/${slug}/` },
-  ]),
-  JSON.stringify({
-    '@context': 'https://schema.org',
-    '@type': 'Person',
-    name,
-    jobTitle: person.title ?? undefined,
-    worksFor: { '@type': 'Organization', name: site.name, url: site.url },
-  }),
-];
+const schemas = (
+  sample
+    ? []
+    : [
+        breadcrumbSchema([
+          { name: 'Home', url: site.url },
+          { name: 'Faculty', url: `${site.url}/faculty/` },
+          { name: name, url: `${site.url}/faculty/${slug}/` },
+        ]),
+        JSON.stringify({
+          '@context': 'https://schema.org',
+          '@type': 'Person',
+          name,
+          jobTitle: person.title ?? undefined,
+          worksFor: { '@type': 'Organization', name: site.name, url: site.url },
+        }),
+      ]
+) as string[];
 ---
 
-<BaseLayout {title} {description} {schemas} {siteSettings}>
+<BaseLayout {title} {description} {schemas} {siteSettings} noindex={sample}>
+  {sample && (
+    <div class="pt-l">
+      <SampleNote />
+    </div>
+  )}
+
   <section class="bg-background">
     <div class="mx-auto max-w-content px-m pt-section-lg pb-section-lg">
       <p class="mb-l text-xs tracking-[0.12em] text-foreground/70 uppercase">
@@ -98,7 +116,15 @@ const schemas = [
         {/* Left rail: portrait + credentials */}
         <aside>
           <div class="h-0.5 w-full bg-gold"></div>
-          <div class="image-well mx-auto aspect-[4/5] w-full max-w-[240px] overflow-hidden lg:max-w-none">
+          <div class="image-well relative mx-auto aspect-[4/5] w-full max-w-[240px] overflow-hidden lg:max-w-none">
+            {!person.photo?.asset && (
+              <span
+                class="absolute inset-0 flex items-center justify-center font-display text-h2 text-foreground/60"
+                aria-hidden="true"
+              >
+                {initialsOf(person.name)}
+              </span>
+            )}
             {person.photo?.asset && (
               <SanityImage
                 source={person.photo}
@@ -157,7 +183,10 @@ const schemas = [
         <div>
           <div data-reveal>
             <p class="eyebrow text-xs tracking-eyebrow text-gold-ink uppercase">Faculty</p>
-            <h1 class="mt-2 issue-h2 issue-h2--xl text-foreground">{name}</h1>
+            <h1 class="mt-2 issue-h2 issue-h2--xl text-foreground">
+              {name}
+              <SampleTag sample={sample} />
+            </h1>
             {person.title && <p class="mt-2 text-lg text-foreground/75">{person.title}</p>}
             {degreeLine && <p class="mt-1 text-sm text-gold-ink">{degreeLine}</p>}
           </div>
@@ -206,6 +235,7 @@ const schemas = [
                   ]
                     .filter(Boolean)
                     .join(' · ');
+                  const factsSample = Boolean(c.samplePrice || c.nextOffering?.sample);
                   return (
                     <li class="list-none">
                       <a
@@ -220,7 +250,10 @@ const schemas = [
                         <p class="mt-1 font-display text-h5 text-foreground transition-colors group-hover:text-link">
                           {c.title}
                         </p>
-                        <p class="mt-2 text-sm text-foreground/80">{facts}</p>
+                        <p class="mt-2 text-sm text-foreground/80">
+                          {facts}
+                          <SampleTag sample={factsSample} />
+                        </p>
                       </a>
                     </li>
                   );

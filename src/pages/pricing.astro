@@ -23,12 +23,17 @@
 import BaseLayout from '@/layouts/BaseLayout.astro';
 import { firstText } from '@/lib/page-title';
 import SingletonPage from '@/components/SingletonPage.astro';
-import { getPricingPage, getSiteSettings } from '@/lib/queries';
+import { getPricingPage, getPricingTiers, getSiteSettings } from '@/lib/queries';
+import { allSample } from '@/lib/sample-content';
 import { breadcrumbSchema } from '@/lib/schemas';
 import { site } from '@/data/site';
 import { resolveSiteSettings } from '@/lib/siteSettings';
 
-const [page, siteSettings] = await Promise.all([getPricingPage(), getSiteSettings()]);
+const [page, siteSettings, tiers] = await Promise.all([
+  getPricingPage(),
+  getSiteSettings(),
+  getPricingTiers(),
+]);
 const settings = resolveSiteSettings(siteSettings);
 
 const title = firstText(page?.seoTitle) ?? `Pricing & Scholarships · ${site.name}`;
@@ -50,6 +55,7 @@ const schemas = [
   {schemas}
   {siteSettings}
   hideFromSearch={page?.hideFromSearch === true}
+  noindex={allSample(tiers)}
 >
   <SingletonPage
     pageType="pricingPage"

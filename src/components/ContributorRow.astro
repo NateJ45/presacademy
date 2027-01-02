@@ -19,6 +19,7 @@
 
 import SanityImage from '@/components/SanityImage.astro';
 import IntroAudio from '@/components/IntroAudio';
+import SampleTag from '@/components/SampleTag.astro';
 import { introAudioFor } from '@/lib/intro-audio';
 
 interface Props {
@@ -85,6 +86,7 @@ const initials = String(person.name ?? '')
       >
         {name}
       </a>
+      <SampleTag sample={person.sample} />
     </h3>
     {subLine && <p class="text-sm text-foreground/75">{subLine}</p>}
     {issueLabels.length > 0 && (

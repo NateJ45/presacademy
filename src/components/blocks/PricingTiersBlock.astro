@@ -34,6 +34,8 @@
 // emits `relative isolate ... py-section-lg` and the Pricing band is
 // `bg-background` with `pb-section-md` and no top padding. Close is not parity.
 import PricingTierCards from '@/components/PricingTierCards.astro';
+import SampleTag from '@/components/SampleTag.astro';
+import { SEED_FREE_EVENING } from '@/lib/sample-content';
 import { getPricingTiers } from '@/lib/queries';
 import { pillClasses, type PillVariant } from '@/lib/pill-variant';
 
@@ -77,6 +79,8 @@ const r = {
 };
 const money = (t: any): string =>
   t?.amount != null ? `$${Number(t.amount).toLocaleString('en-US')}` : 'Free';
+// The free evening is the seed's offer: labelled while its line and the prices beside it are.
+const couponSample = r.couponHeading === SEED_FREE_EVENING && tiers.some((t: any) => t.sample);
 // h3 unless the editor says this section IS the page body. Anything other than
 // the two known values falls back to the original behavior.
 const headingTag = block?.headingLevel === 'h2' ? 'h2' : 'h3';
@@ -111,6 +115,7 @@ const hasHeader = Boolean(block?.eyebrow || block?.heading || block?.intro);
                 <span class="leader-row__price">
                   {money(t)}
                   {t.unit && <span class="sr-only"> {t.unit}</span>}
+                  <SampleTag sample={t.sample} class="ml-1" />
                 </span>
               </li>
             ))}
@@ -124,7 +129,10 @@ const hasHeader = Boolean(block?.eyebrow || block?.heading || block?.intro);
         </div>
         <div class="flex min-w-0 flex-col gap-6">
           <div class="coupon">
-            <p class="mono-detail coupon__kicker">{r.couponKicker}</p>
+            <p class="mono-detail coupon__kicker">
+              {r.couponKicker}
+              <SampleTag sample={couponSample} />
+            </p>
             <h3 class="font-display text-3xl leading-tight text-foreground">{r.couponHeading}</h3>
             <p class="text-[0.9375rem] text-foreground/80">{r.couponBody}</p>
             <a
@@ -207,6 +215,7 @@ const hasHeader = Boolean(block?.eyebrow || block?.heading || block?.intro);
                       {t.unit && (
                         <span class="ml-1 font-body text-sm text-muted-foreground">{t.unit}</span>
                       )}
+                      <SampleTag sample={t.sample} class="ml-1" />
                     </span>
                     {details.length > 0 && (
                       <p class="w-full basis-full text-sm text-foreground/80">
@@ -228,7 +237,10 @@ const hasHeader = Boolean(block?.eyebrow || block?.heading || block?.intro);
             </a>
           </div>
           <div class="coupon min-w-0">
-            <p class="mono-detail coupon__kicker">{r.couponKicker}</p>
+            <p class="mono-detail coupon__kicker">
+              {r.couponKicker}
+              <SampleTag sample={couponSample} />
+            </p>
             <h3 class="font-display text-3xl leading-tight text-foreground">{r.couponHeading}</h3>
             <p class="text-[0.9375rem] text-foreground/80">{r.couponBody}</p>
             <a

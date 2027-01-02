@@ -33,6 +33,7 @@ import FacultyRoster from '@/components/pinned/FacultyRoster.astro';
 import { getFacultyPage, getFaculty, getTeachingAreas, getSiteSettings } from '@/lib/queries';
 import { breadcrumbSchema } from '@/lib/schemas';
 import { site } from '@/data/site';
+import { allSample } from '@/lib/sample-content';
 import { resolveSiteSettings } from '@/lib/siteSettings';
 
 const [page, faculty, areas, siteSettings] = await Promise.all([
@@ -62,6 +63,7 @@ const schemas = [
   {schemas}
   {siteSettings}
   hideFromSearch={page?.hideFromSearch === true}
+  noindex={allSample(faculty)}
 >
   <SingletonPage
     pageType="facultyPage"

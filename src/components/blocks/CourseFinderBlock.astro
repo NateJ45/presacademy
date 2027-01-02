@@ -57,7 +57,8 @@ function who(c: any): string {
   const when = next
     ? [next.term?.title, next.status === 'waitlist' ? 'waitlist' : null].filter(Boolean).join(' · ')
     : ''; // no cohort: the card says "Not on the timetable yet" (scheduled: false)
-  return [teacher, when].filter(Boolean).join(' · ');
+  const sample = i?.sample || c?.nextOffering?.sample ? 'Sample' : '';
+  return [teacher, when, sample].filter(Boolean).join(' · ');
 }
 
 // The call to action: when it opens the interest form, it opens it filled in
@@ -108,7 +109,9 @@ const questions: FinderQuestion[] = rawQuestions
 
 const plans = (tiers ?? []).map((t: any) => ({
   name: t.name ?? '',
-  price: t.amount != null ? `$${Number(t.amount).toLocaleString('en-US')}` : 'Free',
+  price:
+    (t.amount != null ? `$${Number(t.amount).toLocaleString('en-US')}` : 'Free') +
+    (t.sample ? ' (sample)' : ''),
   note: (t.summary ?? '').trim().replace(/\.$/, ''),
 }));
 const featuredPlan = (tiers ?? []).findIndex((t: any) => t?.featured);

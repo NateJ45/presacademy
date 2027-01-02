@@ -147,14 +147,17 @@ for (const m of css.matchAll(/--color-cover-([\w-]+)\s*:\s*(#[0-9a-fA-F]{3,8})\s
   coverTokens[m[1]] = m[2];
 }
 let coverLib = null;
+// A made-up teacher or term never goes on a share picture (src/lib/sample-content.ts).
+let sampleLib = null;
 try {
   coverLib = await import(pathToFileURL(resolve(root, 'src/lib/cover.ts')).href);
+  sampleLib = await import(pathToFileURL(resolve(root, 'src/lib/sample-content.ts')).href);
 } catch (e) {
   console.warn(`  (course covers skipped: cannot load src/lib/cover.ts here: ${e?.message ?? e})`);
 }
 
 async function renderCourse(d) {
-  if (!coverLib) return;
+  if (!coverLib || !sampleLib) return;
   // Odd content must never stop the build (PORTS.md card 245): a cover that cannot be worked out
   // skips this one card, like any other card that cannot be drawn.
   let cover;
@@ -171,7 +174,8 @@ async function renderCourse(d) {
     console.warn(`  (skipped course-${d.slug}.png: no --color-cover-${color} tokens)`);
     return;
   }
-  const teacher = d.instructors?.[0];
+  const teacher = d.instructors?.find((i) => !sampleLib.isSampleTeacher(i));
+  const term = d.nextTerm && !sampleLib.isSampleTerm(d.nextTerm) ? d.nextTerm.title : '';
   const area = d.teachingAreas?.[0]?.title ?? '';
   const code = (d.courseCode ?? '').trim();
   const name = `course-${d.slug}`;
@@ -180,7 +184,7 @@ async function renderCourse(d) {
       outPath: resolve(outDir, `${name}.png`),
       wordmark: WORDMARK,
       title: String(d.title).slice(0, 200),
-      catalog: [code, area, d.nextTerm].filter(Boolean).join(' · '),
+      catalog: [code, area, term].filter(Boolean).join(' · '),
       question: (d.centralQuestion ?? '').trim(),
       cover: {
         bg,
@@ -214,9 +218,12 @@ const COLLECTIONS = [
     query: `*[_type == "course" && archived != true && defined(slug.current)]{
       "slug": slug.current, title, courseCode, coverColor, coverOrnament, centralQuestion,
       "teachingAreas": teachingAreas[]->{ title, "slug": slug.current },
-      "instructors": instructors[]->{ name, honorific },
+      "instructors": instructors[]->{
+        _id, name, honorific, "bio": pt::text(bio), humanLine, yearsTeaching,
+        degrees, publications, affiliations
+      },
       "nextTerm": (offerings[defined(term->startDate) && term->startDate >= $today]
-        | order(term->startDate asc))[0].term->title
+        | order(term->startDate asc))[0].term->{ title, startDate, endDate, registrationDeadline }
     }`,
     params: { today: new Date().toISOString().slice(0, 10) },
     render: renderCourse,

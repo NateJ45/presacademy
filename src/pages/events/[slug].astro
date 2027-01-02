@@ -12,6 +12,8 @@ import { site } from '@/data/site';
 import { resolveSiteSettings } from '@/lib/siteSettings';
 import SanityImage from '@/components/SanityImage.astro';
 import PortableText from '@/components/PortableText';
+import SampleTag from '@/components/SampleTag.astro';
+import SampleNote from '@/components/SampleNote.astro';
 import FinalCta from '@/components/FinalCta.astro';
 
 import { buildableAddress } from '@/lib/web-address';
@@ -63,6 +65,8 @@ function whenLabel(ev: any): string {
   return '';
 }
 
+const sample = event.sample === true;
+
 const schemas = [
   breadcrumbSchema([
     { name: 'Home', url: site.url },
@@ -107,7 +111,12 @@ const pillPrimary =
   'press-tactile inline-flex items-center justify-center min-h-[44px] px-l py-s rounded-full text-xs font-semibold uppercase tracking-[0.18em] bg-primary text-primary-foreground hover:bg-primary-dark transition-colors';
 ---
 
-<BaseLayout {title} {description} {schemas} {siteSettings}>
+<BaseLayout {title} {description} {schemas} {siteSettings} noindex={sample}>
+  {sample && (
+    <div class="pt-l">
+      <SampleNote />
+    </div>
+  )}
   <article>
     <header class="bg-background">
       <div class="mx-auto max-w-3xl px-m pt-section-lg pb-l">
@@ -119,7 +128,10 @@ const pillPrimary =
           {event.category && <span>{event.category}</span>}
         </p>
         <h1 class="issue-h2 issue-h2--xl text-foreground">{event.title}</h1>
-        <p class="mt-m text-lg text-foreground/80">{whenLabel(event)}</p>
+        <p class="mt-m text-lg text-foreground/80">
+          {whenLabel(event)}
+          <SampleTag sample={sample} />
+        </p>
         {event.location && <p class="mt-xs text-foreground/70">{event.location}</p>}
         {event.summary && (
           <p class="mt-m text-xl leading-relaxed text-foreground/85">{event.summary}</p>

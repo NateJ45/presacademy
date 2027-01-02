@@ -3,6 +3,7 @@
 // faculty) into any page. Fetches at build time based on the chosen source.
 // Cards are light surfaces; section heading inherits the tone color.
 import { getFeaturedCourses, getUpcomingEvents, getFaculty, getTestimonials } from '@/lib/queries';
+import SampleTag from '@/components/SampleTag.astro';
 // Wave 3 (2026-08-28): the three-across grid became an editor choice of two or
 // three. Three is the default and emits the exact string that was inline here,
 // so every published list is unchanged. The choice is layout only: it does not
@@ -24,6 +25,7 @@ type Item = {
   meta?: string;
   summary?: string;
   href?: string | null;
+  sample?: boolean;
   isQuote?: boolean;
 };
 let items: Item[] = [];
@@ -33,6 +35,7 @@ if (source === 'featuredCourses') {
   items = c.slice(0, count).map((x: any) => ({
     title: x.title,
     meta: x.instructors?.[0]?.name,
+    sample: x.instructors?.[0]?.sample,
     summary: x.summary,
     href: x.slug ? `/courses/${x.slug}/` : null,
   }));
@@ -41,6 +44,7 @@ if (source === 'featuredCourses') {
   items = e.slice(0, count).map((x: any) => ({
     title: x.title,
     meta: x.scheduleLabel || (x.start ? fmt(x.start) : ''),
+    sample: x.sample,
     summary: x.summary,
     href: x.slug?.current ? `/events/${x.slug.current}/` : null,
   }));
@@ -49,6 +53,7 @@ if (source === 'featuredCourses') {
   items = f.slice(0, count).map((x: any) => ({
     title: `${x.honorific ? x.honorific + ' ' : ''}${x.name}`,
     meta: x.title,
+    sample: x.sample,
     summary: x.topDegree ? `${x.topDegree.degree}, ${x.topDegree.institution}` : '',
     href: x.slug ? `/faculty/${x.slug}/` : null,
   }));
@@ -86,7 +91,10 @@ if (source === 'featuredCourses') {
           </Fragment>
         ) : (
           <Fragment>
-            <h3 class="font-display text-h4 text-foreground">{it.title}</h3>
+            <h3 class="font-display text-h4 text-foreground">
+              {it.title}
+              <SampleTag sample={it.sample} />
+            </h3>
             {it.meta && <p class="mt-xs text-sm text-foreground/70">{it.meta}</p>}
             {it.summary && <p class="mt-s leading-relaxed text-foreground/80">{it.summary}</p>}
           </Fragment>
