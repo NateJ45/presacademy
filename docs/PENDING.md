@@ -10,6 +10,16 @@ that section when it gets long.
 
 ## Open — needs a human (Nathan)
 
+- **Sample content waits for the school's own words** (2027-01-02). Teachers, prices, term
+  dates, meeting times and the three recurring events still hold the June seed, so the site
+  labels them "Sample", keeps the five profiles, Faculty and Pricing out of search engines,
+  and hides the three seeded quotes (`src/lib/sample-content.ts`). The Studio's Home lists
+  what is left under "Still a sample". To send: each teacher's name, biography, short line,
+  years, degrees, writing and affiliations, and a portrait; the prices and what each includes;
+  the term dates and meeting times; when each event meets; and any real quote with permission.
+  Also to confirm, because the site still states them without a label: the free trial evening
+  and "Visit a class, free" (menu bar, FAQ and course pages), and the course list itself.
+
 - **The `e2e` job is pinned to ubuntu-24.04 (2026-10-30).** `ubuntu-latest` moved to 26.04, where Playwright's WebKit will not launch, so every `[webkit-iphone]` test failed. `ci.yml` now says `runs-on: ubuntu-24.04` on that job only. Unpin it once a Playwright release supports 26.04 (try it on a branch first). Starter PORTS.md card and vault gotcha `playwright-webkit-ubuntu-26-04`.
 
 - **Run the nav migration for the masthead** (2026-10-13, the chrome redesign PR).

@@ -477,6 +477,12 @@ export const peopleGuides: Guide[] = [
         kind: 'p',
         text: 'Open `Faculty` and click `Change the order` over the list. Drag a person by the handle.',
       },
+      {
+        kind: 'callout',
+        tone: 'tip',
+        title: 'Some people and prices say “Sample”.',
+        text: 'The website marks anything still holding the words it was first filled with: teachers, prices, term dates and events. `Still a sample` on the Studio’s home lists them. Type the real words, press `Publish`, and the mark goes by itself.',
+      },
       { kind: 'seealso', items: ['faculty-introduction', 'teaching-areas', 'photos'] },
     ],
   },
@@ -545,6 +551,10 @@ export const peopleGuides: Guide[] = [
         tone: 'tip',
         title: 'Name a real role and a real town.',
         text: 'A ruling elder in a town nearby says more than "a happy student". Ask before you quote someone.',
+      },
+      {
+        kind: 'p',
+        text: 'The three quotes the site was first filled with are not shown to visitors, because nobody said them. The section appears once there is a real one.',
       },
       {
         kind: 'p',

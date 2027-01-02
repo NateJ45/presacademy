@@ -26,7 +26,9 @@
 //   href     where a flip cover links (defaults to the course page)
 //   headingLevel  the title's heading level on a flip cover (default 3)
 
+import SampleTag from '@/components/SampleTag.astro';
 import { coverStyle, resolveCover } from '@/lib/cover';
+import { courseHasSample } from '@/lib/sample-content';
 import { cohortStatus } from '@/lib/course-filter';
 
 interface Props {
@@ -47,6 +49,8 @@ const {
 } = Astro.props as Props;
 
 const { color, ornament } = resolveCover(course);
+// A teacher, price or date on this cover is still the seed's.
+const sample = courseHasSample(course);
 
 const area: string = course?.teachingAreas?.[0]?.title ?? '';
 const code: string = (course?.courseCode ?? '').trim();
@@ -70,6 +74,7 @@ const facts: string[] = next
       price,
     ].filter(Boolean)
   : ['New dates coming', course?.level, price].filter(Boolean);
+if (sample) facts.push('Sample');
 
 const question: string = (course?.centralQuestion ?? '').trim();
 const weekOne: string = (course?.weekOne?.title ?? '').trim();
@@ -95,6 +100,7 @@ const link = href ?? (course?.slug ? `/courses/${course.slug}/` : '#');
           <span class="cover__orn" data-ornament={ornament} aria-hidden="true" />
           <div>
             {tag && <span class="cover__tag">{tag}</span>}
+            <SampleTag sample={sample} />
             <Heading class="cover__title">{course?.title}</Heading>
             {teacher && <span class="cover__teacher">{teacher}</span>}
           </div>
@@ -143,6 +149,7 @@ const link = href ?? (course?.slug ? `/courses/${course.slug}/` : '#');
           <span class="cover__orn" data-ornament={ornament} />
           <div>
             {tag && <span class="cover__tag">{tag}</span>}
+            <SampleTag sample={sample} />
             <span class="cover__title">{course?.title}</span>
             {teacher && <span class="cover__teacher">{teacher}</span>}
           </div>

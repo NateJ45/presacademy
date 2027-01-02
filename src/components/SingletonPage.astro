@@ -25,6 +25,8 @@
    body converts to editor-owned sections, so there is no way for an editor to
    delete a page's h1, and the fields editors already know do not move.
    ========================================================================= */
+import SampleNote from '@/components/SampleNote.astro';
+import { pageHasSamples } from '@/lib/queries';
 import PageHeader from '@/components/PageHeader.astro';
 import PhotoHeroAcademy from '@/components/PhotoHeroAcademy.astro';
 import SectionRenderer from '@/components/SectionRenderer.astro';
@@ -253,6 +255,10 @@ const heroTrustLine =
     ? (page?.[hero.trustLineField] ?? heroFallbacks.trustLine)
     : undefined;
 
+// Faculty, Pricing and Events say so at the top while anything on them is a
+// sample (src/lib/sample-content.ts).
+const showSampleNote = await pageHasSamples(pageType, fetcher);
+
 const sections = sectionsFor(pageType, page?.flexibleSections);
 const showFinalCta = !NO_FINAL_CTA.has(pageType);
 
@@ -296,6 +302,8 @@ const sectionsEditDoc = sectionsAreFromDoc ? editDoc : undefined;
     emphasis={hero.emphasis}
   />
 ) : null}
+
+{showSampleNote && <SampleNote />}
 
 <SectionRenderer
   sections={sections}

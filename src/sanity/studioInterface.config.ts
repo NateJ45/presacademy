@@ -28,6 +28,7 @@ import type { StudioInterfaceConfig } from '../lib/studio-interface';
 import { largeArtFrom } from '../lib/studio-large-art';
 import { ComingUpCard, TermCard } from './components/AcademyHome';
 import { AcademyMasthead } from './components/AcademyMasthead';
+import { SampleCard } from './components/SampleCard';
 
 const SEO = ['seoTitle', 'seoDescription', 'seoImage', 'hideFromSearch'];
 
@@ -125,7 +126,11 @@ export const studioInterfaceConfig: StudioInterfaceConfig = {
     greeting: 'plain',
     // The first column is the term card; studioInterface.css lets it span the page and puts
     // the other two side by side under it.
-    cards: [[TermCard], ['needs', 'week'], ['website', ComingUpCard, 'recent', 'visitors']],
+    cards: [
+      [TermCard],
+      ['needs', 'week'],
+      ['website', SampleCard, ComingUpCard, 'recent', 'visitors'],
+    ],
     actions: [
       {
         title: 'Mark a course full',

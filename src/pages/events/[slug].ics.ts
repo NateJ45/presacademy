@@ -19,7 +19,10 @@ export const prerender = true;
 export const getStaticPaths: GetStaticPaths = async () => {
   const events: any[] = (await getRecurringEvents().catch(() => [])) ?? [];
   return events
-    .filter((ev) => buildableAddress(ev?.slug?.current) && parseMonthlyRule(ev.scheduleLabel))
+    .filter(
+      (ev) =>
+        !ev.sample && buildableAddress(ev?.slug?.current) && parseMonthlyRule(ev.scheduleLabel),
+    )
     .map((ev) => ({ params: { slug: ev.slug.current }, props: { ev } }));
 };
 

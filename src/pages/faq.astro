@@ -21,6 +21,7 @@
 // the pages that use it, or every text-hero page inherits the style tag (see
 // the note in SingletonPage.astro).
 
+import { isSampleAnswer } from '@/lib/sample-content';
 import BaseLayout from '@/layouts/BaseLayout.astro';
 import { firstText } from '@/lib/page-title';
 import { getFaqPage, getSiteSettings } from '@/lib/queries';
@@ -65,11 +66,14 @@ function answerText(a: any): string {
 const faqSchema = JSON.stringify({
   '@context': 'https://schema.org',
   '@type': 'FAQPage',
-  mainEntity: faqs.map((f) => ({
-    '@type': 'Question',
-    name: f.question,
-    acceptedAnswer: { '@type': 'Answer', text: answerText(f.answer) },
-  })),
+  // An answer still quoting the made-up prices is not offered to search engines as fact.
+  mainEntity: faqs
+    .filter((f) => !isSampleAnswer(f.answer))
+    .map((f) => ({
+      '@type': 'Question',
+      name: f.question,
+      acceptedAnswer: { '@type': 'Answer', text: answerText(f.answer) },
+    })),
 });
 
 const schemas = [

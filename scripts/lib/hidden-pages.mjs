@@ -58,33 +58,34 @@ const TYPES = [...Object.keys(SINGLETON_PATHS), 'page'];
 const QUERY = `*[_type in $types && hideFromSearch == true && !(_id in path("drafts.**"))]{ _type, "slug": slug.current }`;
 
 /**
- * The site-relative paths of every published page whose "Hide this page from
- * search engines" switch is on. Always resolves; never throws.
+ * One read of published content for the sitemap. Returns null when there is no
+ * project or the read fails; never throws.
  *
- * @returns {Promise<string[]>} e.g. ['/pricing', '/thank-you']
+ * @param {string} query GROQ
+ * @param {string} what named in the warning
+ * @param {Record<string, unknown>} [params]
  */
-export async function fetchHiddenPagePaths() {
+export async function queryPublished(query, what, params = {}) {
   const env = loadEnv();
   const projectId = env.PUBLIC_SANITY_PROJECT_ID;
   const dataset = env.PUBLIC_SANITY_DATASET ?? 'production';
   const apiVersion = env.PUBLIC_SANITY_API_VERSION ?? '2026-05-01';
   // Anonymous reads of this dataset only surface the page singletons; the token
-  // is what makes custom `page` documents visible. Same story as src/lib/sanity.ts.
+  // is what makes other documents visible. Same story as src/lib/sanity.ts.
   const token = env.SANITY_API_READ_TOKEN || env.SANITY_API_WRITE_TOKEN;
 
-  if (!projectId || projectId === 'your-project-id') return [];
+  if (!projectId || projectId === 'your-project-id') return null;
 
   // The CDN host is only usable without a token (Sanity rejects token + CDN).
   const host = token ? 'api.sanity.io' : 'apicdn.sanity.io';
   // A build from a saved copy of the content reads a local server (PORTS.md cards 138 and 245).
-  const snapshot = (env.SANITY_SNAPSHOT_URL ?? process.env.SANITY_SNAPSHOT_URL ?? '')
-    .trim()
-    .replace(/\/+$/, '');
+  const snapshot = (env.SANITY_SNAPSHOT_URL ?? '').trim().replace(/\/+$/, '');
+  const search = Object.entries(params)
+    .map(([key, value]) => `&$${key}=${encodeURIComponent(JSON.stringify(value))}`)
+    .join('');
   const url =
     (snapshot || `https://${projectId}.${host}`) +
-    `/v${apiVersion}/data/query/${dataset}` +
-    `?query=${encodeURIComponent(QUERY)}` +
-    `&$types=${encodeURIComponent(JSON.stringify(TYPES))}`;
+    `/v${apiVersion}/data/query/${dataset}?query=${encodeURIComponent(query)}${search}`;
 
   try {
     const res = await fetch(url, {
@@ -93,20 +94,31 @@ export async function fetchHiddenPagePaths() {
     });
     if (!res.ok) throw new Error(`HTTP ${res.status}`);
     const { result } = await res.json();
-    if (!Array.isArray(result)) return [];
-
-    const paths = [];
-    for (const doc of result) {
-      const path =
-        doc?._type === 'page' ? (doc.slug ? `/${doc.slug}` : null) : SINGLETON_PATHS[doc?._type];
-      if (path) paths.push(path);
-    }
-    return paths;
+    return result ?? null;
   } catch (err) {
     console.warn(
-      '[sitemap] could not read the hidden-page list from Sanity; nothing will be excluded.',
+      `[sitemap] could not read the ${what} list from Sanity; nothing will be excluded.`,
       err instanceof Error ? err.message : err,
     );
-    return [];
+    return null;
   }
+}
+
+/**
+ * The site-relative paths of every published page whose "Hide this page from
+ * search engines" switch is on. Always resolves; never throws.
+ *
+ * @returns {Promise<string[]>} e.g. ['/pricing', '/thank-you']
+ */
+export async function fetchHiddenPagePaths() {
+  const result = await queryPublished(QUERY, 'hidden-page', { types: TYPES });
+  if (!Array.isArray(result)) return [];
+
+  const paths = [];
+  for (const doc of result) {
+    const path =
+      doc?._type === 'page' ? (doc.slug ? `/${doc.slug}` : null) : SINGLETON_PATHS[doc?._type];
+    if (path) paths.push(path);
+  }
+  return paths;
 }

@@ -1,0 +1,45 @@
+---
+// Safe to edit by hand.
+// The small "Sample" label beside a made-up teacher, price, date or event (2027-01-02), so nobody
+// takes the June seed for the school's own details. The rule for what counts as a sample is
+// src/lib/sample-content.ts; pass its flag in and the tag draws nothing for real words, so no
+// caller writes the condition.
+//
+// Set like a proof mark: the catalog's mono face in a dashed box. It takes the colour of the text
+// around it, so it keeps that text's contrast on paper, on a course cover, on the chapel band and
+// in dark mode without a palette of its own.
+
+interface Props {
+  sample?: boolean | null;
+  class?: string;
+}
+const { sample, class: className = '' } = Astro.props;
+---
+
+{/* The space is a real one, so a tag that wraps to the next line starts at the edge. */}
+{sample === true && (
+  <>
+    {' '}
+    <span class:list={['sample-tag', className]} data-sample-tag>
+      Sample
+    </span>
+  </>
+)}
+
+<style>
+  .sample-tag {
+    display: inline-block;
+    padding: 0.05rem 0.4rem;
+    border: 1px dashed currentcolor;
+    border-radius: 2px;
+    font-family: var(--font-mono, 'IBM Plex Mono', monospace);
+    font-size: 0.8125rem;
+    font-style: normal;
+    font-weight: 500;
+    line-height: 1.4;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+    vertical-align: middle;
+    white-space: nowrap;
+  }
+</style>

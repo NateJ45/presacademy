@@ -23,6 +23,8 @@ import { resolveSiteSettings } from '@/lib/siteSettings';
 import SanityImage from '@/components/SanityImage.astro';
 import FinalCta from '@/components/FinalCta.astro';
 import CourseCover from '@/components/CourseCover.astro';
+import SampleTag from '@/components/SampleTag.astro';
+import { courseHasSample, initialsOf } from '@/lib/sample-content';
 import { cohortStatus } from '@/lib/course-filter';
 import { interestHref } from '@/lib/form-steps';
 
@@ -92,6 +94,15 @@ const ledger = [
   ['Course code', course.courseCode],
 ].filter(([, v]) => Boolean(v)) as [string, string][];
 
+// Which rows still hold the seed's made-up dates or price (src/lib/sample-content.ts).
+const sampleDates = no?.sample === true;
+const sampleRows: Record<string, boolean> = {
+  Begins: sampleDates,
+  Schedule: sampleDates,
+  'Apply by': sampleDates,
+  Tuition: course.samplePrice === true,
+};
+
 // The facts strip under the summary: the things a layperson weighs first that
 // the course records (time each week joined in Phase 2). Empty cells drop; no
 // strip when all are. Four cells sit two by two, so the time line has room.
@@ -140,7 +151,7 @@ const statusLine =
 const decisionLine = [statusLine, shortPrice].filter(Boolean).join(' · ');
 const actionBar = {
   // The phone bar adds the price after the status, like a booking bar.
-  text: decisionLine,
+  text: courseHasSample(course) ? `${decisionLine} · Sample` : decisionLine,
   label: coursesPage?.detailExpressLabel ?? 'Express interest',
   href: expressHref,
 };
@@ -209,6 +220,7 @@ const pillGhost =
                     {i.honorific ? `${i.honorific} ` : ''}
                     {i.name}
                   </a>
+                  <SampleTag sample={i.sample} />
                 </>
               ))}
             </p>
@@ -217,7 +229,10 @@ const pillGhost =
             class="mt-m flex flex-wrap items-baseline gap-x-4 gap-y-1 lg:hidden"
             data-course-decision
           >
-            <p class="mono-detail text-foreground/80">{decisionLine}</p>
+            <p class="mono-detail text-foreground/80">
+              {decisionLine}
+              <SampleTag sample={Boolean(course.samplePrice || sampleDates)} />
+            </p>
             <a
               href={expressHref}
               class="link-arrow hit-44 relative inline-flex items-center gap-1.5 text-sm font-semibold text-link underline underline-offset-4 hover:text-primary-dark"
@@ -271,7 +286,10 @@ const pillGhost =
             <div class="border border-t-0 border-border-soft bg-card">
               <div class="border-b border-border-soft px-5 py-4">
                 {status ? (
-                  <span class="font-display text-h5 text-foreground">{status}</span>
+                  <span class="font-display text-h5 text-foreground">
+                    {status}
+                    <SampleTag sample={sampleDates} />
+                  </span>
                 ) : (
                   <span class="text-xs tracking-eyebrow text-foreground/80 uppercase">
                     At a glance
@@ -283,7 +301,10 @@ const pillGhost =
                   {ledger.map(([label, value]) => (
                     <div class="flex items-center justify-between gap-4 border-b border-border-soft px-5 py-3 last:border-b-0">
                       <dt class="text-foreground/70">{label}</dt>
-                      <dd class="text-right font-medium text-foreground">{value}</dd>
+                      <dd class="text-right font-medium text-foreground">
+                        {value}
+                        <SampleTag sample={sampleRows[label]} />
+                      </dd>
                     </div>
                   ))}
                 </dl>
@@ -366,7 +387,15 @@ const pillGhost =
                     href={`/faculty/${i.slug}/`}
                     class="group grid grid-cols-[72px_1fr] items-center gap-4 border border-border-soft bg-card p-3 no-underline transition-colors hover:border-foreground"
                   >
-                    <div class="image-well aspect-square overflow-hidden">
+                    <div class="image-well relative aspect-square overflow-hidden">
+                      {!i.photo?.asset && (
+                        <span
+                          class="absolute inset-0 flex items-center justify-center font-display text-h5 text-foreground/60"
+                          aria-hidden="true"
+                        >
+                          {initialsOf(i.name)}
+                        </span>
+                      )}
                       {i.photo?.asset && (
                         <SanityImage
                           source={i.photo}
@@ -380,6 +409,7 @@ const pillGhost =
                       <p class="font-display text-h5 text-foreground transition-colors group-hover:text-link">
                         {i.honorific ? `${i.honorific} ` : ''}
                         {i.name}
+                        <SampleTag sample={i.sample} />
                       </p>
                       {i.degrees?.[0] && (
                         <p class="mt-0.5 text-xs text-gold-ink">

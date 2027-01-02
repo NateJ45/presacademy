@@ -8,6 +8,7 @@ import tailwindcss from '@tailwindcss/vite';
 import react from '@astrojs/react';
 import sanity from '@sanity/astro';
 import { fetchHiddenPagePaths } from './scripts/lib/hidden-pages.mjs';
+import { fetchSamplePagePaths } from './scripts/lib/sample-pages.mjs';
 import { fetchLiveDocs, fetchRedirectDocs } from './scripts/lib/redirects.mjs';
 import { readFile, writeFile } from 'node:fs/promises';
 import {
@@ -24,7 +25,8 @@ import { photoHeroCssOnDemand } from './src/lib/photo-hero-css.ts';
 // site-relative paths. Read once, here, because @astrojs/sitemap's filter is
 // synchronous. The lookup never throws: with no project, no token or no
 // network it returns [] and the sitemap is exactly what it always was.
-const hiddenPagePaths = await fetchHiddenPagePaths();
+// Pages made only of samples are left out too (src/lib/sample-content.ts).
+const hiddenPagePaths = [...(await fetchHiddenPagePaths()), ...(await fetchSamplePagePaths())];
 
 // Editor-managed redirects. Each published `redirect` document becomes one
 // entry in Astro's `redirects` map below, which the Cloudflare adapter emits as

@@ -17,6 +17,8 @@
 // the block renders nothing (the section simply does not appear). This keeps the
 // page clean rather than showing a skeleton or error state.
 
+import SampleTag from '@/components/SampleTag.astro';
+import { isSampleAnswer } from '@/lib/sample-content';
 import { getFaqItems } from '@/lib/queries';
 import PortableTextStatic from '@/components/PortableTextStatic.astro';
 
@@ -53,6 +55,7 @@ const items: any[] = await getFaqItems({ category: categoryFilter, limit }).catc
         <details class="group py-m">
           <summary class="-my-2 flex min-h-[44px] cursor-pointer list-none items-center justify-between gap-m py-2 text-lg">
             {f.question}
+            <SampleTag sample={isSampleAnswer(f.answer)} />
             <span
               class="shrink-0 text-gold transition-transform group-open:rotate-45"
               aria-hidden="true"

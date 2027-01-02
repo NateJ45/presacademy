@@ -17,6 +17,8 @@
 // courses to list (the credential-less CI build) the section renders nothing,
 // like the other catalog rails. Draft-aware through `fetcher` in the preview.
 import { getAllCourses, getNextTerm } from '@/lib/queries';
+import SampleTag from '@/components/SampleTag.astro';
+import { courseHasSample } from '@/lib/sample-content';
 import { contentsRow, type ContentsRow } from '@/lib/term-issue';
 
 interface Props {
@@ -34,7 +36,10 @@ const termId: string | null = nextTerm?._id ?? null;
 const scoped = (courses ?? []).filter(
   (c: any) => block?.scope !== 'nextTerm' || (termId && c?.nextOffering?.term?._id === termId),
 );
-const rows: ContentsRow[] = scoped.map((c: any) => contentsRow(c, termId));
+const rows = scoped.map((c: any) => ({
+  ...(contentsRow(c, termId) as ContentsRow),
+  sample: courseHasSample(c),
+}));
 
 const headingId = block?.headingId || 'contents';
 const heading: string = block?.heading || 'Contents';
@@ -68,7 +73,10 @@ const signature: string = block?.signature || 'The faculty';
               {row.title}
             </a>
             <span class="dot-leader" aria-hidden="true" />
-            <span class={`contents-list__meta contents-list__meta--${row.tone}`}>{row.meta}</span>
+            <span class={`contents-list__meta contents-list__meta--${row.tone}`}>
+              {row.meta}
+              <SampleTag sample={row.sample} />
+            </span>
           </li>
         ))}
       </ol>
