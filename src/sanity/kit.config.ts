@@ -56,6 +56,7 @@ import { TOURS, WELCOME, WHATS_NEW } from './studio-tours';
 import { PAGE_BUILDER_TYPES } from './pageBuilderConfig';
 import { schoolRules } from './schoolCheckup';
 import { exampleTextRule } from '../lib/studio-prepublish';
+import { headingIdRule } from '../lib/studio-checkup-heading-ids';
 import { ARCHIVABLE_TYPES } from './schemaTypes/archived';
 
 const PUBLISHED = '!(_id in path("drafts.**"))';
@@ -616,6 +617,7 @@ export const kitConfig: KitConfig = {
         altExemptFields: ['logo', 'favicon', 'icon', 'logoImage', 'seoImage'],
       }),
       ...schoolRules,
+      headingIdRule,
       // Card 245: redirects the build had to leave out, and untidy addresses. A route for EVERY
       // type that has a page of its own.
       ...addressRules({
