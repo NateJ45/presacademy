@@ -289,16 +289,6 @@ the Westminster Standards and the Book of Confessions."`
   handling shipped in a public bundle plus an origin check, for a shortcut
   with a working button two inches away. Reconsider only if editors
   actually ask.
-- **The Events page's empty-state line reads oddly.** The copy ends in a full
-  sentence ("...is a course.") while the block appends a link reading "course."
-  to it. Carried across faithfully by the conversion, so nothing changed, but an
-  editor should fix the wording. It now lives on the Events page's
-  `sectionEventGrid` block, as **Empty-state copy**, in `Page sections`.
-- **The Checkup tool's `page-heading-ids` rule is still to write.** Phase 2 of
-  the conversion added the section types with a mandatory heading or landmark
-  label (`sectionEventGrid`, `sectionRuledList`, `sectionFaqGrouped`,
-  `sectionContactDetails`), so `PORTED_SECTION_TYPES` can now list them without
-  warning about correct content. The rule itself was never written.
 - **Four pre-conversion orphan fields were deliberately left alone** in Phase 5
   (2026-08-27). They are unread by any renderer, but they predate the
   page-builder work and nothing superseded them, so removing them is a separate
@@ -364,11 +354,6 @@ the Westminster Standards and the Book of Confessions."`
   note ("Every course in this issue meets in person...") come from the
   approved mockup, not from the faculty. Worth a read by the director before
   or after the migration; all of it is editable in Studio.
-- **CourseFinder has no CI coverage** (2026-10-13). The credential-less CI
-  build has no courses, so the finder (like the other catalog rails) renders
-  nothing there and the axe / reflow suites never see it. It was checked by
-  hand (every answer path, both themes, 320 to 1280). If it grows, add a
-  fixture to `/style-guide` (which moves the visual baselines).
 - **Run the course-cover seed after the Term Issue PR 1 merge** (2026-10-13).
   `scripts/seed-course-covers.mjs` fills `courseCode`, `coverColor`,
   `coverOrnament` and `centralQuestion` on the eight seed courses (fill-empty
@@ -418,6 +403,9 @@ The shared mail code, `ncsMailTools` files and `migrations/0003_mail.sql` are sy
 
 ## Recently closed
 
+- 2027-01-01: code queue. The Events empty line no longer says "course" twice; Checkup warns when two
+  sections on one page share a link name (`page-heading-ids`); `tests/course-finder.spec.ts` presses the
+  course finder's answers, which no page sweep could reach in CI.
 - 2026-10-19: **The Studio drawn in the Term Issue's language** (card 128): `studio.look` in `brand/brand.config.json` (cover marker, square stones, brass rule, the shelf, the endpaper texture, the eight-colour strip, "Site Guide" in brass Fraunces italic), guide icons are meaning names (no emoji anywhere in the Studio), and the four blank block pictures (ledger stats, numbered cards, course rail, ticker) are real captures.
 
 - 2026-10-13: **63 array items with no `_type`** (starter card 95). `npm run audit:data`

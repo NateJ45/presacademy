@@ -37,6 +37,10 @@ const headingId = block?.headingId || 'upcoming-heading';
 const emptyCopy =
   block?.emptyCopy ??
   'Nothing dated on the calendar right now. The recurring rhythms below never stop, and the best place to start is a';
+// The "course" link finishes the sentence. Copy that already ends in "course." loses that word so
+// it is not said twice; copy that is a whole sentence of its own gets no link after it.
+const emptyLead = emptyCopy.replace(/\s*\bcourse\.?\s*$/i, '').trim();
+const emptyComplete = /[.!?]$/.test(emptyLead);
 ---
 
 <section class="bg-background" aria-labelledby={headingId}>
@@ -80,11 +84,16 @@ const emptyCopy =
       </ul>
     ) : (
       <p class="mt-l text-foreground/80 italic">
-        {emptyCopy}{' '}
-        <a href="/courses/" class="text-link underline underline-offset-2">
-          course
-        </a>
-        .
+        {emptyLead}
+        {!emptyComplete && (
+          <>
+            {' '}
+            <a href="/courses/" class="text-link underline underline-offset-2">
+              course
+            </a>
+            .
+          </>
+        )}
       </p>
     )}
   </div>
