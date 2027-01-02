@@ -1,16 +1,13 @@
 // Foundation, edit with care
 // Shared OG renderer. Used by generate-og-default.mjs (single PNG) and
 // generate-og-pages.mjs (one PNG per page singleton, plus renderCourseOg at the
-// bottom: one cover per course, Term Issue PR 4). Uses sharp's native text
-// rendering (Pango) so we don't depend on opentype.js or satori.
-//
-// Pango falls back to a system serif if Fraunces isn't installed on the build
-// machine. Close enough for a social-preview thumbnail; the brand wordmark +
-// colors carry the recognition.
+// bottom: one cover per course, Term Issue PR 4). Shapes are SVG composited by
+// sharp; the words come from og-text.mjs, which draws the site's own fonts.
 
 import { mkdirSync, existsSync } from 'node:fs';
 import { dirname } from 'node:path';
 import sharp from 'sharp';
+import { textImage } from './og-text.mjs';
 
 const DEFAULTS = {
   width: 1200,
@@ -21,37 +18,7 @@ const DEFAULTS = {
   accent: '#1F1B18', // Soft near-black (tagline)
   taupe: '#B7A99B', // Cloister Stone (border)
   muted: '#615D5A', // "Academy" subline (foreground at ~70% over warm paper)
-  fontDisplay: 'Fraunces, Georgia, Cambria, Times New Roman, serif',
 };
-
-async function renderText(text, fontSize, color, font, weight = 'normal') {
-  const escaped = String(text).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;');
-  const markup = `<span foreground="${color}" font_desc="${font} ${weight} ${fontSize}px">${escaped}</span>`;
-  const { data, info } = await sharp({
-    text: { text: markup, rgba: true, dpi: 72 },
-  })
-    .png()
-    .toBuffer({ resolveWithObject: true });
-  return { buffer: data, width: info.width, height: info.height };
-}
-
-// Escape text for use inside Pango markup.
-function esc(s) {
-  return String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;');
-}
-
-// Like renderText, but `innerMarkup` is RAW Pango markup (already escaped, and may
-// carry per-span foreground colors) so one line can mix colors -- used for the
-// wordmark's "The [Presbyterian]" green keyword emphasis.
-async function renderRich(innerMarkup, fontSize, font, weight = '500') {
-  const markup = `<span font_desc="${font} ${weight} ${fontSize}px">${innerMarkup}</span>`;
-  const { data, info } = await sharp({
-    text: { text: markup, rgba: true, dpi: 72 },
-  })
-    .png()
-    .toBuffer({ resolveWithObject: true });
-  return { buffer: data, width: info.width, height: info.height };
-}
 
 // Wraps a string to roughly N characters per line by splitting on word boundaries.
 // Used to break long page headlines into two lines without measuring widths.
@@ -103,18 +70,16 @@ export async function renderOg({ wordmark, tagline, outPath, theme = {} }) {
   }
 
   // Line 1: lead in ink + the keyword in green (the wordmark's signature device).
-  const line1Markup =
-    `${lead ? `<span foreground="${t.primaryDark}">${esc(lead)} </span>` : ''}` +
-    `<span foreground="${t.primary}">${esc(key)}</span>`;
-  const line1Img = await renderRich(line1Markup, 92, t.fontDisplay, '500');
+  const line1Runs = [...(lead ? [[`${lead} `, t.primaryDark]] : []), [key, t.primary]];
+  const line1Img = await textImage(line1Runs, { font: 'serif-500', size: 92 });
   // Line 2: "Academy" -- smaller and muted, tucked left-aligned under line 1.
-  const line2Img = sub ? await renderText(sub, 50, t.muted, t.fontDisplay, '500') : null;
+  const line2Img = sub ? await textImage([[sub, t.muted]], { font: 'serif-500', size: 50 }) : null;
   const taglineImgs = await Promise.all(
-    taglineLines.map((line) => renderText(line, 32, t.accent, t.fontDisplay)),
+    taglineLines.map((line) => textImage([[line, t.accent]], { font: 'serif-400', size: 32 })),
   );
 
   // Vertically center the whole group (wordmark + green rule + tagline) so cards
-  // with 1, 2, or 3 tagline lines stay balanced. Pango images carry ascent/descent
+  // with 1, 2, or 3 tagline lines stay balanced. Text images carry ascent/descent
   // padding, so stacking uses fractions of the measured heights tuned for Fraunces.
   const line1Left = Math.round((t.width - line1Img.width) / 2);
   const line2Overlap = line2Img ? Math.round(line1Img.height * 0.14) : 0; // tuck Academy up
@@ -166,40 +131,18 @@ export async function renderOg({ wordmark, tagline, outPath, theme = {} }) {
 // renderCourseOg draws a course's cover the way CourseCover.astro does on the
 // page (the same 2:3 front, colour pair and ornament), on a sheet of cover
 // paper beside the wordmark, the course title, its catalog line and its one
-// question. The shapes are SVG; the words are Pango text images, like
-// renderOg above, so they wrap to a measured width.
+// question. The shapes are SVG; the words are text images (og-text.mjs) that
+// wrap to a measured width.
 //
 // Nothing here knows the palette. The caller (generate-og-pages.mjs) resolves
 // the colour and ornament through src/lib/cover.ts and reads the hex values
 // from the --color-cover-* tokens in src/styles/globals.css, so the share image
 // can never drift from the site's covers.
 //
-// FONTS. Pango uses the build machine's installed fonts, and the site's
-// webfonts are WOFF/WOFF2 files it does not load (tested 2026-10-13: a
-// `fontfile` pointing at them fell through to an unrelated CJK face). So each
-// family lists a sane fallback chain: Fraunces, then Georgia (Windows, macOS),
-// then DejaVu Serif / Liberation Serif (Linux CI and Cloudflare's builders);
-// Plex Mono, then Consolas / Menlo, then DejaVu Sans Mono. A serif and a mono
-// always resolve, which is all a thumbnail needs.
-
-const OG_SERIF = 'Fraunces, Georgia, DejaVu Serif, Liberation Serif, serif';
-const OG_MONO = 'IBM Plex Mono, Consolas, Menlo, DejaVu Sans Mono, Liberation Mono, monospace';
-
-/** One block of Pango text, wrapped to `width` px when given. */
-async function textImage(markup, { width, align = 'left' } = {}) {
-  const { data, info } = await sharp({
-    text: { text: markup, rgba: true, dpi: 72, ...(width ? { width, wrap: 'word' } : {}), align },
-  })
-    .png()
-    .toBuffer({ resolveWithObject: true });
-  return { buffer: data, width: info.width, height: info.height };
-}
-
-/** Pango markup for one run of text. */
-function span(text, { font, size, color, weight = 'normal', italic = false }) {
-  const desc = `${font} ${italic ? 'Italic ' : ''}${weight} ${size}px`;
-  return `<span font_desc="${desc}" foreground="${color}">${esc(text)}</span>`;
-}
+/** One run of words in one face and colour. */
+const span = (text, style) => ({ text, ...style });
+const block = ({ text, color, ...face }, options) =>
+  textImage([[text, color]], { ...face, ...options });
 
 /**
  * The cover ornaments, as SVG. Mirrors the `.cover__orn[data-ornament]` rules
@@ -302,22 +245,19 @@ export async function renderCourseOg({
   const inner = Math.round(CW - pad * 2);
 
   const codeImg = cover.code
-    ? await textImage(span(cover.code.toUpperCase(), { font: OG_MONO, size: 14, color: cover.fg }))
+    ? await block(span(cover.code.toUpperCase(), { font: 'mono', size: 14, color: cover.fg }))
     : null;
   const areaImg = cover.area
-    ? await textImage(
-        span(cover.area.toUpperCase(), { font: OG_MONO, size: 14, color: cover.fg }),
-        {
-          width: Math.round(inner * 0.62),
-          align: 'right',
-        },
-      )
+    ? await block(span(cover.area.toUpperCase(), { font: 'mono', size: 14, color: cover.fg }), {
+        width: Math.round(inner * 0.62),
+        align: 'right',
+      })
     : null;
-  const coverTitle = await textImage(span(title, { font: OG_SERIF, size: 32, color: cover.fg }), {
+  const coverTitle = await block(span(title, { font: 'serif-400', size: 32, color: cover.fg }), {
     width: inner,
   });
   const teacherImg = cover.teacher
-    ? await textImage(span(cover.teacher, { font: OG_SERIF, size: 16, color: cover.fg }), {
+    ? await block(span(cover.teacher, { font: 'serif-400', size: 16, color: cover.fg }), {
         width: inner,
       })
     : null;
@@ -330,29 +270,23 @@ export async function renderCourseOg({
   // ---- the right column -------------------------------------------------------
   const RX = 512;
   const RW = W0 - RX - 88;
-  const wordImg = await textImage(span(wordmark, { font: OG_SERIF, size: 30, color: paper.ink }));
+  const wordImg = await block(span(wordmark, { font: 'serif-400', size: 30, color: paper.ink }));
   const titleAt = (size) =>
-    textImage(span(title, { font: OG_SERIF, size, weight: 'Light', color: paper.ink }), {
+    block(span(title, { font: 'serif-300', size, color: paper.ink }), {
       width: RW,
     });
   let titleImg = await titleAt(64);
   if (titleImg.height > 240) titleImg = await titleAt(50);
   const catImg = catalog
-    ? await textImage(
-        span(catalog.toUpperCase(), { font: OG_MONO, size: 20, color: paper.muted }),
-        {
-          width: RW,
-        },
-      )
+    ? await block(span(catalog.toUpperCase(), { font: 'mono', size: 20, color: paper.muted }), {
+        width: RW,
+      })
     : null;
   // The question only when it fits in about three lines.
   let qImg = question
-    ? await textImage(
-        span(question, { font: OG_SERIF, size: 28, italic: true, color: paper.muted }),
-        {
-          width: RW,
-        },
-      )
+    ? await block(span(question, { font: 'serif-italic', size: 28, color: paper.muted }), {
+        width: RW,
+      })
     : null;
   if (qImg && qImg.height > 140) qImg = null;
 
