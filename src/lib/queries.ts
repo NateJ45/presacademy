@@ -18,6 +18,7 @@ import {
   markTeacher,
   markTerm,
   markTier,
+  realTeacherCount,
 } from './sample-content';
 
 // Every reader of teachers, prices, dates, events and praise goes through the marks in
@@ -1269,15 +1270,15 @@ export async function getChromeData(): Promise<ChromeData> {
   _chromeAt = Date.now();
   _chromePromise = (async () => {
     const next: any = await getNextTerm().catch(() => null);
-    // The bar, the menu and the footer print no made-up date: a sample term keeps
-    // its name and state only (src/lib/sample-content.ts).
+    // The bar, the menu and the footer print no made-up date, price or count of
+    // teachers: a sample term keeps its name and state only (src/lib/sample-content.ts).
     const term = next?.sample
       ? { ...next, startDate: null, registrationOpens: null, registrationDeadline: null }
       : next;
     const data = await sanityFetch<any>(
       `{
         "courseCount": count(*[_type == "course" && archived != true]),
-        "facultyCount": count(*[_type == "facultyMember" && archived != true]),
+        "faculty": *[_type == "facultyMember" && archived != true]{ ${TEACHER_SEED} },
         "cheapest": *[_type == "pricingTier" && archived != true && amount > 0] | order(amount asc)[0]{ amount, summary, includes },
         "courses": *[_type == "course" && archived != true] | order(displayOrder asc, title asc){
           title, "slug": slug.current, courseCode, coverColor, coverOrnament, startHere, featured,
@@ -1291,7 +1292,7 @@ export async function getChromeData(): Promise<ChromeData> {
     return {
       term: term ?? null,
       courseCount: typeof data?.courseCount === 'number' ? data.courseCount : 0,
-      facultyCount: typeof data?.facultyCount === 'number' ? data.facultyCount : 0,
+      facultyCount: realTeacherCount(data?.faculty),
       lowestPrice:
         typeof data?.cheapest?.amount === 'number' && !isSampleTier(data.cheapest)
           ? data.cheapest.amount

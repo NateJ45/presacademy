@@ -366,6 +366,10 @@ export function markTeacher<T extends Record<string, any>>(person: T): T {
   } as unknown as T;
 }
 
+/** How many teachers the bar and the menu may count: the school's own, never a sample. */
+export const realTeacherCount = (list: Array<{ seed?: TeacherWords } | null> | null | undefined) =>
+  (list ?? []).filter((t) => t && !isSampleTeacher(t.seed)).length;
+
 export const markTerm = <T extends Record<string, any> | null>(term: T): T =>
   term ? ({ ...term, sample: isSampleTerm(term) } as T) : term;
 
