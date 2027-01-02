@@ -21,6 +21,7 @@ import {
   isSampleTier,
   markCourse,
   markTeacher,
+  realTeacherCount,
   samplePagePaths,
   sampleRows,
   teacherLeftovers,
@@ -86,6 +87,16 @@ test('a seeded teacher is a sample; real words are not', () => {
   assert.ok(isSampleTeacher({ ...seeded(0), _id: `drafts.${SEED_TEACHERS[0].id}` }));
   assert.equal(isSampleTeacher(typed), false);
   assert.equal(isSampleTeacher({ _id: 'someone-new', name: 'Typed Name' }), false);
+});
+
+test('the bar counts only teachers the school has typed in', () => {
+  const sample = { seed: { _id: SEED_TEACHERS[0].id, name: SEED_TEACHERS[0].name } };
+  const real = {
+    seed: { _id: SEED_TEACHERS[0].id, name: 'Ann Example', bio: 'Typed by the school.' },
+  };
+  assert.equal(realTeacherCount([sample, sample]), 0);
+  assert.equal(realTeacherCount([sample, real, null]), 1);
+  assert.equal(realTeacherCount(null), 0);
 });
 
 test('a half-edited teacher stays a sample and says what is left', () => {

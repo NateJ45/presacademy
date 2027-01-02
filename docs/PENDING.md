@@ -13,7 +13,8 @@ that section when it gets long.
 - **Sample content waits for the school's own words** (2027-01-02). Teachers, prices, term
   dates, meeting times and the three recurring events still hold the June seed, so the site
   labels them "Sample", keeps the five profiles, Faculty and Pricing out of search engines,
-  and hides the three seeded quotes (`src/lib/sample-content.ts`). The Studio's Home lists
+  hides the three seeded quotes, and leaves sample teachers out of the count under the menu
+  (`src/lib/sample-content.ts`). The Studio's Home lists
   what is left under "Still a sample". To send: each teacher's name, biography, short line,
   years, degrees, writing and affiliations, and a portrait; the prices and what each includes;
   the term dates and meeting times; when each event meets; and any real quote with permission.
